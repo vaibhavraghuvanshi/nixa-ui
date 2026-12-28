@@ -1,0 +1,71 @@
+.skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--nixa-color-surface-subtle);
+}
+
+/* Sweeping highlight reads as "loading" more clearly than an opacity pulse */
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--nixa-color-surface-hover),
+    transparent
+  );
+  animation: nixa-skeleton-sweep 1.6s var(--nixa-ease-in-out) infinite;
+}
+
+.text {
+  height: 0.875rem;
+  border-radius: var(--nixa-radius-xs);
+  width: 100%;
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-2);
+  width: 100%;
+}
+
+.circular {
+  border-radius: var(--nixa-radius-full);
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.rectangular {
+  border-radius: var(--nixa-radius-md);
+  width: 100%;
+  height: 4rem;
+}
+
+@keyframes nixa-skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: nixa-skeleton-pulse 2s ease-in-out infinite;
+    background-image: none;
+    background-color: var(--nixa-color-surface-hover);
+    transform: none;
+  }
+}
+
+@keyframes nixa-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}

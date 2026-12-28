@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+
+<Meta title="Guides/Forms" />
+
+# Forms
+
+Fields take `label`, `hint` and `error` directly, and connect them for assistive technology. They wrap native controls or add hidden inputs, so they submit with a normal form.
+
+## Without a library
+
+<Code
+  code={`
+  function Profile() {
+    const [error, setError] = useState<string>();
+
+    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      setError(data.get('name') ? undefined : 'Enter your name');
+    }
+
+    return (
+      <form onSubmit={handleSubmit} noValidate>
+        <Input name="name" label="Name" required error={error} />
+        <DatePicker name="birthday" label="Birthday" />
+        <Button type="submit" variant="primary">Save</Button>
+      </form>
+    );
+  }`}
+/>
+
+## With React Hook Form
+
+Text fields, `Select`, `Checkbox` and `Switch` forward their ref to the native control, so `register` works.
+
+<Code
+  code={`
+  const { register, control, handleSubmit, formState: { errors } } = useForm();
+
+  <Input label="Email" {...register('email', { required: 'Enter your email' })} error={errors.email?.message} />`}
+/>
+
+Components with a value of their own, such as `MultiSelect` or `DatePicker`, go through `Controller`.
+
+<Code
+  code={`
+  <Controller
+    name="due"
+    control={control}
+    render={({ field, fieldState }) => (
+      <DatePicker label="Due date" value={field.value ?? null} onChange={field.onChange} error={fieldState.error?.message} />
+    )}
+  />`}
+/>
+
+## Writing good errors
+
+Say what to do: "Enter a date after today", not "Invalid date". Show errors after someone leaves the field or submits, not while they are still typing.

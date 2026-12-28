@@ -1,0 +1,52 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--nixa-font-family);
+}
+
+.sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nixa-space-2);
+  padding: var(--nixa-space-4);
+  color: var(--nixa-color-text-muted);
+  font-size: var(--nixa-font-size-sm);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nixa-space-4);
+  color: var(--nixa-color-text-muted);
+  font-size: var(--nixa-font-size-sm);
+}
+
+.more {
+  align-self: center;
+  margin: var(--nixa-space-3) 0;
+  padding: var(--nixa-space-2) var(--nixa-space-3);
+  font: inherit;
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}

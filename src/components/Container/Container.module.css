@@ -1,0 +1,30 @@
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: var(--nixa-space-4);
+  font-family: var(--nixa-font-family);
+}
+
+.centered {
+  margin-inline: auto;
+}
+
+.sm {
+  max-width: var(--nixa-container-sm);
+}
+
+.md {
+  max-width: var(--nixa-container-md);
+}
+
+.lg {
+  max-width: var(--nixa-container-lg);
+}
+
+.xl {
+  max-width: var(--nixa-container-xl);
+}
+
+.full {
+  max-width: none;
+}

@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Button, Stack } from '../../index';
+import { BrandDemo } from './BrandDemo';
+
+<Meta title="Foundations/Theming" />
+
+# Theming
+
+Every colour, radius and shadow is a CSS variable. Change a variable and everything that uses it follows, in both themes.
+
+## Light and dark
+
+Dark mode is on when `<html>` has `data-theme="dark"`. `ThemeProvider` manages that for you, and `useTheme` reads it anywhere.
+
+<Code
+  code={`
+  import { useTheme } from '${packageName}';
+
+  function Logo() {
+    const { theme } = useTheme();
+    return <img src={theme === 'dark' ? '/logo-light.svg' : '/logo-dark.svg'} alt="Acme" />;
+  }`}
+/>
+
+## Use your brand colour
+
+Set the primary group after the library's stylesheet. Choose a lighter shade for dark mode.
+
+<Code
+  language="css"
+  title="theme.css"
+  code={`
+  :root {
+    --nixa-color-primary: #0f766e;
+    --nixa-color-primary-hover: #115e59;
+    --nixa-color-primary-active: #134e4a;
+    --nixa-color-primary-fg: #ffffff;
+    --nixa-color-ring: #0f766e;
+  }
+
+  [data-theme='dark'] {
+    --nixa-color-primary: #2dd4bf;
+    --nixa-color-primary-hover: #5eead4;
+    --nixa-color-primary-active: #99f6e4;
+    --nixa-color-primary-fg: #042f2e;
+    --nixa-color-ring: #2dd4bf;
+  }`}
+/>
+
+<Demo>
+  <BrandDemo />
+</Demo>
+
+## Change one component
+
+Buttons, fields, cards, alerts and toasts read their own variables first. Set them on one element or in a class.
+
+<Code
+  code={`
+  import type { CSSProperties } from 'react';
+
+  const pill = { '--nixa-button-radius': '999px', '--nixa-button-height': '3rem' } as CSSProperties;
+
+  <Button style={pill}>Get started</Button>;`}
+/>
+
+## Theme part of a page
+
+Put `data-theme="dark"` on any element to make that part dark.
+
+<Demo padded={false}>
+  <div data-theme="dark" style={{ padding: 24, background: 'var(--nixa-color-surface)', color: 'var(--nixa-color-text)' }}>
+    <Stack direction="row" gap={3}>
+      <Button variant="primary">Always dark</Button>
+      <Button variant="outline">Outline</Button>
+    </Stack>
+  </div>
+</Demo>

@@ -1,0 +1,46 @@
+.root {
+  display: inline-flex;
+  font-family: var(--nixa-font-family);
+}
+
+.buttonGroup {
+  padding: 0.1875rem;
+  background-color: var(--nixa-color-surface-subtle);
+  border-radius: var(--nixa-radius-md);
+}
+
+.button {
+  min-height: 1.75rem;
+  padding: 0 var(--nixa-space-3);
+  font-family: inherit;
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--nixa-radius-md) - 0.125rem);
+  cursor: pointer;
+  transition:
+    background-color var(--nixa-transition-fast),
+    color var(--nixa-transition-fast);
+}
+
+.button:hover {
+  color: var(--nixa-color-text);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}
+
+.buttonActive {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+  box-shadow: var(--nixa-shadow-sm);
+}
+
+@media (pointer: coarse) {
+  .button {
+    min-height: 2.5rem;
+  }
+}

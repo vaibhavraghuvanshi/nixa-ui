@@ -1,0 +1,19 @@
+.anchor {
+  display: inline-flex;
+}
+
+.popover {
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1rem));
+  max-height: var(--nixa-available-height, none);
+  padding: var(--nixa-space-4);
+  color: var(--nixa-color-text-secondary);
+}
+
+.title {
+  margin: 0 0 var(--nixa-space-2);
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-semibold);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+}

@@ -1,0 +1,284 @@
+/* Button
+   ----------------------------------------------------------------------------
+   Every visual property resolves through a `--nixa-button-*` custom property,
+   so consumers can restyle any instance without fighting selector specificity:
+
+     <Button style={{ '--nixa-button-bg': 'hotpink' }} />
+*/
+
+.button {
+  --nixa-button-bg: transparent;
+  --nixa-button-bg-hover: var(--nixa-button-bg);
+  --nixa-button-bg-active: var(--nixa-button-bg-hover);
+  --nixa-button-fg: var(--nixa-color-text);
+  --nixa-button-border: transparent;
+  --nixa-button-border-hover: var(--nixa-button-border);
+  --nixa-button-ring: var(--nixa-color-ring);
+  --nixa-button-radius: var(--nixa-radius-md);
+  --nixa-button-height: var(--nixa-control-height-md);
+  --nixa-button-padding-x: var(--nixa-space-3-5);
+  --nixa-button-font-size: var(--nixa-font-size-base);
+  --nixa-button-font-weight: var(--nixa-font-weight-medium);
+  --nixa-button-gap: var(--nixa-space-2);
+  --nixa-button-icon-size: 1rem;
+  --nixa-button-shadow: none;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nixa-button-gap);
+  box-sizing: border-box;
+  height: var(--nixa-button-height);
+  padding-inline: var(--nixa-button-padding-x);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-button-font-size);
+  font-weight: var(--nixa-button-font-weight);
+  line-height: 1;
+  letter-spacing: -0.006em;
+  color: var(--nixa-button-fg);
+  background-color: var(--nixa-button-bg);
+  border: 1px solid var(--nixa-button-border);
+  border-radius: var(--nixa-button-radius);
+  box-shadow: var(--nixa-button-shadow);
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--nixa-transition-fast),
+    border-color var(--nixa-transition-fast),
+    color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-fast),
+    transform var(--nixa-duration-instant) var(--nixa-ease-out);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--nixa-button-bg-hover);
+  border-color: var(--nixa-button-border-hover);
+}
+
+.button:active:not(:disabled) {
+  background-color: var(--nixa-button-bg-active);
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--nixa-button-shadow),
+    0 0 0 2px var(--nixa-ring-offset-color),
+    0 0 0 4px var(--nixa-button-ring);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+.isLoading {
+  cursor: progress;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.elevated {
+  --nixa-button-shadow: var(--nixa-shadow-sm);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────── */
+.xs {
+  --nixa-button-height: var(--nixa-control-height-xs);
+  --nixa-button-padding-x: var(--nixa-space-2);
+  --nixa-button-font-size: var(--nixa-font-size-xs);
+  --nixa-button-gap: var(--nixa-space-1);
+  --nixa-button-icon-size: 0.75rem;
+  --nixa-button-radius: var(--nixa-radius-sm);
+}
+
+.sm {
+  --nixa-button-height: var(--nixa-control-height-sm);
+  --nixa-button-padding-x: var(--nixa-space-3);
+  --nixa-button-font-size: var(--nixa-font-size-sm);
+  --nixa-button-gap: var(--nixa-space-1-5);
+  --nixa-button-icon-size: 0.875rem;
+}
+
+.md {
+  --nixa-button-height: var(--nixa-control-height-md);
+  --nixa-button-padding-x: var(--nixa-space-3-5);
+  --nixa-button-font-size: var(--nixa-font-size-base);
+}
+
+.lg {
+  --nixa-button-height: var(--nixa-control-height-lg);
+  --nixa-button-padding-x: var(--nixa-space-4);
+  --nixa-button-font-size: var(--nixa-font-size-base);
+  --nixa-button-icon-size: 1.125rem;
+}
+
+.xl {
+  --nixa-button-height: var(--nixa-control-height-xl);
+  --nixa-button-padding-x: var(--nixa-space-5);
+  --nixa-button-font-size: var(--nixa-font-size-lg);
+  --nixa-button-gap: var(--nixa-space-2-5);
+  --nixa-button-icon-size: 1.25rem;
+  --nixa-button-radius: var(--nixa-radius-lg);
+}
+
+.iconOnly {
+  width: var(--nixa-button-height);
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+
+/* ── Radius overrides ──────────────────────────────────────────────────── */
+.radiusNone {
+  --nixa-button-radius: var(--nixa-radius-none);
+}
+.radiusSm {
+  --nixa-button-radius: var(--nixa-radius-sm);
+}
+.radiusMd {
+  --nixa-button-radius: var(--nixa-radius-md);
+}
+.radiusLg {
+  --nixa-button-radius: var(--nixa-radius-lg);
+}
+.radiusFull {
+  --nixa-button-radius: var(--nixa-radius-full);
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────── */
+.default {
+  --nixa-button-bg: var(--nixa-color-neutral-solid);
+  --nixa-button-bg-hover: var(--nixa-color-neutral-solid-hover);
+  --nixa-button-bg-active: var(--nixa-color-neutral-solid-active);
+  --nixa-button-fg: var(--nixa-color-neutral-solid-fg);
+  --nixa-button-shadow: var(--nixa-shadow-xs);
+}
+
+.primary {
+  --nixa-button-bg: var(--nixa-color-primary);
+  --nixa-button-bg-hover: var(--nixa-color-primary-hover);
+  --nixa-button-bg-active: var(--nixa-color-primary-active);
+  --nixa-button-fg: var(--nixa-color-primary-fg);
+  --nixa-button-shadow: var(--nixa-shadow-xs);
+}
+
+.secondary {
+  --nixa-button-bg: var(--nixa-color-secondary-soft);
+  --nixa-button-bg-hover: var(--nixa-color-secondary-soft-hover);
+  --nixa-button-fg: var(--nixa-color-text);
+  --nixa-button-border: var(--nixa-color-border-subtle);
+  --nixa-button-border-hover: var(--nixa-color-border);
+}
+
+.outline {
+  --nixa-button-bg: transparent;
+  --nixa-button-bg-hover: var(--nixa-color-surface-hover);
+  --nixa-button-bg-active: var(--nixa-color-surface-active);
+  --nixa-button-fg: var(--nixa-color-text);
+  --nixa-button-border: var(--nixa-color-border);
+  --nixa-button-border-hover: var(--nixa-color-border-strong);
+}
+
+.ghost {
+  --nixa-button-bg: transparent;
+  --nixa-button-bg-hover: var(--nixa-color-surface-hover);
+  --nixa-button-bg-active: var(--nixa-color-surface-active);
+  --nixa-button-fg: var(--nixa-color-text-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+}
+
+.soft {
+  --nixa-button-bg: var(--nixa-color-primary-soft);
+  --nixa-button-bg-hover: var(--nixa-color-primary-soft-hover);
+  --nixa-button-fg: var(--nixa-color-primary-soft-fg);
+}
+
+.destructive {
+  --nixa-button-bg: var(--nixa-color-danger);
+  --nixa-button-bg-hover: var(--nixa-color-danger-hover);
+  --nixa-button-fg: var(--nixa-color-danger-fg);
+  --nixa-button-ring: var(--nixa-color-danger);
+  --nixa-button-shadow: var(--nixa-shadow-xs);
+}
+
+.success {
+  --nixa-button-bg: var(--nixa-color-success);
+  --nixa-button-bg-hover: var(--nixa-color-success-hover);
+  --nixa-button-fg: var(--nixa-color-success-fg);
+  --nixa-button-shadow: var(--nixa-shadow-xs);
+}
+
+.link {
+  --nixa-button-bg: transparent;
+  --nixa-button-fg: var(--nixa-color-text-link);
+  --nixa-button-height: auto;
+  --nixa-button-padding-x: 0;
+  text-underline-offset: 3px;
+}
+
+.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.link:active:not(:disabled) {
+  transform: none;
+}
+
+/* ── Slots ────────────────────────────────────────────────────────────── */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--nixa-button-icon-size);
+  height: var(--nixa-button-icon-size);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.spinner {
+  width: var(--nixa-button-icon-size);
+  height: var(--nixa-button-icon-size);
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--nixa-radius-full);
+  opacity: 0.85;
+  animation: nixa-button-spin 0.55s linear infinite;
+}
+
+@keyframes nixa-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .spinner {
+    animation-duration: 1.4s;
+  }
+}

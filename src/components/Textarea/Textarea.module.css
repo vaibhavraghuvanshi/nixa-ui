@@ -1,0 +1,40 @@
+.control {
+  align-items: stretch;
+}
+
+.textarea {
+  display: block;
+  box-sizing: border-box;
+  height: auto;
+  padding: var(--nixa-textarea-padding-y) var(--nixa-field-padding-x);
+  line-height: var(--nixa-line-height-relaxed);
+  border-radius: calc(var(--nixa-field-radius) - 1px);
+  resize: vertical;
+}
+
+.resizeNone {
+  resize: none;
+}
+
+.resizeBoth {
+  resize: both;
+}
+
+.sm {
+  --nixa-textarea-padding-y: var(--nixa-space-1-5);
+}
+
+.md {
+  --nixa-textarea-padding-y: var(--nixa-space-2);
+}
+
+.lg {
+  --nixa-textarea-padding-y: var(--nixa-space-2-5);
+}
+
+.count {
+  align-self: flex-end;
+  font-size: var(--nixa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text-muted);
+}

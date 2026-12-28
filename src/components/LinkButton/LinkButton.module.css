@@ -1,0 +1,14 @@
+/* LinkButton — anchor rendered with the shared Button visual system. */
+
+.linkButton {
+  text-decoration: none;
+}
+
+.linkButton:visited {
+  color: var(--nixa-button-fg);
+}
+
+.disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}

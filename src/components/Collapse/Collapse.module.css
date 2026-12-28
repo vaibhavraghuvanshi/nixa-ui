@@ -1,0 +1,28 @@
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--nixa-transition-normal);
+}
+
+.open {
+  grid-template-rows: 1fr;
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+  /* Hidden, not just clipped, so closed content leaves the tab order */
+  visibility: hidden;
+  transition: visibility var(--nixa-transition-normal);
+}
+
+.open > .inner {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .inner {
+    transition: none;
+  }
+}

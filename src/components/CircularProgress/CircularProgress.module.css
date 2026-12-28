@@ -1,0 +1,69 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: var(--nixa-font-family);
+}
+
+.sm {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.md {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.lg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: var(--nixa-color-secondary-soft);
+}
+
+.indicator {
+  fill: none;
+  stroke: var(--nixa-color-primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--nixa-transition-normal);
+}
+
+.indeterminate {
+  animation: spin 1s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(-90deg);
+  }
+
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+.value {
+  position: absolute;
+  font-size: var(--nixa-font-size-xs);
+  font-weight: var(--nixa-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate {
+    animation-duration: 2.4s;
+  }
+}

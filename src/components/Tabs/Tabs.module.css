@@ -1,0 +1,209 @@
+.tabs {
+  font-family: var(--nixa-font-family);
+  color: var(--nixa-color-text);
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.trigger {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  position: relative;
+  min-height: var(--nixa-control-height-sm);
+  padding: 0 var(--nixa-space-3);
+  border: none;
+  background: transparent;
+  color: var(--nixa-color-text-muted);
+  font-family: inherit;
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-medium);
+  letter-spacing: var(--nixa-tracking-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-fast);
+}
+
+.trigger:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: -2px;
+  border-radius: var(--nixa-radius-sm);
+}
+
+.triggerActive {
+  color: var(--nixa-color-text);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────── */
+.underline {
+  gap: var(--nixa-space-1);
+  box-shadow: inset 0 -1px 0 var(--nixa-color-border);
+}
+
+.underline .trigger {
+  min-height: 2.5rem;
+}
+
+/* The indicator scales in rather than swapping borders */
+.underline .trigger::after {
+  position: absolute;
+  inset-inline: var(--nixa-space-3);
+  bottom: 0;
+  height: 2px;
+  content: '';
+  background-color: var(--nixa-color-primary);
+  transform: scaleX(0);
+  transition: transform var(--nixa-transition-normal);
+}
+
+.underline .triggerActive::after {
+  transform: scaleX(1);
+}
+
+.segmented {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.1875rem;
+  background-color: var(--nixa-color-surface-subtle);
+  border-radius: var(--nixa-radius-md);
+}
+
+.segmented .trigger {
+  border-radius: calc(var(--nixa-radius-md) - 0.125rem);
+}
+
+.segmented .triggerActive {
+  background-color: var(--nixa-color-surface-elevated);
+  box-shadow: var(--nixa-shadow-sm);
+}
+
+.pills {
+  gap: var(--nixa-space-1);
+}
+
+.pills .trigger {
+  border-radius: var(--nixa-radius-full);
+}
+
+.pills .trigger:hover:not(:disabled):not(.triggerActive) {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.pills .triggerActive {
+  color: var(--nixa-color-primary-soft-fg);
+  background-color: var(--nixa-color-primary-soft);
+}
+
+/* ── Vertical ──────────────────────────────────────────────────────────── */
+.vertical {
+  display: flex;
+  gap: var(--nixa-space-6);
+}
+
+.vertical .list {
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.vertical .trigger {
+  justify-content: flex-start;
+}
+
+.vertical .underline {
+  box-shadow: inset -1px 0 0 var(--nixa-color-border);
+}
+
+.vertical .underline .trigger::after {
+  inset: var(--nixa-space-1) 0 var(--nixa-space-1) auto;
+  width: 2px;
+  height: auto;
+  transform: scaleY(0);
+}
+
+.vertical .underline .triggerActive::after {
+  transform: scaleY(1);
+}
+
+.vertical .content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.content {
+  padding: var(--nixa-space-5) 0;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+  animation: nixa-tab-in var(--nixa-duration-normal) var(--nixa-ease-out);
+}
+
+@keyframes nixa-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content[hidden] {
+  display: none;
+}
+
+.content:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 2px;
+  border-radius: var(--nixa-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+
+  .trigger::after {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .trigger,
+  .underline .trigger {
+    min-height: 2.75rem;
+  }
+}

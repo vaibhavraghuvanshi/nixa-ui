@@ -1,0 +1,117 @@
+.wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--nixa-space-2-5);
+  font-family: var(--nixa-font-family);
+  cursor: pointer;
+}
+
+.wrapperDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: var(--nixa-color-border-control);
+  border: 1px solid transparent;
+  border-radius: var(--nixa-radius-full);
+  cursor: inherit;
+  flex-shrink: 0;
+  transition:
+    background-color var(--nixa-transition-fast),
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-fast);
+}
+
+.switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.switchChecked {
+  background: var(--nixa-color-primary);
+}
+
+.switchChecked:hover:not(:disabled) {
+  background: var(--nixa-color-primary-hover);
+}
+
+.sm {
+  width: 1.875rem;
+  height: 1.0625rem;
+  padding: 1px;
+}
+
+.md {
+  width: 2.375rem;
+  height: 1.3125rem;
+  padding: 1px;
+}
+
+.thumb {
+  display: block;
+  /* Always light so it reads on both the muted and brand track */
+  background: #ffffff;
+  border-radius: var(--nixa-radius-full);
+  box-shadow:
+    var(--nixa-shadow-xs),
+    0 1px 2px rgba(9, 9, 11, 0.2);
+  transition: transform var(--nixa-duration-normal) var(--nixa-ease-spring);
+}
+
+.sm .thumb {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.md .thumb {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+.sm.switchChecked .thumb {
+  transform: translateX(100%);
+}
+
+.md.switchChecked .thumb {
+  transform: translateX(100%);
+}
+
+.label {
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-0-5);
+  min-width: 0;
+}
+
+.description {
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text-muted);
+}
+
+:global([dir='rtl']) .switchChecked .thumb {
+  transform: translateX(-100%);
+}
+
+@media (pointer: coarse) {
+  .wrapper {
+    padding-block: var(--nixa-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition-duration: 1ms;
+  }
+}

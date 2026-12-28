@@ -1,0 +1,23 @@
+.stack {
+  display: flex;
+  box-sizing: border-box;
+  font-family: var(--nixa-font-family);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--nixa-color-border);
+  margin: 0;
+  width: 100%;
+}
+
+.dividerHorizontal {
+  border-top: 1px solid var(--nixa-color-border);
+}
+
+.dividerVertical {
+  border-left: 1px solid var(--nixa-color-border);
+  width: 0;
+  border-top: none;
+  align-self: stretch;
+}

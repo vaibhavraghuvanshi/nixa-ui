@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Swatches, TypeScale, ScaleTable, MotionTable, VariableTable } from '../blocks/tokens';
+
+<Meta title="Foundations/Layout" />
+
+# Layout
+
+## Spacing
+
+Built on 4px steps. Component props such as `gap` and `padding` take the number at the end of the token name.
+
+<ScaleTable kind="space" />
+
+## Radius
+
+Small controls use small corners and large panels use large ones. Nested corners look right when the inner radius is the outer one minus the padding.
+
+<ScaleTable kind="radius" />
+
+## Shadow
+
+Shadows are for things that float: menus, dialogs and toasts. Cards rely on their border.
+
+<ScaleTable kind="shadow" />

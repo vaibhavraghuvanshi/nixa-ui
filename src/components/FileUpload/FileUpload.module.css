@@ -1,0 +1,136 @@
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nixa-space-3);
+  box-sizing: border-box;
+  min-width: min(20rem, 100%);
+  padding: var(--nixa-space-8) var(--nixa-space-6);
+  text-align: center;
+  background-color: var(--nixa-color-surface-muted);
+  border: 1px dashed var(--nixa-color-border-control);
+  border-radius: var(--nixa-radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast);
+}
+
+.dropzone:hover:not(.disabled) {
+  background-color: var(--nixa-color-surface-subtle);
+}
+
+.dropzone:focus-visible {
+  outline: none;
+  border-color: var(--nixa-color-border-focus);
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.dropzoneActive,
+.dropzoneActive:hover:not(.disabled) {
+  background-color: var(--nixa-color-primary-soft);
+  border-color: var(--nixa-color-primary);
+  border-style: solid;
+}
+
+/* Children would otherwise flicker the drag state */
+.dropzoneActive > * {
+  pointer-events: none;
+}
+
+.invalid {
+  border-color: var(--nixa-color-danger);
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--nixa-color-text-secondary);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-md);
+  box-shadow: var(--nixa-shadow-xs);
+}
+
+.text {
+  font-size: var(--nixa-font-size-sm);
+  color: var(--nixa-color-text-secondary);
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  padding: var(--nixa-space-2) var(--nixa-space-2) var(--nixa-space-2) var(--nixa-space-3);
+  font-size: var(--nixa-font-size-sm);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-md);
+}
+
+.fileIcon {
+  flex-shrink: 0;
+  color: var(--nixa-color-text-muted);
+}
+
+.fileName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  flex-shrink: 0;
+  font-size: var(--nixa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text-muted);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-xs);
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}

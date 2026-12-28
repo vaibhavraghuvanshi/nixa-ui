@@ -1,0 +1,186 @@
+.container {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.stepper {
+  display: flex;
+  gap: var(--nixa-space-3);
+  margin: 0;
+  padding: 0;
+  font-family: var(--nixa-font-family);
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.horizontal .step:not(:last-child) {
+  flex: 1;
+}
+
+/* The line to the next step */
+.step:not(:last-child)::after {
+  flex: 1;
+  min-width: var(--nixa-space-4);
+  height: 1px;
+  margin: 0.875rem 0 0 var(--nixa-space-3);
+  content: '';
+  background-color: var(--nixa-color-border-strong);
+  transition: background-color var(--nixa-transition-normal);
+}
+
+.step[data-state='done']:not(:last-child)::after {
+  background-color: var(--nixa-color-primary);
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nixa-space-2-5);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: none;
+}
+
+.button {
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) .title {
+  color: var(--nixa-color-text);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 4px;
+}
+
+.marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text-muted);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border-strong);
+  border-radius: var(--nixa-radius-full);
+  transition:
+    background-color var(--nixa-transition-normal),
+    border-color var(--nixa-transition-normal);
+}
+
+.marker > svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.step[data-state='current'] .marker {
+  color: var(--nixa-color-primary-soft-fg);
+  background-color: var(--nixa-color-primary-soft);
+  border-color: var(--nixa-color-primary);
+}
+
+.step[data-state='done'] .marker {
+  color: var(--nixa-color-primary-fg);
+  background-color: var(--nixa-color-primary);
+  border-color: var(--nixa-color-primary);
+}
+
+.step[data-error] .marker {
+  color: var(--nixa-color-danger-text);
+  background-color: var(--nixa-color-danger-soft);
+  border-color: var(--nixa-color-danger);
+}
+
+.text {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  padding-top: 0.25rem;
+}
+
+.title {
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-medium);
+  line-height: 1.25rem;
+  color: var(--nixa-color-text-muted);
+}
+
+.step[data-state='current'] .title,
+.step[data-state='done'] .title {
+  color: var(--nixa-color-text);
+}
+
+.step[data-error] .title {
+  color: var(--nixa-color-danger-text);
+}
+
+.description {
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vertical {
+  flex-direction: column;
+  gap: 0;
+}
+
+.vertical .step {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.vertical .step:not(:last-child)::after {
+  width: 1px;
+  height: auto;
+  min-height: 1.25rem;
+  margin: var(--nixa-space-1) 0 var(--nixa-space-1) 0.875rem;
+}
+
+/* Measured on the stepper itself, so it also folds inside narrow panels */
+@container (max-width: 34rem) {
+  .horizontal {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .horizontal .step {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .horizontal .step:not(:last-child)::after {
+    width: 1px;
+    height: auto;
+    min-height: 1.25rem;
+    margin: var(--nixa-space-1) 0 var(--nixa-space-1) 0.875rem;
+  }
+}

@@ -1,0 +1,450 @@
+/* ============================================================================
+   Nixa UI — Design Tokens
+   ----------------------------------------------------------------------------
+   Layer 1  Primitives   raw scales, never consumed by components directly
+   Layer 2  Semantic     intent-based aliases (--nixa-color-*) used by components
+   Layer 3  Component    per-component override hooks (--nixa-button-bg, etc.)
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* ==========================================================================
+     LAYER 1 — PRIMITIVES
+     ========================================================================== */
+
+  /* Neutral (zinc) */
+  --nixa-neutral-50: #fafafa;
+  --nixa-neutral-100: #f4f4f5;
+  --nixa-neutral-200: #e4e4e7;
+  --nixa-neutral-300: #d4d4d8;
+  --nixa-neutral-400: #a1a1aa;
+  --nixa-neutral-500: #71717a;
+  --nixa-neutral-600: #52525b;
+  --nixa-neutral-700: #3f3f46;
+  --nixa-neutral-800: #27272a;
+  --nixa-neutral-850: #1f1f23;
+  --nixa-neutral-900: #18181b;
+  --nixa-neutral-950: #111113;
+  --nixa-neutral-1000: #09090b;
+
+  /* Brand (indigo) */
+  --nixa-brand-300: #a5b4fc;
+  --nixa-brand-400: #818cf8;
+  --nixa-brand-500: #6366f1;
+  --nixa-brand-550: #5b5ef0;
+  --nixa-brand-600: #4f46e5;
+  --nixa-brand-700: #4338ca;
+
+  /* Semantic hues */
+  --nixa-red-400: #f87171;
+  --nixa-red-500: #ef4444;
+  --nixa-red-600: #dc2626;
+  --nixa-red-700: #b91c1c;
+  --nixa-green-400: #4ade80;
+  --nixa-green-500: #22c55e;
+  --nixa-green-600: #16a34a;
+  --nixa-green-700: #15803d;
+  --nixa-amber-400: #fbbf24;
+  --nixa-amber-500: #f59e0b;
+  --nixa-amber-600: #d97706;
+  --nixa-amber-700: #b45309;
+  --nixa-sky-400: #38bdf8;
+  --nixa-sky-500: #0ea5e9;
+  --nixa-sky-600: #0284c7;
+  --nixa-sky-700: #0369a1;
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: COLOR (light theme)
+     ========================================================================== */
+
+  /* Brand / primary */
+  --nixa-color-primary: var(--nixa-brand-600);
+  --nixa-color-primary-hover: var(--nixa-brand-700);
+  --nixa-color-primary-active: #3730a3;
+  --nixa-color-primary-fg: #ffffff;
+  --nixa-color-primary-soft: #eef2ff;
+  --nixa-color-primary-soft-hover: #e0e7ff;
+  --nixa-color-primary-soft-fg: var(--nixa-brand-700);
+  --nixa-color-primary-border: #c7d2fe;
+
+  /* Monochrome solid — the crisp "default" action treatment */
+  --nixa-color-neutral-solid: var(--nixa-neutral-900);
+  --nixa-color-neutral-solid-hover: var(--nixa-neutral-800);
+  --nixa-color-neutral-solid-active: var(--nixa-neutral-1000);
+  --nixa-color-neutral-solid-fg: var(--nixa-neutral-50);
+
+  /* Secondary */
+  --nixa-color-secondary: var(--nixa-neutral-500);
+  --nixa-color-secondary-hover: var(--nixa-neutral-600);
+  --nixa-color-secondary-soft: var(--nixa-neutral-100);
+  --nixa-color-secondary-soft-hover: var(--nixa-neutral-200);
+
+  /* Danger */
+  --nixa-color-danger: var(--nixa-red-600);
+  --nixa-color-danger-hover: var(--nixa-red-700);
+  --nixa-color-danger-text: var(--nixa-red-700);
+  --nixa-color-danger-fg: #ffffff;
+  --nixa-color-danger-soft: #fef2f2;
+  --nixa-color-danger-soft-hover: #fee2e2;
+  --nixa-color-danger-soft-fg: #b42318;
+  --nixa-color-danger-border: #fecaca;
+
+  /* Success */
+  --nixa-color-success: var(--nixa-green-700);
+  --nixa-color-success-hover: #166534;
+  --nixa-color-success-text: var(--nixa-green-700);
+  --nixa-color-success-fg: #ffffff;
+  --nixa-color-success-soft: #f0fdf4;
+  --nixa-color-success-soft-hover: #dcfce7;
+  --nixa-color-success-soft-fg: #15803d;
+  --nixa-color-success-border: #bbf7d0;
+
+  /* Warning */
+  --nixa-color-warning: var(--nixa-amber-700);
+  --nixa-color-warning-hover: #92400e;
+  --nixa-color-warning-text: var(--nixa-amber-700);
+  --nixa-color-warning-fg: #ffffff;
+  --nixa-color-warning-soft: #fffbeb;
+  --nixa-color-warning-soft-hover: #fef3c7;
+  --nixa-color-warning-soft-fg: #b45309;
+  --nixa-color-warning-border: #fde68a;
+
+  /* Info */
+  --nixa-color-info: var(--nixa-sky-700);
+  --nixa-color-info-hover: #075985;
+  --nixa-color-info-text: var(--nixa-sky-700);
+  --nixa-color-info-fg: #ffffff;
+  --nixa-color-info-soft: #f0f9ff;
+  --nixa-color-info-soft-hover: #e0f2fe;
+  --nixa-color-info-soft-fg: #0369a1;
+  --nixa-color-info-border: #bae6fd;
+
+  /* Text */
+  --nixa-color-text: var(--nixa-neutral-1000);
+  --nixa-color-text-secondary: var(--nixa-neutral-600);
+  --nixa-color-text-muted: #63636c;
+  --nixa-color-text-subtle: var(--nixa-neutral-500);
+  --nixa-color-text-inverse: #ffffff;
+  --nixa-color-text-link: var(--nixa-brand-600);
+
+  /* Surfaces */
+  --nixa-color-surface: #ffffff;
+  --nixa-color-surface-muted: var(--nixa-neutral-50);
+  --nixa-color-surface-subtle: var(--nixa-neutral-100);
+  --nixa-color-surface-elevated: #ffffff;
+  --nixa-color-surface-hover: rgba(9, 9, 11, 0.04);
+  --nixa-color-surface-active: rgba(9, 9, 11, 0.07);
+  --nixa-color-surface-inverse: var(--nixa-neutral-900);
+  --nixa-color-surface-glass: rgba(255, 255, 255, 0.72);
+
+  /* Borders */
+  --nixa-color-border: var(--nixa-neutral-200);
+  --nixa-color-border-subtle: var(--nixa-neutral-100);
+  --nixa-color-border-strong: var(--nixa-neutral-300);
+  --nixa-color-border-focus: var(--nixa-brand-500);
+  /* Boundary of controls with no other affordance (checkbox, radio, switch): >= 3:1 */
+  --nixa-color-border-control: #8b8b95;
+
+  /* Focus ring */
+  --nixa-color-ring: rgba(79, 70, 229, 0.7);
+  --nixa-color-ring-danger: rgba(220, 38, 38, 0.35);
+  --nixa-ring-width: 3px;
+  --nixa-ring: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+  --nixa-ring-offset-color: var(--nixa-color-surface);
+
+  /* Overlay / scrim */
+  --nixa-color-overlay: rgba(9, 9, 11, 0.45);
+  --nixa-backdrop-blur: 8px;
+
+  /* Code surfaces */
+  --nixa-color-code-bg: var(--nixa-neutral-50);
+  --nixa-color-code-border: var(--nixa-neutral-200);
+  --nixa-color-code-text: var(--nixa-neutral-800);
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: TYPOGRAPHY
+     ========================================================================== */
+  --nixa-font-family:
+    'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --nixa-font-family-display: var(--nixa-font-family);
+  --nixa-font-family-mono:
+    'Geist Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+
+  --nixa-font-size-2xs: 0.6875rem; /* 11px */
+  --nixa-font-size-xs: 0.75rem; /* 12px */
+  --nixa-font-size-sm: 0.8125rem; /* 13px */
+  --nixa-font-size-base: 0.875rem; /* 14px — the workhorse UI size */
+  --nixa-font-size-md: 0.875rem; /* 14px (alias, was 16px) */
+  --nixa-font-size-lg: 1rem; /* 16px */
+  --nixa-font-size-xl: 1.125rem; /* 18px */
+  --nixa-font-size-2xl: 1.375rem; /* 22px */
+  --nixa-font-size-3xl: 1.75rem; /* 28px */
+  --nixa-font-size-4xl: 2.25rem; /* 36px */
+  --nixa-font-size-5xl: 3rem; /* 48px */
+
+  --nixa-font-weight-regular: 400;
+  --nixa-font-weight-medium: 500;
+  --nixa-font-weight-semibold: 600;
+  --nixa-font-weight-bold: 700;
+
+  --nixa-line-height: 1.5;
+  --nixa-line-height-tight: 1.25;
+  --nixa-line-height-snug: 1.375;
+  --nixa-line-height-relaxed: 1.65;
+
+  --nixa-tracking-tighter: -0.03em;
+  --nixa-tracking-tight: -0.015em;
+  --nixa-tracking-normal: 0;
+  --nixa-tracking-wide: 0.02em;
+  --nixa-tracking-wider: 0.06em;
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: SPACING (4/8-point scale)
+     ========================================================================== */
+  --nixa-space-0: 0;
+  --nixa-space-px: 1px;
+  --nixa-space-0-5: 0.125rem; /* 2 */
+  --nixa-space-1: 0.25rem; /* 4 */
+  --nixa-space-1-5: 0.375rem; /* 6 */
+  --nixa-space-2: 0.5rem; /* 8 */
+  --nixa-space-2-5: 0.625rem; /* 10 */
+  --nixa-space-3: 0.75rem; /* 12 */
+  --nixa-space-3-5: 0.875rem; /* 14 */
+  --nixa-space-4: 1rem; /* 16 */
+  --nixa-space-5: 1.25rem; /* 20 */
+  --nixa-space-6: 1.5rem; /* 24 */
+  --nixa-space-7: 1.75rem; /* 28 */
+  --nixa-space-8: 2rem; /* 32 */
+  --nixa-space-9: 2.25rem; /* 36 */
+  --nixa-space-10: 2.5rem; /* 40 */
+  --nixa-space-11: 2.75rem; /* 44 */
+  --nixa-space-12: 3rem; /* 48 */
+  --nixa-space-14: 3.5rem; /* 56 */
+  --nixa-space-16: 4rem; /* 64 */
+  --nixa-space-20: 5rem; /* 80 */
+  --nixa-space-24: 6rem; /* 96 */
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: RADIUS
+     ========================================================================== */
+  --nixa-radius-none: 0;
+  --nixa-radius-xs: 0.25rem; /* 4 */
+  --nixa-radius-sm: 0.375rem; /* 6 */
+  --nixa-radius-md: 0.5rem; /* 8 */
+  --nixa-radius-lg: 0.625rem; /* 10 */
+  --nixa-radius-xl: 0.875rem; /* 14 */
+  --nixa-radius-2xl: 1.125rem; /* 18 */
+  --nixa-radius-3xl: 1.5rem; /* 24 */
+  --nixa-radius-full: 9999px;
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: ELEVATION
+     ========================================================================== */
+  --nixa-shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.05);
+  --nixa-shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.06);
+  --nixa-shadow-md: 0 4px 10px -2px rgba(9, 9, 11, 0.1), 0 2px 4px -2px rgba(9, 9, 11, 0.06);
+  --nixa-shadow-lg: 0 12px 28px -6px rgba(9, 9, 11, 0.14), 0 4px 10px -4px rgba(9, 9, 11, 0.08);
+  --nixa-shadow-xl: 0 24px 48px -12px rgba(9, 9, 11, 0.2), 0 8px 16px -8px rgba(9, 9, 11, 0.1);
+  --nixa-shadow-2xl: 0 40px 80px -20px rgba(9, 9, 11, 0.28);
+  --nixa-shadow-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  /* Crisp 1px top highlight used on solid controls for a subtle "lit" edge */
+  --nixa-shadow-raised: var(--nixa-shadow-xs), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: MOTION
+     ========================================================================== */
+  --nixa-duration-instant: 75ms;
+  --nixa-duration-fast: 150ms;
+  --nixa-duration-normal: 200ms;
+  --nixa-duration-slow: 300ms;
+  --nixa-duration-slower: 450ms;
+
+  --nixa-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nixa-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --nixa-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --nixa-transition-fast: var(--nixa-duration-fast) var(--nixa-ease-out);
+  --nixa-transition-normal: var(--nixa-duration-normal) var(--nixa-ease-out);
+  --nixa-transition-slow: var(--nixa-duration-slow) var(--nixa-ease-out);
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: CONTROL SIZING
+     ========================================================================== */
+  --nixa-control-height-xs: 1.625rem; /* 26 */
+  --nixa-control-height-sm: 2rem; /* 32 */
+  --nixa-control-height-md: 2.25rem; /* 36 */
+  --nixa-control-height-lg: 2.5rem; /* 40 */
+  --nixa-control-height-xl: 2.75rem; /* 44 */
+
+  /* ==========================================================================
+     LAYER 2 — SEMANTIC: LAYOUT & STACKING
+     ========================================================================== */
+  --nixa-container-sm: 40rem;
+  --nixa-container-md: 48rem;
+  --nixa-container-lg: 64rem;
+  --nixa-container-xl: 80rem;
+
+  --nixa-z-base: 0;
+  /* Popovers are portalled, so they must clear a modal they are opened from */
+  --nixa-z-dropdown: 1050;
+  --nixa-z-sticky: 900;
+  --nixa-z-overlay: 999;
+  --nixa-z-modal: 1000;
+  --nixa-z-toast: 1100;
+  --nixa-z-tooltip: 1200;
+}
+
+/* ============================================================================
+   DARK THEME
+   ========================================================================== */
+[data-theme='dark'] {
+  --nixa-ring: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+  color-scheme: dark;
+
+  /* Brand / primary */
+  --nixa-color-primary: var(--nixa-brand-550);
+  --nixa-color-primary-hover: var(--nixa-brand-600);
+  --nixa-color-primary-active: var(--nixa-brand-700);
+  --nixa-color-primary-fg: #ffffff;
+  --nixa-color-primary-soft: rgba(99, 102, 241, 0.16);
+  --nixa-color-primary-soft-hover: rgba(99, 102, 241, 0.24);
+  --nixa-color-primary-soft-fg: var(--nixa-brand-300);
+  --nixa-color-primary-border: rgba(129, 140, 248, 0.35);
+
+  /* Monochrome solid — inverts to light-on-dark */
+  --nixa-color-neutral-solid: var(--nixa-neutral-50);
+  --nixa-color-neutral-solid-hover: #ffffff;
+  --nixa-color-neutral-solid-active: var(--nixa-neutral-200);
+  --nixa-color-neutral-solid-fg: var(--nixa-neutral-1000);
+
+  /* Secondary */
+  --nixa-color-secondary: var(--nixa-neutral-400);
+  --nixa-color-secondary-hover: var(--nixa-neutral-300);
+  --nixa-color-secondary-soft: var(--nixa-neutral-850);
+  --nixa-color-secondary-soft-hover: var(--nixa-neutral-800);
+
+  /* Danger */
+  --nixa-color-danger: var(--nixa-red-600);
+  --nixa-color-danger-hover: var(--nixa-red-700);
+  --nixa-color-danger-text: var(--nixa-red-400);
+  --nixa-color-danger-fg: #ffffff;
+  --nixa-color-danger-soft: rgba(239, 68, 68, 0.16);
+  --nixa-color-danger-soft-hover: rgba(239, 68, 68, 0.24);
+  --nixa-color-danger-soft-fg: #fca5a5;
+  --nixa-color-danger-border: rgba(248, 113, 113, 0.32);
+
+  /* Success */
+  --nixa-color-success: var(--nixa-green-500);
+  --nixa-color-success-hover: var(--nixa-green-400);
+  --nixa-color-success-text: var(--nixa-green-400);
+  --nixa-color-success-fg: var(--nixa-neutral-1000);
+  --nixa-color-success-soft: rgba(34, 197, 94, 0.16);
+  --nixa-color-success-soft-hover: rgba(34, 197, 94, 0.24);
+  --nixa-color-success-soft-fg: #86efac;
+  --nixa-color-success-border: rgba(74, 222, 128, 0.32);
+
+  /* Warning */
+  --nixa-color-warning: var(--nixa-amber-500);
+  --nixa-color-warning-hover: var(--nixa-amber-400);
+  --nixa-color-warning-text: var(--nixa-amber-400);
+  --nixa-color-warning-fg: var(--nixa-neutral-1000);
+  --nixa-color-warning-soft: rgba(245, 158, 11, 0.16);
+  --nixa-color-warning-soft-hover: rgba(245, 158, 11, 0.24);
+  --nixa-color-warning-soft-fg: #fcd34d;
+  --nixa-color-warning-border: rgba(251, 191, 36, 0.32);
+
+  /* Info */
+  --nixa-color-info: var(--nixa-sky-500);
+  --nixa-color-info-hover: var(--nixa-sky-400);
+  --nixa-color-info-text: var(--nixa-sky-400);
+  --nixa-color-info-fg: var(--nixa-neutral-1000);
+  --nixa-color-info-soft: rgba(14, 165, 233, 0.16);
+  --nixa-color-info-soft-hover: rgba(14, 165, 233, 0.24);
+  --nixa-color-info-soft-fg: #7dd3fc;
+  --nixa-color-info-border: rgba(56, 189, 248, 0.32);
+
+  /* Text */
+  --nixa-color-text: var(--nixa-neutral-50);
+  --nixa-color-text-secondary: var(--nixa-neutral-300);
+  --nixa-color-text-muted: var(--nixa-neutral-400);
+  --nixa-color-text-subtle: #85858f;
+  --nixa-color-text-inverse: var(--nixa-neutral-1000);
+  --nixa-color-text-link: var(--nixa-brand-400);
+
+  /* Surfaces */
+  --nixa-color-surface: var(--nixa-neutral-1000);
+  --nixa-color-surface-muted: var(--nixa-neutral-950);
+  --nixa-color-surface-subtle: var(--nixa-neutral-900);
+  --nixa-color-surface-elevated: var(--nixa-neutral-900);
+  --nixa-color-surface-hover: rgba(250, 250, 250, 0.06);
+  --nixa-color-surface-active: rgba(250, 250, 250, 0.1);
+  --nixa-color-surface-inverse: var(--nixa-neutral-50);
+  --nixa-color-surface-glass: rgba(9, 9, 11, 0.72);
+
+  /* Borders */
+  --nixa-color-border: var(--nixa-neutral-800);
+  --nixa-color-border-subtle: var(--nixa-neutral-850);
+  --nixa-color-border-strong: var(--nixa-neutral-700);
+  --nixa-color-border-focus: var(--nixa-brand-400);
+  --nixa-color-border-control: #6b6b75;
+
+  /* Focus ring */
+  --nixa-color-ring: rgba(129, 140, 248, 0.65);
+  --nixa-color-ring-danger: rgba(248, 113, 113, 0.4);
+  --nixa-ring-offset-color: var(--nixa-color-surface);
+
+  /* Overlay */
+  --nixa-color-overlay: rgba(0, 0, 0, 0.72);
+
+  /* Code surfaces */
+  --nixa-color-code-bg: var(--nixa-neutral-950);
+  --nixa-color-code-border: var(--nixa-neutral-850);
+  --nixa-color-code-text: var(--nixa-neutral-200);
+
+  /* Elevation — dark UIs need deeper, softer shadows plus a lit top edge */
+  --nixa-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --nixa-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+  --nixa-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --nixa-shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --nixa-shadow-xl: 0 28px 56px -12px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  --nixa-shadow-2xl: 0 48px 96px -24px rgba(0, 0, 0, 0.8);
+  --nixa-shadow-raised: var(--nixa-shadow-xs), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Touch devices get larger targets without every consumer opting in */
+@media (pointer: coarse) {
+  :root {
+    --nixa-control-height-sm: 2.25rem;
+    --nixa-control-height-md: 2.75rem;
+    --nixa-control-height-lg: 3rem;
+  }
+}
+
+/* Baseline page styling so surfaces/typography are correct without extra setup */
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nixa-duration-instant: 1ms;
+    --nixa-duration-fast: 1ms;
+    --nixa-duration-normal: 1ms;
+    --nixa-duration-slow: 1ms;
+    --nixa-duration-slower: 1ms;
+  }
+}

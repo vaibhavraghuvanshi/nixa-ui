@@ -1,0 +1,14 @@
+.label {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nixa-space-1);
+}
+
+.required {
+  color: var(--nixa-color-danger-text);
+}

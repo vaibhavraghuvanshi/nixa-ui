@@ -1,0 +1,39 @@
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.default {
+  color: var(--nixa-color-text);
+}
+
+.muted {
+  color: var(--nixa-color-text-muted);
+}
+
+.inverse {
+  color: var(--nixa-color-text-inverse);
+}
+
+.danger {
+  color: var(--nixa-color-danger-text);
+}
+
+.success {
+  color: var(--nixa-color-success-text);
+}
+
+.warning {
+  color: var(--nixa-color-warning-text);
+}
+
+.info {
+  color: var(--nixa-color-info-text);
+}
+
+.icon svg {
+  display: block;
+}

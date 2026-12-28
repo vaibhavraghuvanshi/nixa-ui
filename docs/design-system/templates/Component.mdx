@@ -1,0 +1,143 @@
+{/*
+  CANONICAL COMPONENT DOC TEMPLATE
+  Copy this file to `src/components/<Category>/<Component>.mdx`,
+  keep the heading order — CI lints against it.
+*/}
+
+import { Meta, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
+import * as ComponentStories from './Component.stories';
+import {
+  Callout, DoDontGrid, PropsTable, TokensTable, KeyboardTable,
+  DevInfoBar, StatusBadge, RelatedComponents, ResponsivePreview, ThemePreview,
+} from '../../../.storybook/mdx-components';
+
+<Meta of={ComponentStories} />
+
+export const meta = {
+  status: 'stable',
+  category: 'forms',
+  a11y: 'AA',
+  bundleSize: '0.0kb',
+  dependencies: [],
+  figmaUrl: '',
+  relatedComponents: [],
+  sinceVersion: '0.1.0',
+};
+
+# ComponentName <StatusBadge status={meta.status} /> <StatusBadge status={`WCAG ${meta.a11y}`} />
+
+One-sentence description of what this component is and the primary use case it solves.
+
+<DevInfoBar
+  importStatement="import { ComponentName } from '@nixa-ui/react';"
+  packageName="@nixa-ui/react"
+  bundleSize={meta.bundleSize}
+  version={meta.sinceVersion}
+  dependencies={meta.dependencies}
+  a11yScore={meta.a11y}
+  githubPath="src/components/ComponentName/ComponentName.tsx"
+  figmaUrl={meta.figmaUrl}
+/>
+
+## Overview
+
+What it is, when to use it, when **not** to use it (link to the closest alternative if one exists).
+
+## Installation
+
+Part of the main package — no extra install required.
+
+## Import
+
+```tsx
+import { ComponentName } from '@nixa-ui/react';
+```
+
+## Usage
+
+<Primary />
+
+## Live Preview & Interactive Controls
+
+<Controls />
+
+## Variants
+
+<Canvas of={ComponentStories.Variants} />
+
+## Sizes
+
+<Canvas of={ComponentStories.Sizes} />
+
+## States
+
+<Canvas of={ComponentStories.States} />
+
+<Callout type="tip">Call out any non-obvious state behavior here.</Callout>
+
+## Accessibility
+
+Summary paragraph. Full role/ARIA/keyboard breakdown lives in the **Accessibility** tab below.
+
+### Keyboard Support
+
+<KeyboardTable
+  rows={[
+    { key: 'Tab', action: 'Move focus to/from the component' },
+    { key: 'Enter / Space', action: 'Activate' },
+  ]}
+/>
+
+## Examples
+
+<Stories includePrimary={false} />
+
+## Props & API
+
+<PropsTable of={ComponentStories} />
+
+### Events
+
+| Event | Payload | Fires when |
+|---|---|---|
+| `onChange` | `(value: T) => void` | value changes |
+
+## Composition
+
+<Canvas of={ComponentStories.Composition} />
+
+<DoDontGrid
+  do="Pair with Label + HelperText inside a form field."
+  dont="Don't nest interactive components inside the trigger."
+/>
+
+## Responsive Examples
+
+<ResponsivePreview of={ComponentStories.Default} />
+
+## Dark Mode
+
+<ThemePreview of={ComponentStories.Default} />
+
+## Design Tokens Used
+
+<TokensTable
+  rows={[
+    { token: 'color.primary', variable: '--nixa-color-primary', usage: 'Focus ring' },
+  ]}
+/>
+
+## Performance Notes
+
+Notes on memoization, virtualization thresholds, or layout-thrash avoidance, if applicable.
+
+## Related Components
+
+<RelatedComponents names={meta.relatedComponents} />
+
+---
+
+<Source of={ComponentStories.Default} />
+
+**Source Code:** [GitHub →](https://github.com/my-org/nixa-ui/tree/main/src/components/ComponentName)
+**Figma Reference:** [Open in Figma →](#)

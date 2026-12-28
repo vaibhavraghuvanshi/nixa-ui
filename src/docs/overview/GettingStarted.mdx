@@ -1,0 +1,115 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Button, Input, Stack } from '../../index';
+
+<Meta title="Overview/Getting Started" />
+
+# Getting Started
+
+You need React 18 or 19. There is nothing else to install and no configuration.
+
+## Install
+
+<Code language="bash" code={`npm install ${packageName}`} />
+
+## Add the styles
+
+Import the stylesheet once, where your app starts.
+
+<Code title="main.tsx" code={`import '${packageName}/styles.css';`} />
+
+## Use a component
+
+<Code
+  title="SignUp.tsx"
+  code={`
+  import { Button, Input, Stack } from '${packageName}';
+
+  export function SignUp() {
+    return (
+      <Stack gap={4}>
+        <Input label="Email" type="email" hint="We only use it to sign you in" />
+        <Button variant="primary">Create account</Button>
+      </Stack>
+    );
+  }`}
+/>
+
+<Demo>
+  <Stack gap={4} style={{ maxWidth: 320 }}>
+    <Input label="Email" type="email" hint="We only use it to sign you in" fullWidth />
+    <Button variant="primary">Create account</Button>
+  </Stack>
+</Demo>
+
+## Add a theme
+
+Wrap the app in `ThemeProvider` to follow the operating system and remember what people choose.
+
+<Code
+  title="main.tsx"
+  code={`
+  import { createRoot } from 'react-dom/client';
+  import { ThemeProvider } from '${packageName}';
+  import '${packageName}/styles.css';
+  import { App } from './App';
+
+  createRoot(document.getElementById('root')!).render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>,
+  );`}
+/>
+
+## Next.js and other server frameworks
+
+Components are marked `"use client"`, so you can use them from server components. Add the theme script to the document head to avoid a flash of the wrong theme.
+
+<Code
+  title="app/layout.tsx"
+  code={`
+  import { ThemeProvider } from '${packageName}';
+  import '${packageName}/styles.css';
+  import { ThemeScript } from './ThemeScript';
+
+  export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+      <html lang="en" suppressHydrationWarning>
+        <head>
+          <ThemeScript />
+        </head>
+        <body>
+          <ThemeProvider>{children}</ThemeProvider>
+        </body>
+      </html>
+    );
+  }`}
+/>
+
+<Code
+  title="app/ThemeScript.tsx"
+  code={`
+  'use client';
+
+  import { getThemeScript } from '${packageName}';
+
+  export function ThemeScript() {
+    return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
+  }`}
+/>
+
+## Security
+
+- Links drop `javascript:` and `vbscript:` addresses, and new tabs always get `rel="noopener noreferrer"`. With `asChild` or `as`, the element is yours, so check its URL yourself.
+- `FileUpload` checks name, type and size for convenience only. Anyone can bypass the browser, so check files again on your server.
+- `ErrorBoundary` hides the error's own message. Pass `showDetails` in development to see it.
+- With a Content Security Policy, give the theme script your nonce: `<script nonce={nonce} … />`. Server-rendered pages also need `style-src-attr 'unsafe-inline'`, because some components set sizes and positions in `style`.
+
+## What each import is for
+
+| Import | What it gives you |
+| --- | --- |
+| `styles.css` | Tokens and component styles |
+| `styles.layer.css` | The same styles inside `@layer nixa`, so any unlayered CSS of yours wins |
+| `tokens` | Token references for CSS-in-JS, safe in server components |
+| `legacy.css` | The old `--mcl-*` token names, for apps that still use them |

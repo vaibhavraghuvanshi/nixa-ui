@@ -1,0 +1,7 @@
+.errorMessage {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-danger-text);
+  margin: 0;
+}

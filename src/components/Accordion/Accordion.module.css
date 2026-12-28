@@ -1,0 +1,117 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-2);
+  font-family: var(--nixa-font-family);
+}
+
+.item {
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+  background-color: var(--nixa-color-surface);
+  overflow: hidden;
+  transition: border-color var(--nixa-transition-fast);
+}
+
+.item:hover {
+  border-color: var(--nixa-color-border-strong);
+}
+
+.itemDisabled {
+  opacity: 0.55;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nixa-space-3);
+  width: 100%;
+  padding: var(--nixa-space-3-5) var(--nixa-space-4);
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-medium);
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--nixa-transition-fast);
+}
+
+.trigger:hover:not(:disabled) {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--nixa-color-ring);
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--nixa-color-text-muted);
+  transition: transform var(--nixa-transition-normal);
+}
+
+.iconOpen {
+  transform: rotate(180deg);
+  color: var(--nixa-color-text);
+}
+
+.content {
+  padding: 0 var(--nixa-space-4) var(--nixa-space-4);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* One card, hairlines between items */
+.joined {
+  gap: 0;
+  overflow: hidden;
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+}
+
+.plain {
+  gap: 0;
+}
+
+.joined > .item,
+.plain > .item {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.joined > .item + .item,
+.plain > .item {
+  border-top: 1px solid var(--nixa-color-border);
+}
+
+.plain > .item:last-child {
+  border-bottom: 1px solid var(--nixa-color-border);
+}
+
+.plain .trigger,
+.plain .content {
+  padding-inline: var(--nixa-space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}

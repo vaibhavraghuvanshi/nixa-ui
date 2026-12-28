@@ -1,0 +1,127 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-2-5);
+  font-family: var(--nixa-font-family);
+}
+
+.groupLabel {
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text);
+}
+
+.options {
+  display: flex;
+  gap: var(--nixa-space-3);
+}
+
+.optionsHorizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--nixa-space-4);
+}
+
+.optionsVertical {
+  flex-direction: column;
+  gap: var(--nixa-space-2-5);
+}
+
+.field {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--nixa-space-2-5);
+  cursor: pointer;
+}
+
+.fieldDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.radio {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.125rem 0 0;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border-control);
+  border-radius: var(--nixa-radius-full);
+  cursor: inherit;
+  transition:
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-fast);
+}
+
+.radio:hover:not(:disabled) {
+  border-color: var(--nixa-color-primary);
+}
+
+.radio:focus-visible {
+  outline: none;
+  border-color: var(--nixa-color-border-focus);
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.radio:checked {
+  border-color: var(--nixa-color-primary);
+  border-width: 1px;
+}
+
+.radio:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--nixa-radius-full);
+  background-color: var(--nixa-color-primary);
+  animation: dot-in var(--nixa-duration-fast) var(--nixa-ease-out);
+}
+
+@keyframes dot-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+.radio:disabled {
+  cursor: not-allowed;
+  background-color: var(--nixa-color-surface-muted);
+}
+
+.label {
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-0-5);
+  min-width: 0;
+}
+
+.description {
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text-muted);
+}
+
+@media (pointer: coarse) {
+  .field {
+    padding-block: var(--nixa-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio::after {
+    animation: none;
+  }
+}

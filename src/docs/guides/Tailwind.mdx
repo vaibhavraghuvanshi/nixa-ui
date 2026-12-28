@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+
+<Meta title="Guides/Tailwind CSS" />
+
+# Tailwind CSS
+
+The two work side by side. Use the layered stylesheet, so your utilities win over component styles.
+
+## Tailwind 4
+
+<Code
+  language="css"
+  title="app.css"
+  code={`
+  @layer theme, base, nixa, components, utilities;
+  @import 'tailwindcss';
+  @import '${packageName}/styles.layer.css';
+
+  @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+  @theme inline {
+    --color-primary: var(--nixa-color-primary);
+    --color-surface: var(--nixa-color-surface);
+    --color-muted: var(--nixa-color-text-muted);
+    --color-line: var(--nixa-color-border);
+  }`}
+/>
+
+Now `bg-primary`, `text-muted` and `border-line` match the components in both themes, and `dark:` follows the same switch.
+
+<Code code={`<Button className="mt-6 w-full">Continue</Button>`} />
+
+<Callout>
+  Component styles sit in a layer here, so any CSS of yours outside a layer beats them too. That includes broad rules such as `button {}`.
+</Callout>

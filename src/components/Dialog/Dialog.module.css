@@ -1,0 +1,6 @@
+.dialogFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nixa-space-2);
+}

@@ -1,0 +1,171 @@
+/* Badge
+   `tone` selects between a saturated fill (`solid`) and a tinted wash (`soft`).
+   Colors resolve through --nixa-badge-* so a single instance can be recolored:
+
+     <Badge style={{ '--nixa-badge-bg': '#111', '--nixa-badge-fg': '#fff' }} />
+*/
+
+.badge {
+  --nixa-badge-bg: var(--nixa-color-surface-muted);
+  --nixa-badge-fg: var(--nixa-color-text);
+  --nixa-badge-border: transparent;
+  --nixa-badge-radius: var(--nixa-radius-sm);
+  --nixa-badge-height: 1.375rem;
+  --nixa-badge-padding-x: var(--nixa-space-2);
+  --nixa-badge-font-size: var(--nixa-font-size-xs);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nixa-space-1-5);
+  box-sizing: border-box;
+  height: var(--nixa-badge-height);
+  padding-inline: var(--nixa-badge-padding-x);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-badge-font-size);
+  font-weight: var(--nixa-font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--nixa-tracking-tight);
+  white-space: nowrap;
+  color: var(--nixa-badge-fg);
+  background-color: var(--nixa-badge-bg);
+  border: 1px solid var(--nixa-badge-border);
+  border-radius: var(--nixa-badge-radius);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────── */
+.sm {
+  --nixa-badge-height: 1.125rem;
+  --nixa-badge-padding-x: var(--nixa-space-1-5);
+  --nixa-badge-font-size: var(--nixa-font-size-2xs);
+  gap: var(--nixa-space-1);
+}
+
+.md {
+  --nixa-badge-height: 1.375rem;
+  --nixa-badge-padding-x: var(--nixa-space-2);
+  --nixa-badge-font-size: var(--nixa-font-size-xs);
+}
+
+.lg {
+  --nixa-badge-height: 1.625rem;
+  --nixa-badge-padding-x: var(--nixa-space-2-5);
+  --nixa-badge-font-size: var(--nixa-font-size-sm);
+}
+
+/* ── Shape ─────────────────────────────────────────────────────────────── */
+.rounded {
+  --nixa-badge-radius: var(--nixa-radius-sm);
+}
+
+.pill {
+  --nixa-badge-radius: var(--nixa-radius-full);
+}
+
+/* ── Solid tone ────────────────────────────────────────────────────────── */
+.solid.primary {
+  --nixa-badge-bg: var(--nixa-color-primary);
+  --nixa-badge-fg: var(--nixa-color-primary-fg);
+}
+
+.solid.secondary {
+  --nixa-badge-bg: var(--nixa-color-secondary);
+  --nixa-badge-fg: var(--nixa-color-text-inverse);
+}
+
+.solid.success {
+  --nixa-badge-bg: var(--nixa-color-success);
+  --nixa-badge-fg: var(--nixa-color-success-fg);
+}
+
+.solid.warning {
+  --nixa-badge-bg: var(--nixa-color-warning);
+  --nixa-badge-fg: var(--nixa-color-warning-fg);
+}
+
+.solid.danger {
+  --nixa-badge-bg: var(--nixa-color-danger);
+  --nixa-badge-fg: var(--nixa-color-danger-fg);
+}
+
+.solid.info {
+  --nixa-badge-bg: var(--nixa-color-info);
+  --nixa-badge-fg: var(--nixa-color-info-fg);
+}
+
+.solid.neutral {
+  --nixa-badge-bg: var(--nixa-color-neutral-solid);
+  --nixa-badge-fg: var(--nixa-color-neutral-solid-fg);
+}
+
+.solid.outline {
+  --nixa-badge-bg: transparent;
+  --nixa-badge-fg: var(--nixa-color-text);
+  --nixa-badge-border: var(--nixa-color-border);
+}
+
+/* ── Soft tone ─────────────────────────────────────────────────────────── */
+.soft.primary {
+  --nixa-badge-bg: var(--nixa-color-primary-soft);
+  --nixa-badge-fg: var(--nixa-color-primary-soft-fg);
+  --nixa-badge-border: var(--nixa-color-primary-border);
+}
+
+.soft.secondary,
+.soft.neutral {
+  --nixa-badge-bg: var(--nixa-color-secondary-soft);
+  --nixa-badge-fg: var(--nixa-color-text-secondary);
+  --nixa-badge-border: var(--nixa-color-border-subtle);
+}
+
+.soft.success {
+  --nixa-badge-bg: var(--nixa-color-success-soft);
+  --nixa-badge-fg: var(--nixa-color-success-soft-fg);
+  --nixa-badge-border: var(--nixa-color-success-border);
+}
+
+.soft.warning {
+  --nixa-badge-bg: var(--nixa-color-warning-soft);
+  --nixa-badge-fg: var(--nixa-color-warning-soft-fg);
+  --nixa-badge-border: var(--nixa-color-warning-border);
+}
+
+.soft.danger {
+  --nixa-badge-bg: var(--nixa-color-danger-soft);
+  --nixa-badge-fg: var(--nixa-color-danger-soft-fg);
+  --nixa-badge-border: var(--nixa-color-danger-border);
+}
+
+.soft.info {
+  --nixa-badge-bg: var(--nixa-color-info-soft);
+  --nixa-badge-fg: var(--nixa-color-info-soft-fg);
+  --nixa-badge-border: var(--nixa-color-info-border);
+}
+
+.soft.outline {
+  --nixa-badge-bg: transparent;
+  --nixa-badge-fg: var(--nixa-color-text-secondary);
+  --nixa-badge-border: var(--nixa-color-border);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────────── */
+.dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  border-radius: var(--nixa-radius-full);
+  background-color: currentColor;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.icon > svg {
+  width: 0.875em;
+  height: 0.875em;
+}

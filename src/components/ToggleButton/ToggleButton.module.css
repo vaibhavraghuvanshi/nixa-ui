@@ -1,0 +1,61 @@
+/* ToggleButton
+   Inherits base geometry from Button.module.css. Colors are driven by
+   [data-pressed] + [data-variant] so specificity always beats the base class
+   regardless of stylesheet order. */
+
+.toggle[data-pressed='false'] {
+  --nixa-button-bg: transparent;
+  --nixa-button-bg-hover: var(--nixa-color-surface-hover);
+  --nixa-button-bg-active: var(--nixa-color-surface-active);
+  --nixa-button-fg: var(--nixa-color-text-secondary);
+  --nixa-button-border: var(--nixa-color-border);
+  --nixa-button-border-hover: var(--nixa-color-border-strong);
+}
+
+.toggle[data-pressed='false']:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+}
+
+/* Pressed — solid fill per variant */
+.toggle[data-pressed='true'][data-variant='primary'] {
+  --nixa-button-bg: var(--nixa-color-primary);
+  --nixa-button-bg-hover: var(--nixa-color-primary-hover);
+  --nixa-button-bg-active: var(--nixa-color-primary-active);
+  --nixa-button-fg: var(--nixa-color-primary-fg);
+  --nixa-button-border: transparent;
+}
+
+.toggle[data-pressed='true'][data-variant='default'],
+.toggle[data-pressed='true'][data-variant='outline'],
+.toggle[data-pressed='true'][data-variant='ghost'],
+.toggle[data-pressed='true'][data-variant='link'] {
+  --nixa-button-bg: var(--nixa-color-neutral-solid);
+  --nixa-button-bg-hover: var(--nixa-color-neutral-solid-hover);
+  --nixa-button-bg-active: var(--nixa-color-neutral-solid-active);
+  --nixa-button-fg: var(--nixa-color-neutral-solid-fg);
+  --nixa-button-border: transparent;
+}
+
+.toggle[data-pressed='true'][data-variant='secondary'],
+.toggle[data-pressed='true'][data-variant='soft'] {
+  --nixa-button-bg: var(--nixa-color-primary-soft);
+  --nixa-button-bg-hover: var(--nixa-color-primary-soft-hover);
+  --nixa-button-fg: var(--nixa-color-primary-soft-fg);
+  --nixa-button-border: var(--nixa-color-primary-border);
+}
+
+.toggle[data-pressed='true'][data-variant='destructive'],
+.toggle[data-pressed='true'][data-variant='danger'] {
+  --nixa-button-bg: var(--nixa-color-danger);
+  --nixa-button-bg-hover: var(--nixa-color-danger-hover);
+  --nixa-button-fg: var(--nixa-color-danger-fg);
+  --nixa-button-border: transparent;
+  --nixa-button-ring: var(--nixa-color-ring-danger);
+}
+
+.toggle[data-pressed='true'][data-variant='success'] {
+  --nixa-button-bg: var(--nixa-color-success);
+  --nixa-button-bg-hover: var(--nixa-color-success-hover);
+  --nixa-button-fg: var(--nixa-color-success-fg);
+  --nixa-button-border: transparent;
+}

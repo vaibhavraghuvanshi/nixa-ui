@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+
+<Meta title="Guides/Helpers" />
+
+# Helpers
+
+## cn
+
+Joins class names and skips anything falsy.
+
+<Code code={`cn('card', isActive && 'card--active', className);`} />
+
+## tokens
+
+Typed references to the CSS variables, for inline styles and CSS-in-JS. They follow the theme. Import from the `tokens` path in server components.
+
+<Code code={`import { tokens } from '${packageName}/tokens';\n\n<div style={{ color: tokens.color.textMuted }} />;`} />
+
+## spaceVar
+
+Turns a step on the spacing scale into its CSS variable.
+
+<Code code={`spaceVar(4); // 'var(--nixa-space-4)'`} />

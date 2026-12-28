@@ -1,0 +1,5 @@
+.grid {
+  display: grid;
+  box-sizing: border-box;
+  font-family: var(--nixa-font-family);
+}

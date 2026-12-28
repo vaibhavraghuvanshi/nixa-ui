@@ -1,0 +1,64 @@
+.input {
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.withStepper {
+  padding-inline-end: 0;
+  overflow: hidden;
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-inline-start: 1px solid var(--nixa-color-border);
+}
+
+.stepperButton {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition:
+    color var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast);
+}
+
+.stepperButton + .stepperButton {
+  border-top: 1px solid var(--nixa-color-border);
+}
+
+.stepperButton:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.stepperButton:active:not(:disabled) {
+  background-color: var(--nixa-color-surface-active);
+}
+
+.stepperButton:disabled {
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .stepperButton {
+    width: 2.75rem;
+  }
+}

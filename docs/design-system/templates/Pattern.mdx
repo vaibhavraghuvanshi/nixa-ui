@@ -1,0 +1,51 @@
+{/*
+  CANONICAL PATTERN DOC TEMPLATE
+  Copy to `src/patterns/<PatternName>.mdx`.
+  Patterns document *composition*, not a single component's API.
+*/}
+
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DoDontGrid, RelatedComponents } from '../../.storybook/mdx-components';
+
+<Meta title="Patterns/PatternName" />
+
+# Pattern Name
+
+One paragraph: the real-world problem this pattern solves and when to reach for it.
+
+## Components used
+
+<RelatedComponents names={['ComponentA', 'ComponentB', 'ComponentC']} />
+
+## Anatomy
+
+A labeled diagram or annotated code sandbox showing how the pieces fit together.
+
+## Implementation
+
+```tsx
+// Minimal, copy-pasteable, production-ready example.
+```
+
+<Callout type="tip">A non-obvious best practice specific to this pattern.</Callout>
+
+## Variations
+
+Alternate versions of the pattern (e.g. "Dashboard Layout" → sidebar-left vs. topbar-only vs. sidebar+topbar).
+
+## Responsive behavior
+
+How the composition adapts across desktop / tablet / mobile.
+
+## Accessibility considerations
+
+Anything beyond what's already documented on the individual components (focus order across the composition, landmark roles, etc.).
+
+<DoDontGrid
+  do="A concrete recommended approach."
+  dont="A common mistake when assembling this pattern."
+/>
+
+## Related patterns
+
+Links to other Patterns pages that share components or complement this one.

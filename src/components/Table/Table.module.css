@@ -1,0 +1,159 @@
+.wrapper {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+  background-color: var(--nixa-color-surface);
+}
+
+.wrapper:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: -2px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text);
+}
+
+.sizeSm {
+  font-size: var(--nixa-font-size-sm);
+}
+
+.sizeLg {
+  font-size: var(--nixa-font-size-base);
+}
+
+.stickyHeader thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--nixa-color-surface-muted);
+  box-shadow: inset 0 -1px 0 var(--nixa-color-border);
+}
+
+.caption {
+  caption-side: bottom;
+  padding: var(--nixa-space-3) var(--nixa-space-4);
+  font-size: var(--nixa-font-size-sm);
+  color: var(--nixa-color-text-muted);
+  text-align: start;
+}
+
+.head {
+  padding: var(--nixa-space-2-5) var(--nixa-space-4);
+  text-align: start;
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text-muted);
+  background-color: var(--nixa-color-surface-muted);
+  border-bottom: 1px solid var(--nixa-color-border);
+  white-space: nowrap;
+}
+
+.sizeSm .head,
+.sizeSm .cell {
+  padding: var(--nixa-space-2) var(--nixa-space-3);
+}
+
+.sizeLg .head,
+.sizeLg .cell {
+  padding: var(--nixa-space-3-5) var(--nixa-space-5);
+}
+
+.cell {
+  padding: var(--nixa-space-3) var(--nixa-space-4);
+  border-bottom: 1px solid var(--nixa-color-border-subtle);
+  vertical-align: middle;
+}
+
+/* No trailing rule above the rounded container edge */
+.table tbody tr:last-child .cell {
+  border-bottom: none;
+}
+
+.striped tbody tr:nth-child(even) {
+  background-color: var(--nixa-color-surface-muted);
+}
+
+.hoverable tbody tr {
+  transition: background-color var(--nixa-transition-fast);
+}
+
+.hoverable tbody tr:hover {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.table [data-align='center'] {
+  text-align: center;
+}
+
+.table [data-align='end'] {
+  text-align: end;
+}
+
+/* Negative margins let the button fill the cell without moving its text */
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nixa-space-1);
+  min-height: 1.75rem;
+  margin: -0.25rem calc(var(--nixa-space-2) * -1);
+  padding: 0 var(--nixa-space-2);
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast);
+}
+
+[data-align='end'] > .sortButton {
+  flex-direction: row-reverse;
+}
+
+.sortButton:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-active);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}
+
+.sortButtonActive {
+  color: var(--nixa-color-text);
+}
+
+.sortHint {
+  opacity: 0.6;
+}
+
+.table .selectCell {
+  width: 1px;
+  padding-inline-end: 0;
+}
+
+.table tbody tr[data-selected] {
+  background-color: var(--nixa-color-primary-soft);
+}
+
+.table tbody .emptyRow:hover {
+  background-color: transparent;
+}
+
+.empty {
+  padding: var(--nixa-space-12) var(--nixa-space-8);
+  text-align: center;
+  color: var(--nixa-color-text-muted);
+}

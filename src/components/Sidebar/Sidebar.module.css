@@ -1,0 +1,213 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 100%;
+  background-color: var(--nixa-color-surface-muted);
+  border-inline-end: 1px solid var(--nixa-color-border);
+  font-family: var(--nixa-font-family);
+  color: var(--nixa-color-text);
+  transition: width var(--nixa-transition-normal);
+  overflow: hidden;
+}
+
+.collapsed {
+  width: 3.75rem;
+}
+
+.closed {
+  width: 0;
+  visibility: hidden;
+  border-inline-end: none;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nixa-space-2);
+  min-height: 3.5rem;
+  padding: var(--nixa-space-2) var(--nixa-space-3);
+  border-bottom: 1px solid var(--nixa-color-border-subtle);
+  font-weight: var(--nixa-font-weight-semibold);
+  letter-spacing: var(--nixa-tracking-tight);
+  flex-shrink: 0;
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--nixa-radius-md);
+  background: transparent;
+  color: var(--nixa-color-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--nixa-transition-fast),
+    color var(--nixa-transition-fast);
+}
+
+.toggle:hover {
+  background-color: var(--nixa-color-surface-hover);
+  color: var(--nixa-color-text);
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--nixa-space-2);
+}
+
+.footer {
+  padding: var(--nixa-space-3);
+  border-top: 1px solid var(--nixa-color-border-subtle);
+  flex-shrink: 0;
+}
+
+.collapsed .headerContent,
+.collapsed .footer {
+  display: none;
+}
+
+.collapsed .header {
+  justify-content: center;
+}
+
+.toggleIcon {
+  transition: transform var(--nixa-transition-normal);
+}
+
+.collapsed .toggleIcon {
+  transform: rotate(180deg);
+}
+
+/* ── Items ─────────────────────────────────────────────────────────────── */
+.group + .group {
+  margin-top: var(--nixa-space-5);
+}
+
+.groupLabel {
+  padding: var(--nixa-space-1) var(--nixa-space-3);
+  overflow: hidden;
+  font-size: var(--nixa-font-size-xs);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+  white-space: nowrap;
+}
+
+.collapsed .groupLabel {
+  visibility: hidden;
+}
+
+.itemWrapper {
+  display: flex;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2-5);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.125rem;
+  padding: 0 var(--nixa-space-3);
+  overflow: hidden;
+  font-family: inherit;
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-secondary);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--nixa-transition-fast),
+    color var(--nixa-transition-fast);
+}
+
+.navItem:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: -2px;
+}
+
+.navItemActive,
+.navItemActive:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-active);
+}
+
+.itemIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--nixa-color-text-muted);
+}
+
+.navItemActive .itemIcon {
+  color: var(--nixa-color-text-link);
+}
+
+.itemIcon > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.itemLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemBadge {
+  flex-shrink: 0;
+  font-size: var(--nixa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text-muted);
+}
+
+/* Clipped, not removed, so the label still names the link */
+.collapsed .itemLabel,
+.collapsed .itemBadge {
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .navItem {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .toggleIcon {
+    transition: none;
+  }
+}

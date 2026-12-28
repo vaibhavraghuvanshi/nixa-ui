@@ -1,0 +1,195 @@
+/* Fixed stack of toasts. Items slide in from the edge the stack is pinned to. */
+.viewport {
+  --toast-y: 0.75rem;
+
+  position: fixed;
+  right: var(--nixa-space-4);
+  bottom: calc(var(--nixa-space-4) + env(safe-area-inset-bottom));
+  z-index: var(--nixa-z-toast);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--nixa-space-2-5);
+  width: min(100vw - var(--nixa-space-8), 24rem);
+  pointer-events: none;
+}
+
+.viewport[data-position^='top'] {
+  --toast-y: -0.75rem;
+
+  top: calc(var(--nixa-space-4) + env(safe-area-inset-top));
+  bottom: auto;
+  flex-direction: column;
+}
+
+.viewport[data-position$='left'] {
+  right: auto;
+  left: var(--nixa-space-4);
+}
+
+.viewport[data-position$='center'] {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.item {
+  pointer-events: auto;
+  animation: toast-in var(--nixa-duration-slow) var(--nixa-ease-out);
+}
+
+.item[data-state='closed'] {
+  pointer-events: none;
+  animation: toast-out var(--nixa-duration-fast) ease-in forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--toast-y)) scale(0.97);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.toast {
+  --nixa-toast-accent: var(--nixa-color-text-muted);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nixa-space-3);
+  padding: var(--nixa-space-3-5) var(--nixa-space-4);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+  background-color: var(--nixa-color-surface-elevated);
+  box-shadow: var(--nixa-shadow-lg);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+  box-sizing: border-box;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-semibold);
+  letter-spacing: var(--nixa-tracking-tight);
+  line-height: 1.25rem;
+}
+
+.description {
+  margin: var(--nixa-space-0-5) 0 0;
+  color: var(--nixa-color-text-muted);
+  line-height: var(--nixa-line-height-relaxed);
+}
+
+.dismissButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.125rem -0.25rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--nixa-radius-sm);
+  background: transparent;
+  color: var(--nixa-color-text-muted);
+  cursor: pointer;
+  font-size: var(--nixa-font-size-base);
+  line-height: 1;
+  transition:
+    background-color var(--nixa-transition-fast),
+    color var(--nixa-transition-fast);
+}
+
+.dismissButton:hover {
+  background-color: var(--nixa-color-surface-hover);
+  color: var(--nixa-color-text);
+}
+
+.dismissButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 1.25rem;
+  color: var(--nixa-toast-accent);
+}
+
+.action {
+  flex-shrink: 0;
+  height: 1.75rem;
+  margin-block: -0.25rem;
+  padding: 0 var(--nixa-space-2-5);
+  font-family: inherit;
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text);
+  background: transparent;
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-sm);
+  cursor: pointer;
+}
+
+.action:hover {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}
+
+.spinner {
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--nixa-radius-full);
+  animation: toast-spin 0.65s linear infinite;
+}
+
+@keyframes toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info {
+  --nixa-toast-accent: var(--nixa-color-info-text);
+}
+
+.success {
+  --nixa-toast-accent: var(--nixa-color-success-text);
+}
+
+.warning {
+  --nixa-toast-accent: var(--nixa-color-warning-text);
+}
+
+.danger {
+  --nixa-toast-accent: var(--nixa-color-danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item[data-state='closed'] {
+    animation: none;
+  }
+}

@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+
+<Meta title="Guides/Hooks" />
+
+# Hooks
+
+## useTheme
+
+The current theme, and ways to change it. Shares state with `ThemeProvider`.
+
+<Code code={`const { theme, preference, setTheme, toggleTheme } = useTheme();\n\nsetTheme('system');`} />
+
+`theme` is what is on screen, `light` or `dark`. `preference` is what was chosen, which can be `system`.
+
+## useDisclosure
+
+Open and closed state for modals, drawers and the like.
+
+<Code
+  code={`
+  const settings = useDisclosure();
+
+  <Button onClick={settings.open}>Settings</Button>
+  <Modal open={settings.isOpen} onClose={settings.close} title="Settings" />`}
+/>
+
+## useHotkey
+
+Runs a function on a shortcut. `mod` is Command on a Mac and Control elsewhere. Single keys are ignored while someone is typing.
+
+<Code code={`useHotkey('mod+s', (event) => {\n  event.preventDefault();\n  save();\n});`} />
+
+## useClipboard
+
+Copies text. `copied` stays true for two seconds. `copy` resolves to `false` if the browser refused.
+
+<Code code={`const { copied, copy } = useClipboard();\n\n<Button onClick={() => copy(link)}>{copied ? 'Copied' : 'Copy link'}</Button>`} />
+
+## useMediaQuery
+
+Whether a media query matches. It is `false` on the server, so write the query for the case you want to add.
+
+<Code code={`const isWide = useMediaQuery('(min-width: 1024px)');`} />
+
+## useControllableState
+
+Lets your own component work both controlled and uncontrolled, like the ones here.
+
+<Code
+  code={`
+  function Toggle({ value, defaultValue = false, onChange }: ToggleProps) {
+    const [on, setOn] = useControllableState({ value, defaultValue, onChange });
+    return <button aria-pressed={on} onClick={() => setOn(!on)}>Mute</button>;
+  }`}
+/>

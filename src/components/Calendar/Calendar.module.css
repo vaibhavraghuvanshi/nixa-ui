@@ -1,0 +1,132 @@
+.calendar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 18.5rem;
+  font-family: var(--nixa-font-family);
+  color: var(--nixa-color-text);
+}
+
+.bordered {
+  padding: var(--nixa-space-3);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--nixa-space-2);
+}
+
+.title {
+  font-size: var(--nixa-font-size-base);
+  font-weight: var(--nixa-font-weight-semibold);
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+}
+
+.navButton:hover:not(:disabled) {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.navButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.navButton:focus-visible,
+.day:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 1px;
+}
+
+:global([dir='rtl']) .navIcon {
+  transform: scaleX(-1);
+}
+
+.grid {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.125rem;
+}
+
+.weekday {
+  padding: var(--nixa-space-1-5) 0;
+  font-size: var(--nixa-font-size-xs);
+  color: var(--nixa-color-text-muted);
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--nixa-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--nixa-color-text);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+}
+
+.day:hover:not([aria-disabled]) {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.outside {
+  color: var(--nixa-color-text-subtle);
+}
+
+.today {
+  font-weight: var(--nixa-font-weight-semibold);
+}
+
+/* A dot, so today and the selection never look alike */
+.today::after {
+  position: absolute;
+  bottom: 0.25rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  content: '';
+  background-color: currentColor;
+  border-radius: var(--nixa-radius-full);
+}
+
+.day[aria-disabled] {
+  color: var(--nixa-color-text-subtle);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.selected,
+.selected:hover:not([aria-disabled]) {
+  color: var(--nixa-color-primary-fg);
+  background-color: var(--nixa-color-primary);
+}

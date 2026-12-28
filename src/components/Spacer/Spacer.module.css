@@ -1,0 +1,7 @@
+.spacer {
+  flex-shrink: 0;
+}
+
+.grow {
+  flex: 1;
+}

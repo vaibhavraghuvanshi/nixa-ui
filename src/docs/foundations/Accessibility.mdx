@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+Components are built to meet WCAG 2.1 AA. That covers the parts we control. Labels, headings and the words you write are still up to you.
+
+## What you get
+
+- **Keyboard support** following the ARIA Authoring Practices. Each component page lists its keys.
+- **Focus that goes somewhere sensible.** Overlays take focus when they open, keep it, and give it back when they close.
+- **Contrast.** Text tokens reach 4.5:1 and control borders reach 3:1 in both themes.
+- **Announcements** for things that change on their own, such as toasts, search results and moved cards.
+- **Bigger touch targets** on touch screens.
+
+## What to check yourself
+
+- Icon-only buttons have a label. `IconButton` requires one.
+- Every field has a visible `label`. A placeholder disappears as soon as someone types.
+- Headings go down one level at a time. On `Heading`, `as` sets the level and `size` sets the look.
+- Colour is never the only sign of something. Add text or an icon.
+- Toasts are not the only place important information appears.
+
+## Shared keys
+
+<KeyboardTable
+  keys={[
+    ['Tab, Shift Tab', 'Move to the next or previous control'],
+    ['Enter, Space', 'Activate the focused control'],
+    ['Escape', 'Close the topmost overlay'],
+    ['Arrow keys', 'Move inside a menu, list, tab bar, tree or calendar'],
+  ]}
+/>
+
+## Testing
+
+The Accessibility panel under each story runs axe on it. Automated checks catch only some problems, so also go through your screens with a keyboard and a screen reader.

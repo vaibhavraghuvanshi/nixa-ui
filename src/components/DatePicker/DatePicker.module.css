@@ -1,0 +1,62 @@
+.control {
+  position: relative;
+  display: flex;
+}
+
+.trigger {
+  gap: var(--nixa-space-2);
+  min-width: 11rem;
+  white-space: nowrap;
+}
+
+/* The column decides, so a narrow one must not overflow */
+.fullWidth {
+  min-width: 0;
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.withClear {
+  padding-inline-end: 2.25rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--nixa-color-text-muted);
+}
+
+.clear {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--nixa-space-1-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: auto 0;
+  padding: 0;
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-sm);
+  cursor: pointer;
+}
+
+.clear:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}
+
+.popup {
+  width: 17.5rem;
+  max-height: none;
+  padding: var(--nixa-space-3);
+}

@@ -1,0 +1,247 @@
+/* Preview-canvas and docs-page chrome for the Nixa UI Storybook.
+   ----------------------------------------------------------------------------
+   Component styles come from CSS Modules; this file only styles the
+   surrounding documentation surface.
+
+   Every value resolves from a `--nixa-*` token, so light and dark mode are both
+   covered by the `[data-theme]` block in `src/tokens/tokens.css` — there are no
+   mode-specific colors hardcoded here. */
+
+/* ── Canvas ─────────────────────────────────────────────────────────────── */
+html:root {
+  --nixa-font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --nixa-font-family-mono: 'Geist Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+}
+
+html,
+body,
+.sb-show-main,
+#storybook-root,
+#storybook-docs {
+  background-color: var(--nixa-color-surface);
+  color: var(--nixa-color-text);
+}
+
+body {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--nixa-color-primary-soft);
+  color: var(--nixa-color-text);
+}
+
+/* Scrollbars follow the theme instead of staying light-on-dark */
+* {
+  scrollbar-color: var(--nixa-color-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--nixa-color-border-strong);
+  border: 3px solid transparent;
+  border-radius: var(--nixa-radius-full);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--nixa-color-text-subtle);
+}
+
+/* ── Docs page shell ────────────────────────────────────────────────────── */
+.sbdocs.sbdocs-wrapper {
+  padding: 3rem 1.5rem 6rem;
+  background-color: var(--nixa-color-surface);
+}
+
+.sbdocs.sbdocs-content {
+  max-width: 52rem;
+}
+
+/* The homepage uses the full width and needs no table of contents */
+.sbdocs.sbdocs-content:has([data-docs-wide]) {
+  max-width: 72rem;
+}
+
+.sbdocs-wrapper:has([data-docs-wide]) > :not(.sbdocs-content) {
+  display: none;
+}
+
+/* ── Docs prose ─────────────────────────────────────────────────────────────
+   Only direct children of the page are styled. A plain `.sbdocs a` would reach
+   into the live previews and restyle the components themselves. */
+
+.sbdocs-content > h1,
+.sbdocs-content > h2,
+:is(.sbdocs-content, .sbdocs-content .sb-anchor) > h3,
+.sbdocs-content > h4 {
+  font-family: var(--nixa-font-family);
+  font-weight: var(--nixa-font-weight-semibold);
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text);
+  text-wrap: balance;
+}
+
+.sbdocs-content > h1 {
+  margin: 0 0 0.75rem;
+  font-size: var(--nixa-font-size-4xl);
+  line-height: 1.15;
+  letter-spacing: var(--nixa-tracking-tighter);
+}
+
+.sbdocs-content > h2 {
+  margin: 3.5rem 0 1rem;
+  padding: 0;
+  font-size: var(--nixa-font-size-2xl);
+  line-height: var(--nixa-line-height-snug);
+  border: none;
+}
+
+:is(.sbdocs-content, .sbdocs-content .sb-anchor) > h3 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: var(--nixa-font-size-xl);
+  line-height: var(--nixa-line-height-snug);
+}
+
+.sbdocs-content > p,
+.sbdocs-content > :is(ul, ol):not(.sb-unstyled) > li {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-lg);
+  line-height: 1.7;
+  color: var(--nixa-color-text-secondary);
+}
+
+.sbdocs-content > :is(p, ul, ol, table):not(.sb-unstyled) a {
+  color: var(--nixa-color-text-link);
+  text-decoration: underline;
+  text-decoration-color: var(--nixa-color-primary-border);
+  text-underline-offset: 3px;
+}
+
+.sbdocs-content > :is(p, ul, ol, table):not(.sb-unstyled) a:hover {
+  text-decoration-color: currentColor;
+}
+
+.sbdocs-content > p > code,
+.sbdocs-content > :is(ul, ol):not(.sb-unstyled) > li > code,
+.sbdocs-content > table code,
+.sbdocs-content > h3 > code {
+  padding: 0.15em 0.35em;
+  font-family: var(--nixa-font-family-mono);
+  font-size: 0.875em;
+  color: var(--nixa-color-code-text);
+  background-color: var(--nixa-color-code-bg);
+  border: 1px solid var(--nixa-color-code-border);
+  border-radius: var(--nixa-radius-xs);
+}
+
+.sbdocs-content > table {
+  width: 100%;
+  margin: 1.5rem 0;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  border-collapse: collapse;
+}
+
+.sbdocs-content > table tr {
+  background: none;
+  border: none;
+}
+
+.sbdocs-content > table th,
+.sbdocs-content > table td {
+  padding: 0.625rem 0.75rem;
+  color: var(--nixa-color-text-secondary);
+  text-align: start;
+  border: none;
+  border-bottom: 1px solid var(--nixa-color-border);
+}
+
+.sbdocs-content > table th {
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+}
+
+.docblock-source {
+  border: 1px solid var(--nixa-color-border) !important;
+  border-radius: var(--nixa-radius-lg) !important;
+  box-shadow: none !important;
+}
+
+/* ── Story previews ─────────────────────────────────────────────────────── */
+.sbdocs .docblock-preview,
+.sb-story-wrapper,
+.docs-story {
+  border-radius: var(--nixa-radius-lg);
+}
+
+.sbdocs .docs-story {
+  background-color: var(--nixa-color-surface);
+}
+
+/* ── Props tables ───────────────────────────────────────────────────────── */
+.docblock-argstable {
+  font-family: var(--nixa-font-family);
+  border-radius: var(--nixa-radius-lg);
+  overflow: hidden;
+}
+
+.docblock-argstable th {
+  font-size: var(--nixa-font-size-sm) !important;
+  font-weight: var(--nixa-font-weight-medium) !important;
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text-muted) !important;
+  background-color: var(--nixa-color-surface-muted) !important;
+  border-color: var(--nixa-color-border) !important;
+}
+
+.docblock-argstable td {
+  font-size: var(--nixa-font-size-base) !important;
+  line-height: var(--nixa-line-height-snug) !important;
+  color: var(--nixa-color-text-secondary) !important;
+  border-color: var(--nixa-color-border-subtle) !important;
+}
+
+.docblock-argstable td strong,
+.docblock-argstable td span {
+  color: var(--nixa-color-text) !important;
+}
+
+/* Prop description + default-value cells read as secondary information */
+.docblock-argstable td div:last-child,
+.docblock-argstable code {
+  font-size: var(--nixa-font-size-sm) !important;
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────── */
+.sbdocs-toc--custom {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+}
+
+.sbdocs-toc--custom a {
+  color: var(--nixa-color-text-muted);
+}
+
+.sbdocs-toc--custom a:hover {
+  color: var(--nixa-color-text);
+}
+
+/* Hide it before it runs off the edge */
+@media (max-width: 75rem) {
+  .sbdocs-wrapper > :has(.sbdocs-toc--custom) {
+    display: none;
+  }
+}

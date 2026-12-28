@@ -1,0 +1,54 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nixa-space-1);
+  height: 1.25rem;
+  padding-inline: var(--nixa-space-1-5);
+  box-sizing: border-box;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-2xs);
+  font-weight: var(--nixa-font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--nixa-tracking-tight);
+  white-space: nowrap;
+  border-radius: var(--nixa-radius-xs);
+  border: 1px solid var(--nixa-color-border);
+  background-color: var(--nixa-color-surface-muted);
+  color: var(--nixa-color-text-muted);
+}
+
+.primary {
+  border-color: var(--nixa-color-primary-border);
+  background-color: var(--nixa-color-primary-soft);
+  color: var(--nixa-color-primary-soft-fg);
+}
+
+.secondary {
+  border-color: var(--nixa-color-border);
+  background-color: var(--nixa-color-secondary-soft);
+  color: var(--nixa-color-text-secondary);
+}
+
+.success {
+  border-color: var(--nixa-color-success-border);
+  background-color: var(--nixa-color-success-soft);
+  color: var(--nixa-color-success-soft-fg);
+}
+
+.warning {
+  border-color: var(--nixa-color-warning-border);
+  background-color: var(--nixa-color-warning-soft);
+  color: var(--nixa-color-warning-soft-fg);
+}
+
+.danger {
+  border-color: var(--nixa-color-danger-border);
+  background-color: var(--nixa-color-danger-soft);
+  color: var(--nixa-color-danger-soft-fg);
+}
+
+.info {
+  border-color: var(--nixa-color-info-border);
+  background-color: var(--nixa-color-info-soft);
+  color: var(--nixa-color-info-soft-fg);
+}

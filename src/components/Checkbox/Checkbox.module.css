@@ -1,0 +1,133 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nixa-space-1-5);
+  font-family: var(--nixa-font-family);
+}
+
+.field {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--nixa-space-2-5);
+  cursor: pointer;
+}
+
+.fieldDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Custom control: the native input is restyled rather than replaced, so
+   keyboard, form, and indeterminate behavior all stay native. */
+.checkbox {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.125rem 0 0;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border-control);
+  border-radius: var(--nixa-radius-xs);
+  cursor: inherit;
+  transition:
+    background-color var(--nixa-transition-fast),
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-fast);
+}
+
+.checkbox:hover:not(:disabled) {
+  border-color: var(--nixa-color-primary);
+}
+
+.checkbox:focus-visible {
+  outline: none;
+  border-color: var(--nixa-color-border-focus);
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+.checkbox:checked,
+.checkbox:indeterminate {
+  background-color: var(--nixa-color-primary);
+  border-color: var(--nixa-color-primary);
+}
+
+.checkbox:checked::after,
+.checkbox:indeterminate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--nixa-color-primary-fg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 0.75rem;
+  mask-size: 0.75rem;
+  animation: check-in var(--nixa-duration-fast) var(--nixa-ease-out);
+}
+
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.checkbox:checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.checkbox:indeterminate::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+
+.checkbox[aria-invalid='true'] {
+  border-color: var(--nixa-color-danger);
+}
+
+.checkbox:disabled:not(:checked):not(:indeterminate) {
+  background-color: var(--nixa-color-surface-subtle);
+}
+
+.checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.label {
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+}
+
+.hint,
+.errorText {
+  margin: 0;
+  font-size: var(--nixa-font-size-sm);
+  line-height: var(--nixa-line-height-snug);
+  padding-left: calc(1rem + var(--nixa-space-2-5));
+}
+
+.hint {
+  color: var(--nixa-color-text-muted);
+}
+
+.errorText {
+  color: var(--nixa-color-danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox::after {
+    animation: none;
+  }
+}
+
+/* Comfortable tap height without changing the visual size */
+@media (pointer: coarse) {
+  .field {
+    padding-block: var(--nixa-space-2);
+  }
+}

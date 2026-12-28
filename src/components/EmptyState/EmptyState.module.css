@@ -1,0 +1,56 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nixa-space-2);
+  padding: var(--nixa-space-12) var(--nixa-space-6);
+  text-align: center;
+  font-family: var(--nixa-font-family);
+  color: var(--nixa-color-text-muted);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--nixa-space-2);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+  background-color: var(--nixa-color-surface);
+  box-shadow: var(--nixa-shadow-xs);
+  color: var(--nixa-color-text-muted);
+  font-size: var(--nixa-font-size-xl);
+}
+
+.icon > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--nixa-font-size-lg);
+  font-weight: var(--nixa-font-weight-semibold);
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text);
+}
+
+.description {
+  margin: 0;
+  max-width: 26rem;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-muted);
+}
+
+.action {
+  margin-top: var(--nixa-space-4);
+}
+
+.bordered {
+  border: 1px dashed var(--nixa-color-border-strong);
+  border-radius: var(--nixa-radius-xl);
+}

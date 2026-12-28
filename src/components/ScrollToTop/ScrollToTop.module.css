@@ -1,0 +1,41 @@
+.button {
+  position: fixed;
+  inset-inline-end: var(--nixa-space-6);
+  bottom: var(--nixa-space-6);
+  z-index: var(--nixa-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-full);
+  background: var(--nixa-color-surface);
+  color: var(--nixa-color-text);
+  box-shadow: var(--nixa-shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition:
+    opacity var(--nixa-transition-normal),
+    visibility var(--nixa-transition-normal),
+    transform var(--nixa-transition-normal),
+    background-color var(--nixa-transition-fast);
+}
+
+.button:hover {
+  background: var(--nixa-color-surface-muted);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 2px;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}

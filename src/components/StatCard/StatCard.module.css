@@ -1,0 +1,62 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nixa-space-2);
+}
+
+.label {
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--nixa-color-text-subtle);
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.value {
+  margin-top: var(--nixa-space-2);
+  font-size: var(--nixa-font-size-2xl);
+  font-weight: var(--nixa-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 2rem;
+  letter-spacing: var(--nixa-tracking-tight);
+  color: var(--nixa-color-text);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nixa-space-1-5);
+  margin-top: var(--nixa-space-1);
+  font-size: var(--nixa-font-size-sm);
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-weight: var(--nixa-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.positive {
+  color: var(--nixa-color-success-text);
+}
+
+.negative {
+  color: var(--nixa-color-danger-text);
+}
+
+.neutral,
+.help {
+  color: var(--nixa-color-text-muted);
+}

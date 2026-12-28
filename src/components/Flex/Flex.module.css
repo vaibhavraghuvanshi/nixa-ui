@@ -1,0 +1,9 @@
+.flex {
+  display: flex;
+  box-sizing: border-box;
+  font-family: var(--nixa-font-family);
+}
+
+.inline {
+  display: inline-flex;
+}

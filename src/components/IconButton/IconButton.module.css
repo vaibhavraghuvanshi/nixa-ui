@@ -1,0 +1,33 @@
+/* IconButton
+   Inherits the full variant/size system from Button.module.css; this file only
+   holds the square-target refinements specific to a label-less control. */
+
+.iconButton[data-size='xs'] {
+  --nixa-button-icon-size: 0.875rem;
+}
+
+.iconButton[data-size='sm'] {
+  --nixa-button-icon-size: 1rem;
+}
+
+.iconButton[data-size='md'] {
+  --nixa-button-icon-size: 1.125rem;
+}
+
+.iconButton[data-size='lg'] {
+  --nixa-button-icon-size: 1.25rem;
+}
+
+.iconButton[data-size='xl'] {
+  --nixa-button-icon-size: 1.5rem;
+}
+
+.icon {
+  line-height: 0;
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

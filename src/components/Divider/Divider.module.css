@@ -1,0 +1,40 @@
+.horizontal {
+  border: none;
+  border-top: 1px solid var(--nixa-color-border);
+  margin: 0;
+  width: 100%;
+}
+
+.vertical {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--nixa-color-border);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.withLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-3);
+  border: none;
+  background: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.line {
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--nixa-color-border);
+  margin: 0;
+}
+
+.label {
+  color: var(--nixa-color-text-muted);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+  white-space: nowrap;
+}

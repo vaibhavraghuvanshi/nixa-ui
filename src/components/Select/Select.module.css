@@ -1,0 +1,30 @@
+.control {
+  padding: 0;
+}
+
+/* The native control covers the whole shell, so all of it is clickable */
+.select {
+  padding-inline: var(--nixa-field-padding-x) var(--nixa-space-8);
+  line-height: normal;
+  text-overflow: ellipsis;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.control > span:first-child {
+  margin-inline: var(--nixa-field-padding-x) calc(var(--nixa-field-padding-x) * -1);
+}
+
+/* Native option lists inherit the page surface, not the control surface */
+.select option,
+.select optgroup {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+}
+
+.chevron {
+  position: absolute;
+  inset-inline-end: var(--nixa-space-2-5);
+  color: var(--nixa-color-text-muted);
+  pointer-events: none;
+}

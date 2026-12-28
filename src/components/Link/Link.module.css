@@ -1,0 +1,40 @@
+.link {
+  font-family: var(--nixa-font-family);
+  font-size: inherit;
+  text-decoration: none;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  border-radius: var(--nixa-radius-xs);
+  transition: color var(--nixa-transition-fast);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 2px;
+}
+
+.default {
+  color: var(--nixa-color-text-link);
+}
+
+.default:hover {
+  color: color-mix(in srgb, var(--nixa-color-text-link) 80%, var(--nixa-color-text));
+}
+
+.muted {
+  color: var(--nixa-color-text-muted);
+}
+
+.muted:hover {
+  color: var(--nixa-color-text);
+}
+
+.underlineAlways,
+.underlineHover:hover {
+  text-decoration-line: underline;
+}
+
+.underlineNone,
+.underlineNone:hover {
+  text-decoration-line: none;
+}

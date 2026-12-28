@@ -1,0 +1,124 @@
+.snackbar {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-4);
+  min-width: min(100%, 20rem);
+  max-width: min(100vw - var(--nixa-space-8), 36rem);
+  padding: var(--nixa-space-3) var(--nixa-space-4);
+  border-radius: var(--nixa-radius-lg);
+  background-color: var(--nixa-color-surface-inverse);
+  color: var(--nixa-color-text-inverse);
+  box-sizing: border-box;
+  box-shadow: var(--nixa-shadow-lg);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-snug);
+  animation: nixa-snackbar-in var(--nixa-duration-slow) var(--nixa-ease-out);
+}
+
+.viewport {
+  position: fixed;
+  bottom: var(--nixa-space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--nixa-z-toast);
+  width: max-content;
+  max-width: calc(100vw - var(--nixa-space-8));
+  pointer-events: none;
+}
+
+.viewport .snackbar {
+  pointer-events: auto;
+}
+
+.viewport[data-state='closed'] .snackbar {
+  animation: nixa-snackbar-out var(--nixa-duration-fast) ease-in forwards;
+}
+
+@keyframes nixa-snackbar-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+@keyframes nixa-snackbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+}
+
+.action {
+  flex-shrink: 0;
+}
+
+.closeButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: calc(var(--nixa-space-1) * -1);
+  padding: 0;
+  border: none;
+  border-radius: var(--nixa-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--nixa-font-size-base);
+  line-height: 1;
+  opacity: 0.7;
+  transition:
+    opacity var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast);
+}
+
+.closeButton:hover {
+  opacity: 1;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.closeButton:focus-visible {
+  outline: none;
+  opacity: 1;
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* `info` is the plain inverse surface; the rest carry meaning */
+.info {
+  color: var(--nixa-color-text-inverse);
+}
+
+.success {
+  background-color: var(--nixa-color-success);
+  color: var(--nixa-color-success-fg);
+}
+
+.warning {
+  background-color: var(--nixa-color-warning);
+  color: var(--nixa-color-warning-fg);
+}
+
+.danger {
+  background-color: var(--nixa-color-danger);
+  color: var(--nixa-color-danger-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snackbar,
+  .viewport[data-state='closed'] .snackbar {
+    animation: none;
+  }
+}

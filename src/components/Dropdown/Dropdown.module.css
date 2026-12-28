@@ -1,0 +1,13 @@
+.dropdown {
+  display: inline-block;
+  font-family: var(--nixa-font-family);
+}
+
+.trigger {
+  display: inline-flex;
+}
+
+.menu {
+  min-width: 12rem;
+  max-height: min(28rem, var(--nixa-available-height, 28rem));
+}

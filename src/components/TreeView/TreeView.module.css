@@ -1,0 +1,95 @@
+.tree {
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  color: var(--nixa-color-text);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  outline: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-1);
+  min-height: 1.875rem;
+  padding-inline-end: var(--nixa-space-2);
+  border-radius: var(--nixa-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.row:hover {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.item:focus-visible > .row {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: -2px;
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background-color: var(--nixa-color-primary-soft);
+  color: var(--nixa-color-primary-soft-fg);
+  font-weight: var(--nixa-font-weight-medium);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nixa-color-text-muted);
+  cursor: pointer;
+  border-radius: var(--nixa-radius-sm);
+  flex-shrink: 0;
+}
+
+.toggle:hover {
+  background-color: var(--nixa-color-surface-active);
+}
+
+.togglePlaceholder {
+  width: 1.25rem;
+  flex-shrink: 0;
+}
+
+.toggleIcon {
+  transition: transform var(--nixa-transition-fast);
+}
+
+.toggleIconExpanded {
+  transform: rotate(90deg);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--nixa-color-text-muted);
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (pointer: coarse) {
+  .row {
+    min-height: 2.75rem;
+  }
+}

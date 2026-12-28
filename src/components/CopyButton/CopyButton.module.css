@@ -1,0 +1,30 @@
+.icon {
+  display: inline-flex;
+  animation: copy-in var(--nixa-duration-fast) var(--nixa-ease-out);
+}
+
+.copied {
+  color: var(--nixa-color-success-text);
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}

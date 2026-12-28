@@ -1,0 +1,187 @@
+.card {
+  --nixa-card-bg: var(--nixa-color-surface);
+  --nixa-card-border: transparent;
+  --nixa-card-radius: var(--nixa-radius-xl);
+  --nixa-card-shadow: none;
+
+  box-sizing: border-box;
+  position: relative;
+  font-family: var(--nixa-font-family);
+  color: var(--nixa-color-text);
+  text-decoration: none;
+  background-color: var(--nixa-card-bg);
+  border: 1px solid var(--nixa-card-border);
+  border-radius: var(--nixa-card-radius);
+  box-shadow: var(--nixa-card-shadow);
+  overflow: hidden;
+  transition:
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-normal),
+    background-color var(--nixa-transition-fast);
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────── */
+.outlined {
+  --nixa-card-bg: var(--nixa-color-surface);
+}
+
+.withBorder {
+  --nixa-card-border: var(--nixa-color-border);
+}
+
+.elevated {
+  --nixa-card-bg: var(--nixa-color-surface-elevated);
+  --nixa-card-border: var(--nixa-color-border-subtle);
+  --nixa-card-shadow: var(--nixa-shadow-md);
+}
+
+.filled {
+  --nixa-card-bg: var(--nixa-color-surface-muted);
+  --nixa-card-border: transparent;
+}
+
+.glass {
+  --nixa-card-bg: var(--nixa-color-surface-glass);
+  --nixa-card-border: var(--nixa-color-border-subtle);
+  --nixa-card-shadow: var(--nixa-shadow-lg);
+  backdrop-filter: blur(var(--nixa-backdrop-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--nixa-backdrop-blur)) saturate(180%);
+}
+
+.hoverable {
+  cursor: pointer;
+}
+
+.hoverable:hover {
+  --nixa-card-border: var(--nixa-color-border-strong);
+  --nixa-card-shadow: var(--nixa-shadow-md);
+}
+
+.hoverable:focus-visible {
+  outline: none;
+  --nixa-card-border: var(--nixa-color-border-focus);
+  box-shadow: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
+}
+
+/* ── Elevation ─────────────────────────────────────────────────────────── */
+.shadowSm {
+  --nixa-card-shadow: var(--nixa-shadow-sm);
+}
+
+.shadowMd {
+  --nixa-card-shadow: var(--nixa-shadow-md);
+}
+
+.shadowLg {
+  --nixa-card-shadow: var(--nixa-shadow-lg);
+}
+
+/* ── Radius ────────────────────────────────────────────────────────────── */
+.radiusNone {
+  --nixa-card-radius: var(--nixa-radius-none);
+}
+.radiusSm {
+  --nixa-card-radius: var(--nixa-radius-sm);
+}
+.radiusMd {
+  --nixa-card-radius: var(--nixa-radius-md);
+}
+.radiusLg {
+  --nixa-card-radius: var(--nixa-radius-lg);
+}
+.radiusXl {
+  --nixa-card-radius: var(--nixa-radius-xl);
+}
+.radius2xl {
+  --nixa-card-radius: var(--nixa-radius-2xl);
+}
+
+/* ── Padding scale ─────────────────────────────────────────────────────── */
+.padding0 {
+  padding: var(--nixa-space-0);
+}
+.padding1 {
+  padding: var(--nixa-space-1);
+}
+.padding2 {
+  padding: var(--nixa-space-2);
+}
+.padding3 {
+  padding: var(--nixa-space-3);
+}
+.padding4 {
+  padding: var(--nixa-space-4);
+}
+.padding5 {
+  padding: var(--nixa-space-5);
+}
+.padding6 {
+  padding: var(--nixa-space-6);
+}
+.padding8 {
+  padding: var(--nixa-space-8);
+}
+.padding10 {
+  padding: var(--nixa-space-10);
+}
+.padding12 {
+  padding: var(--nixa-space-12);
+}
+
+/* ── Sections ──────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-1);
+  padding: var(--nixa-space-5) var(--nixa-space-5) var(--nixa-space-3);
+  font-size: var(--nixa-font-size-lg);
+  font-weight: var(--nixa-font-weight-semibold);
+  letter-spacing: var(--nixa-tracking-tight);
+  line-height: var(--nixa-line-height-snug);
+  color: var(--nixa-color-text);
+}
+
+.headerDivided {
+  padding-bottom: var(--nixa-space-4);
+  border-bottom: 1px solid var(--nixa-color-border-subtle);
+}
+
+.body {
+  padding: var(--nixa-space-3) var(--nixa-space-5);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+}
+
+/* Collapse doubled gaps when sections are stacked */
+.header + .body {
+  padding-top: var(--nixa-space-1);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  padding: var(--nixa-space-3) var(--nixa-space-5) var(--nixa-space-5);
+}
+
+.footerDivided {
+  padding-top: var(--nixa-space-4);
+  border-top: 1px solid var(--nixa-color-border-subtle);
+}
+
+.alignStart {
+  justify-content: flex-start;
+}
+
+.alignCenter {
+  justify-content: center;
+}
+
+.alignEnd {
+  justify-content: flex-end;
+}
+
+.alignBetween {
+  justify-content: space-between;
+}

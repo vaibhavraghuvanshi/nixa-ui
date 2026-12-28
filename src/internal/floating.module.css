@@ -1,0 +1,134 @@
+/* Surfaces that float above the page: menus, listboxes, popovers, calendars.
+   Position comes from usePosition; this file owns look and motion. */
+
+.surface {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--nixa-z-dropdown);
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  max-height: min(20rem, var(--nixa-available-height, 20rem));
+  margin: 0;
+  padding: var(--nixa-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height);
+  color: var(--nixa-color-text);
+  list-style: none;
+  background-color: var(--nixa-color-surface-elevated);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-lg);
+  box-shadow: var(--nixa-shadow-lg);
+  outline: none;
+  --nixa-float-x: 0;
+  --nixa-float-y: -4px;
+  transform-origin: top;
+  animation: float-in var(--nixa-duration-fast) var(--nixa-ease-out);
+}
+
+.surface[data-side='top'] {
+  --nixa-float-y: 4px;
+  transform-origin: bottom;
+}
+
+.surface[data-side='left'] {
+  --nixa-float-x: 4px;
+  --nixa-float-y: 0;
+  transform-origin: right;
+}
+
+.surface[data-side='right'] {
+  --nixa-float-x: -4px;
+  --nixa-float-y: 0;
+  transform-origin: left;
+}
+
+/* Exits are quicker than entrances: the user has already moved on */
+.surface[data-state='closed'] {
+  pointer-events: none;
+  animation: float-out var(--nixa-duration-instant) ease-in forwards;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--nixa-float-x), var(--nixa-float-y)) scale(0.98);
+  }
+}
+
+@keyframes float-out {
+  to {
+    opacity: 0;
+    transform: translate(var(--nixa-float-x), var(--nixa-float-y)) scale(0.98);
+  }
+}
+
+/* ── Rows shared by listboxes and menus ────────────────────────────────── */
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2rem;
+  padding: var(--nixa-space-1-5) var(--nixa-space-2);
+  color: var(--nixa-color-text);
+  border-radius: var(--nixa-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.optionLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.optionActive,
+.option:hover:not(.optionDisabled) {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.optionDisabled {
+  color: var(--nixa-color-text-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.optionCheck {
+  flex-shrink: 0;
+  color: var(--nixa-color-primary);
+  visibility: hidden;
+}
+
+:global([data-theme='dark']) .optionCheck {
+  color: var(--nixa-color-primary-soft-fg);
+}
+
+.option[aria-selected='true'] .optionCheck {
+  visibility: visible;
+}
+
+.empty {
+  padding: var(--nixa-space-4) var(--nixa-space-3);
+  font-size: var(--nixa-font-size-sm);
+  color: var(--nixa-color-text-muted);
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  .option {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface,
+  .surface[data-state='closed'] {
+    animation: none;
+  }
+}

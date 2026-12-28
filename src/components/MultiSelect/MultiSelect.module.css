@@ -1,0 +1,30 @@
+.trigger {
+  justify-content: space-between;
+  min-width: 12rem;
+}
+
+.value {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--nixa-space-1);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.chip {
+  min-width: 0;
+  padding: 0.0625rem var(--nixa-space-1-5);
+  overflow: hidden;
+  font-size: var(--nixa-font-size-sm);
+  text-overflow: ellipsis;
+  background-color: var(--nixa-color-surface-subtle);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xs);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--nixa-color-text-muted);
+}
