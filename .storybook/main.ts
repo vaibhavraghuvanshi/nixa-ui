@@ -3,7 +3,16 @@ import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   stories: ['../src/docs/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
-  staticDirs: ['./static'],
+  staticDirs: [
+    './static',
+    // The sidebar loads apart from the docs, so it needs its own copy of the font
+    {
+      from: '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+      to: '/fonts/geist.woff2',
+    },
+  ],
+  // Storybook's own onboarding tips
+  features: { sidebarOnboardingChecklist: false },
   addons: [
     '@storybook/addon-links',
     {

@@ -19,6 +19,8 @@ const toolbar = {
 };
 
 function applyManagerTheme(theme: NixaTheme) {
+  // For the sidebar styles in manager-head.html
+  document.documentElement.dataset.theme = theme;
   addons.setConfig({
     theme: theme === 'light' ? lightTheme : darkTheme,
     enableShortcuts: true,

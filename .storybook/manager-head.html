@@ -4,3 +4,144 @@
 />
 <meta property="og:title" content="Nixa UI" />
 <meta property="og:description" content="Accessible, themeable React components in TypeScript." />
+<!--
+  Sidebar styles. Row heights stay as Storybook sets them, because it positions
+  each row itself. After a major Storybook update, check the selectors still match.
+-->
+<style>
+  @font-face {
+    font-family: 'Geist Variable';
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('./fonts/geist.woff2') format('woff2');
+  }
+
+  :root {
+    --side-text: #a1a1aa;
+    --side-strong: #fafafa;
+    --side-hover: rgb(255 255 255 / 0.06);
+    --side-line: #27272a;
+    --side-current: #c7d2fe;
+    --side-current-bg: rgb(99 102 241 / 0.18);
+    --side-accent: #818cf8;
+  }
+
+  :root[data-theme='light'] {
+    --side-text: #52525b;
+    --side-strong: #09090b;
+    --side-hover: rgb(9 9 11 / 0.05);
+    --side-line: #e4e4e7;
+    --side-current: #4338ca;
+    --side-current-bg: #eef2ff;
+    --side-accent: #4f46e5;
+  }
+
+  /* Logo mark beside the name */
+  #storybook-sidebar-region a[href='/'] {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  #storybook-sidebar-region a[href='/']::before {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    content: '';
+    background: url('./favicon.svg') center / contain no-repeat;
+  }
+
+  /* Rows */
+  #storybook-explorer-menu .sidebar-item {
+    font-size: 14px;
+    color: var(--side-text);
+  }
+
+  #storybook-explorer-menu .sidebar-item::before {
+    border-radius: 6px;
+  }
+
+  #storybook-explorer-menu .sidebar-item:hover {
+    color: var(--side-strong);
+  }
+
+  #storybook-explorer-menu .sidebar-item:hover::before {
+    background: var(--side-hover);
+  }
+
+  #storybook-explorer-menu .sidebar-item[data-expanded='true'] {
+    font-weight: 500;
+    color: var(--side-strong);
+  }
+
+  /* Section titles */
+  #storybook-explorer-menu .sidebar-subheading {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--side-strong);
+  }
+
+  /* Copies of the parent rows, pinned to the top while scrolling */
+  #storybook-explorer-menu [data-sticky-item-id] {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--side-strong);
+  }
+
+  #storybook-explorer-menu [data-sticky-item-id]:first-child {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Pages and examples need no icon. Things that open show their arrow. */
+  #storybook-explorer-menu
+    .sidebar-item:is([data-nodetype='document'], [data-nodetype='story'])
+    [role='gridcell']
+    > div
+    > svg,
+  #storybook-explorer-menu .static-only {
+    display: none;
+  }
+
+  /* Lines the names up with the title above them */
+  #storybook-explorer-menu
+    .sidebar-item:is([data-nodetype='document'], [data-nodetype='story'])
+    [role='gridcell']
+    > div {
+    margin-inline-start: -6px;
+  }
+
+  #storybook-explorer-menu .hover-only {
+    display: inline-flex;
+    opacity: 1;
+  }
+
+  #storybook-explorer-menu :is([slot='chevron'], [data-testid='sticky-collapse']) svg {
+    color: var(--side-text);
+  }
+
+  #storybook-explorer-menu [data-indent-line] {
+    background-color: var(--side-line);
+  }
+
+  /* Where you are */
+  #storybook-explorer-menu .sidebar-item[data-selected='true'] {
+    font-weight: 500;
+    color: var(--side-current);
+  }
+
+  #storybook-explorer-menu .sidebar-item[data-selected='true']::before {
+    background: var(--side-current-bg);
+  }
+
+  #storybook-explorer-menu .sidebar-item[data-selected='true'] svg {
+    color: var(--side-current);
+  }
+
+  #storybook-explorer-menu .sidebar-item[data-selected='true'] [data-selection-line] {
+    background-color: var(--side-accent);
+  }
+</style>
