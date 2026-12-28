@@ -1,6 +1,14 @@
----
-nixa-ui: minor
----
+# nixa-ui
+
+## 0.1.1
+
+### Patch Changes
+
+- The README and npm page link to the website and docs at [nixa-ui.vercel.app](https://nixa-ui.vercel.app). The components have not changed.
+
+## 0.1.0
+
+### Minor Changes
 
 First full release.
 
