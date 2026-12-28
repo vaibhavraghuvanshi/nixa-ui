@@ -11,7 +11,7 @@ Accessible React components in TypeScript. Theme them with CSS variables and shi
 ## Install
 
 ```bash
-npm install @my-org/nixa-ui
+npm install nixa-ui
 ```
 
 ## Use
@@ -19,8 +19,8 @@ npm install @my-org/nixa-ui
 Import the stylesheet once, where your app starts, then use the components.
 
 ```tsx
-import { Button, Input, Stack, ThemeProvider } from '@my-org/nixa-ui';
-import '@my-org/nixa-ui/styles.css';
+import { Button, Input, Stack, ThemeProvider } from 'nixa-ui';
+import 'nixa-ui/styles.css';
 
 export function App() {
   return (
@@ -35,6 +35,44 @@ export function App() {
 ```
 
 It works the same in plain JavaScript.
+
+### Next.js and other server frameworks
+
+The components are already marked as client components, so you can render them from a server component. To avoid a flash of the wrong theme, add `getThemeScript()` to the page's `<head>`:
+
+```tsx
+'use client';
+
+import { getThemeScript } from 'nixa-ui';
+
+export function ThemeScript() {
+  return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
+}
+```
+
+Add `suppressHydrationWarning` to your `<html>` element, because the script sets the theme before React loads.
+
+### What you can import
+
+| Import                     | What it gives you                                                        |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `nixa-ui`                  | Components, hooks and helpers                                            |
+| `nixa-ui/styles.css`       | Tokens and component styles                                              |
+| `nixa-ui/styles.layer.css` | The same styles inside `@layer nixa`, so any unlayered CSS of yours wins |
+| `nixa-ui/tokens`           | Token references for CSS-in-JS, safe in server components                |
+
+## Components
+
+| Category   | Components                                                                                                                                                                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundation | `Box`, `Flex`, `Grid`, `Stack`, `Spacer`, `Divider`, `Container`, `Text`, `Heading`, `Link`, `Icon`                                                                                                                                                                                          |
+| Buttons    | `Button`, `IconButton`, `ToggleButton`, `LoadingButton`, `LinkButton`, `ButtonGroup`, `CopyButton`                                                                                                                                                                                           |
+| Forms      | `Input`, `PasswordInput`, `EmailInput`, `NumberInput`, `SearchInput`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select`, `MultiSelect`, `Autocomplete`, `SegmentedControl`, `DatePicker`, `Slider`, `Rating`, `OTPInput`, `FileUpload`, `FormField`, `Label`, `HelperText`, `ErrorMessage` |
+| Navigation | `Navbar`, `Sidebar`, `Breadcrumb`, `Tabs`, `Pagination`, `Menu`, `Dropdown`, `Drawer`, `Stepper`, `CommandPalette`                                                                                                                                                                           |
+| Display    | `Card`, `StatCard`, `Avatar`, `Badge`, `Chip`, `Tag`, `Tooltip`, `Popover`, `Accordion`, `Collapse`, `ProgressBar`, `CircularProgress`, `Skeleton`, `EmptyState`, `Timeline`, `Kbd`, `CodeBlock`                                                                                             |
+| Feedback   | `Alert`, `Toast`, `Snackbar`, `Modal`, `Dialog`, `Spinner`                                                                                                                                                                                                                                   |
+| Data       | `Table`, `List`, `TreeView`, `Calendar`, `KanbanBoard`                                                                                                                                                                                                                                       |
+| Utilities  | `ThemeProvider`, `ThemeSwitcher`, `LanguageSwitcher`, `ScrollToTop`, `InfiniteScroll`, `ErrorBoundary`, `SuspenseWrapper`, `Portal`, `VisuallyHidden`                                                                                                                                        |
 
 ## Make it yours
 
@@ -55,7 +93,15 @@ Every colour, radius and shadow is a CSS variable.
 }
 ```
 
+## Security
+
+- Links drop `javascript:` addresses, and new tabs always get `rel="noopener noreferrer"`. With `asChild` or `as`, check the URL yourself.
+- `FileUpload` checks files for convenience only. Check them again on your server.
+- `ErrorBoundary` hides the error's message. Pass `showDetails` in development to see it.
+
 ## Docs
+
+The docs run from the source repository:
 
 ```bash
 npm install
@@ -65,6 +111,8 @@ npm run storybook
 Every component has live examples, a props table and its keyboard shortcuts. There are guides for theming, forms, server rendering and Tailwind.
 
 ## Develop
+
+You need Node 24.
 
 | Command                                | What it does                             |
 | -------------------------------------- | ---------------------------------------- |

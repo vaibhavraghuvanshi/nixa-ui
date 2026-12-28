@@ -1,5 +1,5 @@
 ---
-'@my-org/nixa-ui': minor
+nixa-ui: minor
 ---
 
 First full release.

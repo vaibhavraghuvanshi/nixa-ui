@@ -8,7 +8,7 @@ import { create } from 'storybook/theming/create';
 
 const shared = {
   brandTitle: 'Nixa UI',
-  brandUrl: 'https://github.com/my-org/nixa-ui',
+  brandUrl: 'https://github.com/vaibhavraghuvanshi/nixa-ui',
   brandTarget: '_self' as const,
 
   fontBase:
