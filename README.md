@@ -2,6 +2,8 @@
 
 Accessible React components in TypeScript. Theme them with CSS variables and ship only what you import, with no runtime dependencies.
 
+**[Try it live](https://nixa-ui.vercel.app)** or **[read the docs](https://nixa-ui.vercel.app/docs/)**.
+
 - **87 components**, from buttons and fields to data tables, date pickers and a command palette
 - **Light and dark themes**, following the operating system or the person's choice
 - **Keyboard and screen reader support** built to WCAG 2.1 AA
@@ -101,7 +103,7 @@ Every colour, radius and shadow is a CSS variable.
 
 ## Docs
 
-The docs run from the source repository:
+Read them at [nixa-ui.vercel.app/docs](https://nixa-ui.vercel.app/docs/), or run them from the source repository:
 
 ```bash
 npm install

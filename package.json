@@ -4,6 +4,7 @@
   "description": "Accessible, themeable React components in TypeScript, with no runtime dependencies.",
   "license": "MIT",
   "author": "",
+  "homepage": "https://nixa-ui.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vaibhavraghuvanshi/nixa-ui.git"
