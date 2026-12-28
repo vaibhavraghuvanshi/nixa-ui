@@ -114,13 +114,15 @@ Every component has live examples, a props table and its keyboard shortcuts. The
 
 You need Node 24.
 
-| Command                                | What it does                             |
-| -------------------------------------- | ---------------------------------------- |
-| `npm run storybook`                    | Runs the docs on port 6006               |
-| `npm test`                             | Runs the tests                           |
-| `npm run typecheck` and `npm run lint` | Checks types and code style              |
-| `npm run build`                        | Builds the package and checks the result |
-| `npm run changeset`                    | Describes a change for the changelog     |
+| Command                                | What it does                              |
+| -------------------------------------- | ----------------------------------------- |
+| `npm run storybook`                    | Runs the docs on port 6006                |
+| `npm run site`                         | Runs the landing page                     |
+| `npm run build:site`                   | Builds the website: landing page and docs |
+| `npm test`                             | Runs the tests                            |
+| `npm run typecheck` and `npm run lint` | Checks types and code style               |
+| `npm run build`                        | Builds the package and checks the result  |
+| `npm run changeset`                    | Describes a change for the changelog      |
 
 ## License
 

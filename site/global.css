@@ -1,0 +1,26 @@
+html:root {
+  --nixa-font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --nixa-font-family-mono: 'Geist Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-lg);
+  line-height: 1.6;
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: var(--nixa-color-primary-fg);
+  background-color: var(--nixa-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    scroll-behavior: auto;
+  }
+}

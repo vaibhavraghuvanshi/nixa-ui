@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   stories: ['../src/docs/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  staticDirs: ['./static'],
   addons: [
     '@storybook/addon-links',
     {

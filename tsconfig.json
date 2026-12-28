@@ -23,6 +23,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", ".storybook", "tsup.config.ts", "vitest.config.ts", "vitest.setup.ts"],
+  "include": ["src", "site", ".storybook", "tsup.config.ts", "vitest.config.ts", "vitest.setup.ts"],
   "exclude": ["node_modules", "dist", "storybook-static"]
 }
