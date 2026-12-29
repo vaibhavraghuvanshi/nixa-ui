@@ -5,6 +5,7 @@ import '../../src/tokens/tokens.css';
 import './global.css';
 import { ThemeScript } from '../components/InlineScript';
 import { Providers } from '../components/Providers';
+import { SiteAnalytics } from '../components/SiteAnalytics';
 import { siteName, siteUrl } from '../lib/site';
 
 const geist = localFont({
@@ -35,13 +36,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The theme script changes <html data-scroll-behavior="smooth"> before React starts
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    // The theme script changes <html> before React starts
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geist.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript />
       </head>
       <body>
         <Providers>{children}</Providers>
+        {/* Only Vercel serves the script it loads */}
+        {process.env.VERCEL && <SiteAnalytics />}
       </body>
     </html>
   );
