@@ -15,6 +15,7 @@ export interface AutocompleteProps
   options: AutocompleteOption[];
   /** The text in the input. */
   value?: string;
+  /** Starting value when uncontrolled. */
   defaultValue?: string;
   /** Called with the text as it changes. */
   onChange?: (value: string) => void;

@@ -6,6 +6,7 @@ export interface TextareaProps
   extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'size'>, FieldProps {
   /** Chrome treatment, shared with `Input`. */
   variant?: InputVariant;
+  /** Height in lines of text. */
   rows?: number;
   /** Which handles the user gets: `true` for both axes, `false` or `none` for neither. */
   resize?: boolean | 'vertical' | 'none';

@@ -8,14 +8,19 @@ export interface RatingProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
 > {
+  /** Controlled number of stars. */
   value?: number;
+  /** Stars chosen at first when uncontrolled. */
   defaultValue?: number;
+  /** Called with the number of stars. */
   onChange?: (value: number) => void;
   /** Number of stars. */
   max?: number;
+  /** Overall size. */
   size?: 'sm' | 'md' | 'lg';
   /** Show a score, including fractions such as 4.3. */
   readOnly?: boolean;
+  /** Prevents interaction and dims the control. */
   disabled?: boolean;
   /** Submit the value with a form. */
   name?: string;

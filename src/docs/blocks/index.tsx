@@ -6,24 +6,15 @@ import {
   Title,
   useOf,
 } from '@storybook/addon-docs/blocks';
-import { useContext, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
-import { version, name as packageName } from '../../../package.json';
-import {
-  Alert,
-  Badge,
-  CodeBlock,
-  Kbd,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '../../index';
+import { useContext, type ComponentProps, type MouseEvent } from 'react';
+import { Badge, CodeBlock } from '../../index';
 import { componentPath, findComponent } from '../catalog';
+import { packageName, packageVersion } from './package';
+import { AccessibilityNotes, KeyboardTable } from './shared';
 import styles from './blocks.module.css';
 
-export { packageName, version };
+export { packageName };
+export * from './shared';
 
 /** A link to another page of these docs. */
 export function DocLink({ to, onClick, ...rest }: { to: string } & ComponentProps<'a'>) {
@@ -42,72 +33,6 @@ export function DocLink({ to, onClick, ...rest }: { to: string } & ComponentProp
 export function useDocsNavigate() {
   const context = useContext(DocsContext);
   return (to: string) => context.channel.emit('navigateUrl', to, {});
-}
-
-const calloutTitles = { info: 'Note', success: 'Tip', warning: 'Watch out' } as const;
-
-export function Callout({
-  type = 'info',
-  title,
-  children,
-}: {
-  type?: keyof typeof calloutTitles;
-  title?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <div className={`sb-unstyled ${styles.block}`}>
-      <Alert variant={type} title={title ?? calloutTitles[type]}>
-        {children}
-      </Alert>
-    </div>
-  );
-}
-
-export function Code(props: ComponentProps<typeof CodeBlock>) {
-  return (
-    <div className={`sb-unstyled ${styles.block}`}>
-      <CodeBlock {...props} />
-    </div>
-  );
-}
-
-/** A live example inside a guide. */
-export function Demo({ children, padded = true }: { children: ReactNode; padded?: boolean }) {
-  return (
-    <div className={`sb-unstyled ${styles.demo} ${padded ? styles.demoPadded : ''}`}>
-      {children}
-    </div>
-  );
-}
-
-export function KeyboardTable({ keys }: { keys: Array<[string, string]> }) {
-  return (
-    <div className={`sb-unstyled ${styles.block}`}>
-      <Table size="sm">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Key</TableHead>
-            <TableHead>What it does</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {keys.map(([combination, action]) => (
-            <TableRow key={combination}>
-              <TableCell>
-                <span className={styles.keys}>
-                  {combination.split(', ').map((key) => (
-                    <Kbd key={key}>{key}</Kbd>
-                  ))}
-                </span>
-              </TableCell>
-              <TableCell>{action}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-  );
 }
 
 function ComponentHeader({ name }: { name: string }) {
@@ -140,6 +65,14 @@ export function ComponentPage() {
       <Primary />
       <Controls />
       <Stories title="Examples" includePrimary={false} />
+      {entry && (
+        <>
+          <h2 className="sbdocs sbdocs-h2" id="accessibility">
+            Accessibility
+          </h2>
+          <AccessibilityNotes notes={entry.accessibility} />
+        </>
+      )}
       {entry?.keyboard && (
         <>
           <h2 className="sbdocs sbdocs-h2" id="keyboard">
@@ -170,5 +103,5 @@ export function ComponentPage() {
 }
 
 export function VersionBadge() {
-  return <Badge variant="secondary">v{version}</Badge>;
+  return <Badge variant="secondary">v{packageVersion}</Badge>;
 }

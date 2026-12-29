@@ -4,7 +4,9 @@ export type IconSize = 'sm' | 'md' | 'lg';
 export type IconColor = 'default' | 'muted' | 'inverse' | 'danger' | 'success' | 'warning' | 'info';
 
 export type IconProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+  /** A named size, or a number of pixels. */
   size?: IconSize | number;
+  /** Accessible name. Without one, the icon is hidden from screen readers. */
   label?: string;
   color?: IconColor;
   className?: string;

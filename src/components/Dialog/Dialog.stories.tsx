@@ -49,6 +49,8 @@ export const Confirm: Story = {
 };
 
 export const Open: Story = {
+  // Covers the page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '22rem' } } },
   args: {
     open: true,
     onClose: () => undefined,

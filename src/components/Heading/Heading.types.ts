@@ -5,9 +5,13 @@ export type HeadingSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 export type HeadingWeight = 'regular' | 'medium' | 'semibold' | 'bold';
 
 export type HeadingOwnProps = {
+  /** Element or component to render instead of the default. */
   as?: HeadingLevel;
+  /** Visual size, whatever the level. */
   size?: HeadingSize;
+  /** Font weight. */
   weight?: HeadingWeight;
+  /** Extra classes for the outermost element. */
   className?: string;
   children?: ReactNode;
 };

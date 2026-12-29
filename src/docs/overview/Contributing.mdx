@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Code } from '../blocks/shared';
 
 <Meta title="Overview/Contributing" />
 
@@ -9,19 +9,33 @@ import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
 
 <Code language="bash" code={`npm install\nnpm run storybook`} />
 
-| Command | What it does |
-| --- | --- |
-| `npm run storybook` | Runs these docs on port 6006 |
-| `npm test` | Runs the tests |
-| `npm run typecheck` and `npm run lint` | Checks types and code style |
-| `npm run build` | Builds the package, then checks it the way an app would use it |
-| `npm run changeset` | Describes your change for the changelog |
+| Command                                | What it does                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| `npm run storybook`                    | Runs Storybook, where components are built, on port 6006                |
+| `npm run site`                         | Runs the website and docs on port 3000                                  |
+| `npm test`                             | Runs the unit tests                                                     |
+| `npm run test:storybook`               | Opens every story in Chromium, in both themes, and checks accessibility |
+| `npm run typecheck` and `npm run lint` | Checks types and code style                                             |
+| `npm run build`                        | Builds the package, then checks it the way an app would use it          |
+| `npm run changeset`                    | Describes your change for the changelog                                 |
+
+The story tests need Chromium. Install it once with `npx playwright install chromium`.
 
 ## Add a component
 
-1. Create `src/components/Name/` with `Name.tsx`, `Name.module.css`, `Name.stories.tsx` and `index.ts`.
+1. Create `src/components/Name/` with `Name.tsx`, `Name.types.ts`, `Name.module.css`, `Name.stories.tsx` and `index.ts`.
 2. Export it from `src/index.ts`.
-3. Add it to `src/docs/catalog.ts` with a one-line description. A test fails if you forget.
+3. Give every prop a `/** description */`. The properties table is made from them.
+4. Write a story for each state that matters. Each one becomes a live example with its code, and an accessibility test.
+5. Add the component to `src/docs/catalog.ts` with a one-line description, and its notes to `src/docs/accessibility.ts`.
+6. Add its name to the sidebar order in `.storybook/main.ts`.
+
+Its page on the website needs nothing else. The tests and `npm run typecheck` fail if a step is missing.
+
+## Story settings
+
+- **It covers the page?** Add `parameters: { docs: { story: { inline: false, height: '22rem' } } }`, and the docs show it in a frame.
+- **It needs a click or a key press to test?** Put the test in `src/__tests__/stories/`, so the test tools stay out of the website.
 
 ## Rules every component follows
 

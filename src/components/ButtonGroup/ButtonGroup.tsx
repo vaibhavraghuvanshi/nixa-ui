@@ -5,6 +5,7 @@ import styles from './ButtonGroup.module.css';
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Join the buttons into one shape. Best with `outline` and `secondary` buttons. */
   attached?: boolean;
+  /** Direction the items run in. */
   orientation?: 'horizontal' | 'vertical';
 }
 

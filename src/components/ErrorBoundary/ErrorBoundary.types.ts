@@ -12,6 +12,7 @@ export interface ErrorBoundaryProps {
   resetKeys?: ReadonlyArray<unknown>;
   /** Report the error to your logging service. */
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /** Called when someone tries again. */
   onReset?: () => void;
 }
 

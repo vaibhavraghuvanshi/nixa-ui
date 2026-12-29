@@ -10,16 +10,21 @@ export interface FormFieldControlProps {
 }
 
 export interface FormFieldProps {
+  /** Label next to the control. */
   label: ReactNode;
+  /** Help text under the control. */
   hint?: ReactNode;
   /** Error message. Marks the control invalid and replaces the hint. */
   error?: ReactNode;
+  /** Marks the field as required. */
   required?: boolean;
+  /** Fill the width of the container. */
   fullWidth?: boolean;
   /** Id for the control. Generated when left out. */
   id?: string;
   /** The control, or a function that places the props itself. */
   children: ReactElement | ((control: FormFieldControlProps) => ReactNode);
+  /** Extra classes for the outermost element. */
   className?: string;
 }
 

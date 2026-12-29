@@ -1,3 +1,5 @@
+import { accessibility } from './accessibility.ts';
+
 /**
  * Every component, by category. The homepage, component pages and search all
  * read from here; `catalog.test.ts` fails when an export is missing.
@@ -579,7 +581,11 @@ export const catalog: CatalogCategory[] = [
 ];
 
 export const components = catalog.flatMap((category) =>
-  category.components.map((entry) => ({ ...entry, category: category.name })),
+  category.components.map((entry) => ({
+    ...entry,
+    category: category.name,
+    accessibility: accessibility[entry.name] ?? [],
+  })),
 );
 
 export const findComponent = (name: string) => components.find((entry) => entry.name === name);

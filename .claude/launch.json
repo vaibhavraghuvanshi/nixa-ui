@@ -4,28 +4,20 @@
     {
       "name": "storybook",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "storybook",
-        "--",
-        "--no-open",
-        "-p",
-        "6016"
-      ],
+      "runtimeArgs": ["run", "storybook", "--", "--no-open", "-p", "6016"],
       "port": 6016
     },
     {
       "name": "site",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": [
-        "vite",
-        "--config",
-        "site/vite.config.ts",
-        "--port",
-        "6020",
-        "--strictPort"
-      ],
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "site", "--", "--port", "6020"],
       "port": 6020
+    },
+    {
+      "name": "site-build",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "6021", "--directory", "site/out"],
+      "port": 6021
     }
   ]
 }

@@ -11,11 +11,13 @@ import { highlight } from './highlight';
 import styles from './CodeBlock.module.css';
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** The code to show. */
   code: string;
   /** `tsx`, `css`, `bash`, `json`… `text` turns colours off. */
   language?: string;
   /** File name or caption in a bar above the code. */
   title?: ReactNode;
+  /** Number the lines. */
   showLineNumbers?: boolean;
   /** Hide the copy button. */
   hideCopy?: boolean;

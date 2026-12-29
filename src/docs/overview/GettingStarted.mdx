@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
-import { Button, Input, Stack } from '../../index';
+import { Code, Demo } from '../blocks/shared';
+import { packageName } from '../blocks/package';
+import { SignUpDemo } from './SignUpDemo';
 
 <Meta title="Overview/Getting Started" />
 
@@ -25,21 +26,18 @@ Import the stylesheet once, where your app starts.
   code={`
   import { Button, Input, Stack } from '${packageName}';
 
-  export function SignUp() {
-    return (
-      <Stack gap={4}>
-        <Input label="Email" type="email" hint="We only use it to sign you in" />
-        <Button variant="primary">Create account</Button>
-      </Stack>
-    );
-  }`}
+export function SignUp() {
+return (
+<Stack gap={4}>
+<Input label="Email" type="email" hint="We only use it to sign you in" />
+<Button variant="primary">Create account</Button>
+</Stack>
+);
+}`}
 />
 
 <Demo>
-  <Stack gap={4} style={{ maxWidth: 320 }}>
-    <Input label="Email" type="email" hint="We only use it to sign you in" fullWidth />
-    <Button variant="primary">Create account</Button>
-  </Stack>
+  <SignUpDemo />
 </Demo>
 
 ## Add a theme
@@ -54,11 +52,11 @@ Wrap the app in `ThemeProvider` to follow the operating system and remember what
   import '${packageName}/styles.css';
   import { App } from './App';
 
-  createRoot(document.getElementById('root')!).render(
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>,
-  );`}
+createRoot(document.getElementById('root')!).render(
+<ThemeProvider>
+<App />
+</ThemeProvider>,
+);`}
 />
 
 ## Next.js and other server frameworks
@@ -72,18 +70,18 @@ Components are marked `"use client"`, so you can use them from server components
   import '${packageName}/styles.css';
   import { ThemeScript } from './ThemeScript';
 
-  export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return (
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <ThemeScript />
-        </head>
-        <body>
-          <ThemeProvider>{children}</ThemeProvider>
-        </body>
-      </html>
-    );
-  }`}
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+return (
+<html lang="en" suppressHydrationWarning>
+<head>
+<ThemeScript />
+</head>
+<body>
+<ThemeProvider>{children}</ThemeProvider>
+</body>
+</html>
+);
+}`}
 />
 
 <Code
@@ -91,11 +89,11 @@ Components are marked `"use client"`, so you can use them from server components
   code={`
   'use client';
 
-  import { getThemeScript } from '${packageName}';
+import { getThemeScript } from '${packageName}';
 
-  export function ThemeScript() {
-    return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
-  }`}
+export function ThemeScript() {
+return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
+}`}
 />
 
 ## Security
@@ -107,9 +105,9 @@ Components are marked `"use client"`, so you can use them from server components
 
 ## What each import is for
 
-| Import | What it gives you |
-| --- | --- |
-| `styles.css` | Tokens and component styles |
+| Import             | What it gives you                                                        |
+| ------------------ | ------------------------------------------------------------------------ |
+| `styles.css`       | Tokens and component styles                                              |
 | `styles.layer.css` | The same styles inside `@layer nixa`, so any unlayered CSS of yours wins |
-| `tokens` | Token references for CSS-in-JS, safe in server components |
-| `legacy.css` | The old `--mcl-*` token names, for apps that still use them |
+| `tokens`           | Token references for CSS-in-JS, safe in server components                |
+| `legacy.css`       | The old `--mcl-*` token names, for apps that still use them              |

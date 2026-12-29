@@ -20,6 +20,8 @@ export type TooltipProps = {
   delayMs?: number;
   /** Keep the trigger but never show the tooltip. */
   disabled?: boolean;
+  /** Extra classes for the outermost element. */
   className?: string;
+  /** Id of the tooltip element. */
   id?: string;
 };

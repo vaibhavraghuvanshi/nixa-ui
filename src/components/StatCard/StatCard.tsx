@@ -8,6 +8,7 @@ import styles from './StatCard.module.css';
 export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
   /** What is measured. */
   label: ReactNode;
+  /** The number. */
   value: ReactNode;
   /** Change since last time, such as `12.5%`. */
   change?: ReactNode;
@@ -17,7 +18,9 @@ export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
   sentiment?: 'positive' | 'negative' | 'neutral';
   /** What the change is compared with. */
   helpText?: ReactNode;
+  /** Decorative icon. */
   icon?: ReactNode;
+  /** Show a placeholder instead of the number. */
   loading?: boolean;
 }
 

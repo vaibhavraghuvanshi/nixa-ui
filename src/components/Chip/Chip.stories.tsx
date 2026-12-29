@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
 import { Chip } from './Chip';
 
 const meta: Meta<typeof Chip> = {
@@ -18,7 +17,7 @@ export const Default: Story = {
 export const Removable: Story = {
   args: {
     children: 'Removable',
-    onRemove: fn(),
+    onRemove: () => undefined,
   },
 };
 
@@ -33,6 +32,6 @@ export const Disabled: Story = {
   args: {
     children: 'Disabled',
     disabled: true,
-    onRemove: fn(),
+    onRemove: () => undefined,
   },
 };

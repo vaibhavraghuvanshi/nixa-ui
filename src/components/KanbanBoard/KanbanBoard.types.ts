@@ -15,6 +15,7 @@ export type KanbanColumn = {
 };
 
 export type KanbanBoardProps = HTMLAttributes<HTMLDivElement> & {
+  /** Columns and the cards in them. */
   columns: KanbanColumn[];
   /** Called when a card lands in another column. Without it the board is read-only. */
   onCardMove?: (cardId: string, fromColumnId: string, toColumnId: string) => void;

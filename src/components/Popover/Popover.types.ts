@@ -6,7 +6,9 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'titl
   trigger: ReactElement;
   /** Controlled open state. */
   open?: boolean;
+  /** Open at first when uncontrolled. */
   defaultOpen?: boolean;
+  /** Called when the popover opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Preferred side and alignment. Flips when there isn't room. */
   placement?: Placement;

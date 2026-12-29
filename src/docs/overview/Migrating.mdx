@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Callout, Code } from '../blocks/shared';
+import { packageName } from '../blocks/package';
 
 <Meta title="Overview/Migrating" />
 
@@ -23,14 +24,14 @@ What to change when you move from the first 0.1.0 build.
 
 ## Props and markup
 
-| Component | What changed | What to do |
-| --- | --- | --- |
-| `Collapse` | `onOpenChange` is gone. It never fired. | Remove it |
-| `Dropdown` | `className` now goes on the wrapper | Use `menuClassName` for the menu |
-| `ListItem` | Items with `onClick` or `href` are real buttons and links, and use `aria-current` | Update selectors that relied on `aria-selected` |
-| `LinkButton` | A disabled link has no `href` | Nothing, unless a test checks for it |
-| `Calendar` | Days are named in full, such as "Wednesday, July 15, 2026" | Update tests that look days up by name |
-| `Menu`, `Dropdown`, `Tooltip`, `Autocomplete`, `MultiSelect` | Popups render at the end of `body` | Query the document, not the wrapper |
-| `ErrorBoundary` | The default fallback no longer prints the error's message | Pass `showDetails` in development |
-| `Link` and other components with `href` | `javascript:` addresses are dropped | Use a button with `onClick` |
-| `InfiniteScroll` | New `error` prop | Set it when a page fails, or a failing request repeats |
+| Component                                                    | What changed                                                                      | What to do                                             |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `Collapse`                                                   | `onOpenChange` is gone. It never fired.                                           | Remove it                                              |
+| `Dropdown`                                                   | `className` now goes on the wrapper                                               | Use `menuClassName` for the menu                       |
+| `ListItem`                                                   | Items with `onClick` or `href` are real buttons and links, and use `aria-current` | Update selectors that relied on `aria-selected`        |
+| `LinkButton`                                                 | A disabled link has no `href`                                                     | Nothing, unless a test checks for it                   |
+| `Calendar`                                                   | Days are named in full, such as "Wednesday, July 15, 2026"                        | Update tests that look days up by name                 |
+| `Menu`, `Dropdown`, `Tooltip`, `Autocomplete`, `MultiSelect` | Popups render at the end of `body`                                                | Query the document, not the wrapper                    |
+| `ErrorBoundary`                                              | The default fallback no longer prints the error's message                         | Pass `showDetails` in development                      |
+| `Link` and other components with `href`                      | `javascript:` addresses are dropped                                               | Use a button with `onClick`                            |
+| `InfiniteScroll`                                             | New `error` prop                                                                  | Set it when a page fails, or a failing request repeats |

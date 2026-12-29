@@ -15,10 +15,15 @@ export type TextColor =
 export type TextAlign = CSSProperties['textAlign'];
 
 export type TextOwnProps = {
+  /** Element or component to render instead of the default. */
   as?: ElementType;
+  /** Step of the type scale. */
   size?: TextSize;
+  /** Font weight. */
   weight?: TextWeight;
+  /** Text colour from the theme. */
   color?: TextColor;
+  /** Text alignment. */
   align?: TextAlign;
   /** Cut to one line with an ellipsis. */
   truncate?: boolean;
@@ -26,6 +31,7 @@ export type TextOwnProps = {
   lineClamp?: number;
   /** Use the monospaced family. */
   mono?: boolean;
+  /** Extra classes for the outermost element. */
   className?: string;
   children?: ReactNode;
 };

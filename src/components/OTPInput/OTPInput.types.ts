@@ -6,8 +6,11 @@ export interface OTPInputProps extends Omit<
 > {
   /** Number of characters in the code. */
   length?: number;
+  /** Controlled value. */
   value?: string;
+  /** Starting value when uncontrolled. */
   defaultValue?: string;
+  /** Called with the new value. */
   onChange?: (value: string) => void;
   /** Called once every box is filled. */
   onComplete?: (value: string) => void;
@@ -21,5 +24,6 @@ export interface OTPInputProps extends Omit<
   groupSize?: number;
   /** Submit the code with a form. */
   name?: string;
+  /** Prevents interaction and dims the control. */
   disabled?: boolean;
 }

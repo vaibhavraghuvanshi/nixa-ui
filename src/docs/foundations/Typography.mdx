@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
-import { Swatches, TypeScale, ScaleTable, MotionTable, VariableTable } from '../blocks/tokens';
+import { Code } from '../blocks/shared';
+import { TypeScale } from '../blocks/tokens';
 
 <Meta title="Foundations/Typography" />
 
@@ -16,7 +16,10 @@ Interface text is 14px (`font-size-base`). Reading text and page introductions u
 
 The stack starts with Geist, then falls back to the system font. The package doesn't load any font files, so install Geist yourself or set your own:
 
-<Code language="css" code={`:root {\n  --nixa-font-family: 'Your Font', system-ui, sans-serif;\n}`} />
+<Code
+  language="css"
+  code={`:root {\n  --nixa-font-family: 'Your Font', system-ui, sans-serif;\n}`}
+/>
 
 ## Weights
 

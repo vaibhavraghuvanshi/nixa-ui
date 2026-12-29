@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Swatches, TypeScale, ScaleTable, MotionTable, VariableTable } from '../blocks/tokens';
+import { Swatches } from '../blocks/tokens';
 
 <Meta title="Foundations/Colors" />
 
@@ -9,13 +9,25 @@ Colours are named for their job, not their hue, so one name works in light and d
 
 ## Text
 
-<Swatches names={['text', 'text-secondary', 'text-muted', 'text-subtle', 'text-link', 'text-inverse']} />
+<Swatches
+  names={['text', 'text-secondary', 'text-muted', 'text-subtle', 'text-link', 'text-inverse']}
+/>
 
 `text-subtle` is for placeholders and disabled states. Use `text-muted` or stronger for anything people need to read.
 
 ## Surfaces
 
-<Swatches names={['surface', 'surface-muted', 'surface-subtle', 'surface-hover', 'surface-active', 'surface-elevated', 'surface-inverse']} />
+<Swatches
+  names={[
+    'surface',
+    'surface-muted',
+    'surface-subtle',
+    'surface-hover',
+    'surface-active',
+    'surface-elevated',
+    'surface-inverse',
+  ]}
+/>
 
 ## Borders
 
@@ -25,10 +37,35 @@ Use `border-control` around things people type in or tick. It is the one with 3:
 
 ## Primary
 
-<Swatches names={['primary', 'primary-hover', 'primary-active', 'primary-fg', 'primary-soft', 'primary-soft-fg', 'primary-border']} />
+<Swatches
+  names={[
+    'primary',
+    'primary-hover',
+    'primary-active',
+    'primary-fg',
+    'primary-soft',
+    'primary-soft-fg',
+    'primary-border',
+  ]}
+/>
 
 ## Status
 
 Each status has a solid fill, a soft fill and a text shade that reads on normal surfaces.
 
-<Swatches names={['success', 'success-soft', 'success-text', 'warning', 'warning-soft', 'warning-text', 'danger', 'danger-soft', 'danger-text', 'info', 'info-soft', 'info-text']} />
+<Swatches
+  names={[
+    'success',
+    'success-soft',
+    'success-text',
+    'warning',
+    'warning-soft',
+    'warning-text',
+    'danger',
+    'danger-soft',
+    'danger-text',
+    'info',
+    'info-soft',
+    'info-text',
+  ]}
+/>

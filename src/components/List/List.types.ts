@@ -12,7 +12,9 @@ export type ListProps = HTMLAttributes<HTMLUListElement | HTMLOListElement> & {
 };
 
 export type ListItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'title' | 'onClick'> & {
+  /** Main line of text. */
   title: ReactNode;
+  /** Second line of text. */
   description?: ReactNode;
   /** Before the text: an icon or avatar. */
   left?: ReactNode;
@@ -22,6 +24,7 @@ export type ListItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'title' | 'onC
   onClick?: () => void;
   /** Makes the row a link. */
   href?: string;
+  /** Prevents the item from being used. */
   disabled?: boolean;
   /** Marks the current row (`aria-current`). */
   selected?: boolean;

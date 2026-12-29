@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Code } from '../blocks/shared';
 
 <Meta title="Guides/Hooks" />
 
@@ -9,7 +9,9 @@ import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
 
 The current theme, and ways to change it. Shares state with `ThemeProvider`.
 
-<Code code={`const { theme, preference, setTheme, toggleTheme } = useTheme();\n\nsetTheme('system');`} />
+<Code
+  code={`const { theme, preference, setTheme, toggleTheme } = useTheme();\n\nsetTheme('system');`}
+/>
 
 `theme` is what is on screen, `light` or `dark`. `preference` is what was chosen, which can be `system`.
 
@@ -35,7 +37,9 @@ Runs a function on a shortcut. `mod` is Command on a Mac and Control elsewhere. 
 
 Copies text. `copied` stays true for two seconds. `copy` resolves to `false` if the browser refused.
 
-<Code code={`const { copied, copy } = useClipboard();\n\n<Button onClick={() => copy(link)}>{copied ? 'Copied' : 'Copy link'}</Button>`} />
+<Code
+  code={`const { copied, copy } = useClipboard();\n\n<Button onClick={() => copy(link)}>{copied ? 'Copied' : 'Copy link'}</Button>`}
+/>
 
 ## useMediaQuery
 

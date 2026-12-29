@@ -1,3 +1,7 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useDeferredValue, useState } from 'react';
 import {
   Badge,
@@ -10,21 +14,22 @@ import {
   Kbd,
   SearchInput,
   SegmentedControl,
+  ToastProvider,
   useTheme,
   type CommandItem,
   type KanbanColumn,
-} from '../src';
-import { MoonIcon, SearchIcon, SunIcon } from '../src/internal/icons';
-import { catalog, components } from '../src/docs/catalog';
-import { version } from '../package.json';
-import { brands, themeCss, type Corners } from './themes';
-import { componentPage, docsHome, docsPage, npmUrl } from './links';
+} from '../../src';
+import { MoonIcon, SearchIcon, SunIcon } from '../../src/internal/icons';
+import { catalog, components } from '../../src/docs/catalog';
+import { brands, themeCss, type Corners } from '../lib/themes';
+import { componentHref, guideHref, npmUrl, storybookHref } from '../lib/site';
+import { useIsMac } from './Search';
 import { OrderDesk } from './OrderDesk';
 import styles from './Landing.module.css';
 
-const isMac = /mac|iphone|ipad/i.test(navigator.userAgent);
 const install = 'npm install nixa-ui';
-const gettingStarted = docsPage('Overview/Getting Started');
+const docsHome = '/docs/';
+const gettingStarted = guideHref('getting-started');
 
 /** Gzipped sizes from the built package, in KB. */
 const sizes = [
@@ -83,13 +88,15 @@ function Board() {
 }
 
 function Search() {
+  const router = useRouter();
+  const isMac = useIsMac();
   const [open, setOpen] = useState(false);
   const items: CommandItem[] = components.map(({ name, category, description }) => ({
     id: name,
     label: name,
     group: category,
     keywords: description.toLowerCase().split(/\W+/),
-    onSelect: () => window.location.assign(componentPage(name)),
+    onSelect: () => router.push(componentHref(name)),
   }));
   return (
     <>
@@ -145,9 +152,14 @@ function ComponentIndex() {
           <ul className={styles.names}>
             {category.components.map(({ name, description }) => (
               <li key={name}>
-                <a className={styles.name} href={componentPage(name)} title={description}>
+                <Link
+                  className={styles.name}
+                  href={componentHref(name)}
+                  title={description}
+                  prefetch={false}
+                >
                   {name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -162,7 +174,7 @@ function ComponentIndex() {
   );
 }
 
-export function Landing() {
+export function Landing({ version }: { version: string }) {
   const { theme, setTheme } = useTheme();
   const [brand, setBrand] = useState(brands[0]);
   const [corners, setCorners] = useState<Corners>('default');
@@ -192,7 +204,7 @@ export function Landing() {
           </a>
           <nav aria-label="Main" className={styles.navLinks}>
             <a href="#components">Components</a>
-            <a href={docsHome}>Docs</a>
+            <Link href={docsHome}>Docs</Link>
             <a href={npmUrl}>npm</a>
           </nav>
         </div>
@@ -211,9 +223,9 @@ export function Landing() {
                 <code>{install}</code>
                 <CopyButton className={styles.copy} value={install} label="Copy install command" />
               </div>
-              <a className={styles.start} href={gettingStarted}>
+              <Link className={styles.start} href={gettingStarted}>
                 Get started
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -272,7 +284,9 @@ export function Landing() {
                 />
               </div>
             </div>
-            <OrderDesk />
+            <ToastProvider>
+              <OrderDesk />
+            </ToastProvider>
           </section>
 
           <section className={`${styles.section} ${styles.split}`}>
@@ -282,9 +296,9 @@ export function Landing() {
                 Every colour, corner and shadow is a CSS variable. Put these in your own stylesheet
                 and all {components.length} components follow, in light and dark.
               </p>
-              <a className={styles.link} href={docsPage('Foundations/Theming')}>
+              <Link className={styles.link} href={guideHref('theming')}>
                 Read the theming guide
-              </a>
+              </Link>
             </div>
             <CodeBlock
               language="css"
@@ -356,10 +370,10 @@ export function Landing() {
               </p>
               <div className={styles.actions}>
                 <Button asChild size="lg" variant="primary">
-                  <a href={gettingStarted}>Get started</a>
+                  <Link href={gettingStarted}>Get started</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <a href={docsHome}>Browse the docs</a>
+                  <Link href={docsHome}>Browse the docs</Link>
                 </Button>
               </div>
             </div>
@@ -374,8 +388,9 @@ export function Landing() {
       <footer className={styles.footer}>
         <span>Nixa UI {version}, MIT licensed</span>
         <nav aria-label="Footer">
-          <a href={docsHome}>Docs</a>
-          <a href={docsPage('Foundations/Accessibility')}>Accessibility</a>
+          <Link href={docsHome}>Docs</Link>
+          <Link href={guideHref('accessibility')}>Accessibility</Link>
+          <a href={storybookHref()}>Storybook</a>
           <a href={npmUrl}>npm</a>
         </nav>
       </footer>
