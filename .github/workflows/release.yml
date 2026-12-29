@@ -43,4 +43,4 @@ jobs:
           pr-title: 'chore: version packages'
           commit-message: 'chore: version packages'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM }}
