@@ -1,5 +1,11 @@
 # nixa-ui
 
+## 0.1.2
+
+### Patch Changes
+
+- d58108f: Every prop now has a description, so your editor explains it as you type. The components have not changed.
+
 ## 0.1.1
 
 ### Patch Changes
