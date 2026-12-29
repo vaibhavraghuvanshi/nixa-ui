@@ -15,15 +15,20 @@ export type AccordionProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'
   type?: AccordionType;
   /** Separate cards, one card with dividers, or dividers only. */
   variant?: AccordionVariant;
+  /** Controlled open section, or sections when `type` is `multiple`. */
   value?: string | string[];
+  /** Sections open at first when uncontrolled. */
   defaultValue?: string | string[];
+  /** Called when a section opens or closes. */
   onValueChange?: (value: string | string[]) => void;
   className?: string;
   children?: ReactNode;
 };
 
 export type AccordionItemProps = HTMLAttributes<HTMLDivElement> & {
+  /** Identifies the section. Must be unique in the accordion. */
   value: string;
+  /** Prevents the section from opening or closing. */
   disabled?: boolean;
   className?: string;
   children?: ReactNode;

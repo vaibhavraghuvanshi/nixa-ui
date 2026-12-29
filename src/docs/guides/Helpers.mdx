@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
+import { Code } from '../blocks/shared';
+import { packageName } from '../blocks/package';
 
 <Meta title="Guides/Helpers" />
 
@@ -15,7 +16,9 @@ Joins class names and skips anything falsy.
 
 Typed references to the CSS variables, for inline styles and CSS-in-JS. They follow the theme. Import from the `tokens` path in server components.
 
-<Code code={`import { tokens } from '${packageName}/tokens';\n\n<div style={{ color: tokens.color.textMuted }} />;`} />
+<Code
+  code={`import { tokens } from '${packageName}/tokens';\n\n<div style={{ color: tokens.color.textMuted }} />;`}
+/>
 
 ## spaceVar
 

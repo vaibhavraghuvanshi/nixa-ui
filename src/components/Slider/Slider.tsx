@@ -12,14 +12,21 @@ export interface SliderProps
       'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
     >,
     Omit<FieldProps, 'size'> {
+  /** Controlled value. */
   value?: number;
+  /** Starting value when uncontrolled. */
   defaultValue?: number;
+  /** Called with the new value. */
   onChange?: (value: number) => void;
   /** Called once, when the thumb is released or a key is let go. */
   onChangeEnd?: (value: number) => void;
+  /** Smallest value. */
   min?: number;
+  /** Largest value. */
   max?: number;
+  /** Distance between values. */
   step?: number;
+  /** Overall size. */
   size?: 'sm' | 'md';
   /** Print the value beside the label. */
   showValue?: boolean;

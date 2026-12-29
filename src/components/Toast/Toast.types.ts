@@ -54,6 +54,7 @@ export interface ToastProviderProps {
 }
 
 export interface ToastViewportProps {
+  /** Extra classes for the outermost element. */
   className?: string;
 }
 

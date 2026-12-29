@@ -18,11 +18,12 @@
     "declaration": true,
     "declarationMap": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["vitest/globals", "@testing-library/jest-dom", "node"],
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "site", ".storybook", "tsup.config.ts", "vitest.config.ts", "vitest.setup.ts"],
+  "include": ["src", ".storybook", "tsup.config.ts", "vitest.config.ts", "vitest.setup.ts"],
   "exclude": ["node_modules", "dist", "storybook-static"]
 }

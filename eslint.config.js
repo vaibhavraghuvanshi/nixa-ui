@@ -6,7 +6,19 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'storybook-static', 'site-dist', 'coverage'] },
+  {
+    ignores: [
+      'dist',
+      'node_modules',
+      'storybook-static',
+      'site-dist',
+      'site/.next',
+      'site/out',
+      'site/.generated',
+      'site/next-env.d.ts',
+      'coverage',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   storybook.configs['flat/recommended'],

@@ -10,6 +10,7 @@ export type SizeToken = 'sm' | 'md' | 'lg';
 
 export type PolymorphicProps<E extends ElementType, P = object> = P &
   Omit<ComponentPropsWithoutRef<E>, keyof P | 'as'> & {
+    /** Element or component to render instead of the default. */
     as?: E;
   };
 

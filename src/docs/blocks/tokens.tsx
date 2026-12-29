@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import css from '../../tokens/tokens.css?raw';
 import { Button, CopyButton, DataTable, SearchInput } from '../../index';

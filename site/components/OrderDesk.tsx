@@ -11,7 +11,7 @@ import {
   Switch,
   useToast,
   type DataTableColumn,
-} from '../src';
+} from '../../src';
 import styles from './OrderDesk.module.css';
 
 interface Order {

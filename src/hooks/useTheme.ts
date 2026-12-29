@@ -48,11 +48,13 @@ export function getThemeScript({
 export interface UseThemeOptions {
   /** Controlled theme. */
   theme?: ThemePreference;
+  /** Theme before anyone chooses one. */
   defaultTheme?: ThemePreference;
   /** Called with the resolved theme. */
   onThemeChange?: (theme: Theme) => void;
   /** Remember the choice in localStorage. */
   persist?: boolean;
+  /** Name of the localStorage entry. */
   storageKey?: string;
 }
 

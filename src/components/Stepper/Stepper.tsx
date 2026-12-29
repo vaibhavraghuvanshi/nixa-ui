@@ -15,6 +15,7 @@ export interface StepperStep {
 }
 
 export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
+  /** Steps in order. */
   steps: StepperStep[];
   /** Index of the current step. Pass `steps.length` when all are done. */
   activeStep: number;

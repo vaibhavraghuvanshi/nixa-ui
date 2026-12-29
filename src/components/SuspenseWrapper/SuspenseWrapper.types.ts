@@ -6,5 +6,6 @@ export interface SuspenseWrapperProps {
   /** Space the default spinner reserves, so the page doesn't jump. */
   minHeight?: CSSProperties['minHeight'];
   children: ReactNode;
+  /** Extra classes for the outermost element. */
   className?: string;
 }

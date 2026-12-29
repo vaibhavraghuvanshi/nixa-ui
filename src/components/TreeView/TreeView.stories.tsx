@@ -29,6 +29,10 @@ const meta: Meta<typeof TreeView> = {
   title: 'Components/Data/TreeView',
   component: TreeView,
   tags: ['autodocs'],
+  parameters: {
+    // A branch is named by its own label. axe expects the text of everything inside it too.
+    a11y: { config: { rules: [{ id: 'label-content-name-mismatch', enabled: false }] } },
+  },
 };
 
 export default meta;

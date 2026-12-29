@@ -46,6 +46,7 @@ export interface TabsTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 }
 
 export interface TabsContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** Matches the `TabsTrigger` that shows this panel. */
   value: string;
   /** Keep the children mounted while hidden. Defaults to true, so forms keep their input. */
   keepMounted?: boolean;

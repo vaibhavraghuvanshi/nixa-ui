@@ -7,6 +7,7 @@ export type EmptyStateProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   description?: ReactNode;
   /** Button or link that fills the gap. */
   action?: ReactNode;
+  /** Decorative picture above the title. */
   icon?: ReactNode;
   /** Heading level for the title. */
   headingLevel?: 'h2' | 'h3' | 'h4';

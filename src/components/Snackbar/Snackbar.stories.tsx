@@ -18,6 +18,8 @@ export default meta;
 type Story = StoryObj<typeof Snackbar>;
 
 export const Open: Story = {
+  // Covers the page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '10rem' } } },
   args: {
     open: true,
     onClose: () => undefined,
@@ -26,6 +28,8 @@ export const Open: Story = {
 };
 
 export const WithAction: Story = {
+  // Covers the page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '10rem' } } },
   args: {
     open: true,
     onClose: () => undefined,

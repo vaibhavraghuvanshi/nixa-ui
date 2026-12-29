@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type CSSProperties } from 'react';
 import { Button, Checkbox, ProgressBar, SegmentedControl, Stack, Switch } from '../../index';
 
@@ -35,5 +37,23 @@ export function BrandDemo() {
       </Stack>
       <ProgressBar value={60} aria-label="Storage used" />
     </Stack>
+  );
+}
+
+export function DarkDemo() {
+  return (
+    <div
+      data-theme="dark"
+      style={{
+        padding: 24,
+        background: 'var(--nixa-color-surface)',
+        color: 'var(--nixa-color-text)',
+      }}
+    >
+      <Stack direction="row" gap={3}>
+        <Button variant="primary">Always dark</Button>
+        <Button variant="outline">Outline</Button>
+      </Stack>
+    </div>
   );
 }

@@ -3,11 +3,15 @@ import type { HTMLAttributes } from 'react';
 export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> & {
   /** Selected day. `null` means none, and keeps the calendar controlled. */
   value?: Date | null;
+  /** Day chosen at first when uncontrolled. */
   defaultValue?: Date | null;
+  /** Called with the chosen day. */
   onChange?: (date: Date) => void;
   /** Controlled visible month. */
   month?: Date;
+  /** Month shown at first when uncontrolled. */
   defaultMonth?: Date;
+  /** Called when another month is shown. */
   onMonthChange?: (month: Date) => void;
   /** First day that can be picked. */
   minDate?: Date;

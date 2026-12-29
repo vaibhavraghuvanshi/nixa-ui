@@ -1,0 +1,125 @@
+.root {
+  overflow: hidden;
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nixa-space-3);
+  padding: var(--nixa-space-2);
+  border-block-end: 1px solid var(--nixa-color-border);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-1);
+}
+
+.external {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--nixa-color-text-muted);
+  border-radius: var(--nixa-radius-md);
+}
+
+.external:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.external:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+}
+
+.panel {
+  padding: 0;
+  margin: 0;
+}
+
+.stage {
+  overflow-x: auto;
+  background-color: var(--nixa-color-surface);
+}
+
+.inline {
+  box-sizing: border-box;
+  min-block-size: 10rem;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height);
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  padding: var(--nixa-space-8) var(--nixa-space-5);
+}
+
+.centered > * {
+  max-inline-size: 100%;
+}
+
+.padded {
+  padding: var(--nixa-space-5);
+}
+
+.fullscreen {
+  padding: 0;
+}
+
+.frame {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+}
+
+/* At a set width, show where the screen ends */
+.frame[data-sized] {
+  box-shadow: 0 0 0 1px var(--nixa-color-border);
+}
+
+.code {
+  border: 0;
+  border-radius: 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--nixa-space-4);
+  align-items: end;
+  min-inline-size: 0;
+  margin: var(--nixa-space-4) 0 0;
+  padding: var(--nixa-space-3) var(--nixa-space-4) var(--nixa-space-4);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+}
+
+.controlsTitle {
+  padding-inline: var(--nixa-space-1);
+  font-size: var(--nixa-font-size-sm);
+  font-weight: var(--nixa-font-weight-medium);
+  color: var(--nixa-color-text-muted);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  min-block-size: 2rem;
+}
+
+.reset {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 40rem) {
+  .screens {
+    display: none;
+  }
+}

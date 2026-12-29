@@ -5,6 +5,8 @@ const meta: Meta<typeof ScrollToTop> = {
   title: 'Components/Utilities/ScrollToTop',
   component: ScrollToTop,
   tags: ['autodocs'],
+  // Acts on the whole page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '18rem' } } },
   decorators: [
     (Story) => (
       <div style={{ minHeight: '200vh', padding: '1rem' }}>

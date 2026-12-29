@@ -3,8 +3,11 @@ import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 export type ChipVariant = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
 
 export type ChipProps = Omit<HTMLAttributes<HTMLSpanElement>, 'onSelect'> & {
+  /** Colour and meaning. */
   variant?: ChipVariant;
+  /** Shows the chip as chosen. */
   selected?: boolean;
+  /** Prevents interaction and dims the control. */
   disabled?: boolean;
   /** Makes the chip a toggle. Called with the next selected state. */
   onSelect?: (selected: boolean) => void;

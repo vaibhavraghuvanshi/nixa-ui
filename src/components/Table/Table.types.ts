@@ -9,8 +9,11 @@ import type {
 export type TableSize = 'sm' | 'md' | 'lg';
 
 export type TableProps = HTMLAttributes<HTMLTableElement> & {
+  /** Shade every other row. */
   striped?: boolean;
+  /** Highlight the row under the pointer. */
   hoverable?: boolean;
+  /** Row height. */
   size?: TableSize;
   /** Keep the header visible while the body scrolls. Needs `maxHeight`. */
   stickyHeader?: boolean;
@@ -68,7 +71,9 @@ export type DataTableColumn<T extends object = Record<string, unknown>> = {
 export type SortDirection = 'asc' | 'desc';
 
 export type DataTableProps<T extends object = Record<string, unknown>> = {
+  /** Columns, in order. */
   columns: DataTableColumn<T>[];
+  /** Rows to show. */
   data: T[];
   /** Stable id per row. Needed when rows are selected, added or removed. */
   getRowId?: (row: T, index: number) => string;
@@ -78,8 +83,11 @@ export type DataTableProps<T extends object = Record<string, unknown>> = {
   sortKey?: string;
   /** Controlled sort direction. */
   sortDirection?: SortDirection;
+  /** Column sorted at first when uncontrolled. */
   defaultSortKey?: string;
+  /** Sort direction at first when uncontrolled. */
   defaultSortDirection?: SortDirection;
+  /** Called when a heading is used to sort. */
   onSort?: (key: string, direction: SortDirection) => void;
   /** Rows arrive sorted already, for example from a server. */
   manualSort?: boolean;
@@ -87,19 +95,28 @@ export type DataTableProps<T extends object = Record<string, unknown>> = {
   selectable?: boolean;
   /** Controlled selection, by row id. */
   selectedIds?: string[];
+  /** Rows selected at first when uncontrolled. */
   defaultSelectedIds?: string[];
+  /** Called with the ids of every selected row. */
   onSelectionChange?: (ids: string[]) => void;
   /** Show placeholder rows. */
   loading?: boolean;
+  /** Number of placeholder rows while loading. */
   loadingRows?: number;
   /** Describes the table, shown underneath. */
   caption?: ReactNode;
+  /** Shade every other row. */
   striped?: boolean;
+  /** Highlight the row under the pointer. */
   hoverable?: boolean;
+  /** Row height. */
   size?: TableSize;
+  /** Keep the headings in view while scrolling. */
   stickyHeader?: boolean;
   /** Scroll inside the table past this height. */
   maxHeight?: CSSProperties['maxHeight'];
+  /** Extra classes for the outermost element. */
   className?: string;
+  /** Shown when there are no rows. */
   emptyMessage?: ReactNode;
 };

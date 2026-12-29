@@ -65,7 +65,9 @@ export interface FieldFrameProps extends Pick<
   'label' | 'hint' | 'error' | 'fullWidth'
 > {
   ids: FieldIds;
+  /** Marks the field as required. */
   required?: boolean;
+  /** Extra classes for the outermost element. */
   className?: string;
   /** `span` for controls a <label> can't target, such as groups. */
   labelAs?: 'label' | 'span';
@@ -122,10 +124,12 @@ export function FieldFrame({
 }
 
 export interface FieldControlOptions {
+  /** Overall size. */
   size?: FieldSize;
   variant?: FieldVariant;
   radius?: FieldRadius;
   invalid?: boolean;
+  /** Prevents interaction and dims the control. */
   disabled?: boolean;
 }
 
@@ -151,6 +155,7 @@ export interface FieldControlProps
   extends FieldControlOptions, Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
+  /** Inline styles for the outermost element. */
   style?: CSSProperties;
 }
 

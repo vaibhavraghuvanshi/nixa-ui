@@ -1,0 +1,205 @@
+.skip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: var(--nixa-space-4);
+  z-index: 60;
+  padding: var(--nixa-space-3) var(--nixa-space-4);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border);
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-5);
+  box-sizing: border-box;
+  block-size: var(--site-header);
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  background-color: var(--nixa-color-surface);
+  border-block-end: 1px solid var(--nixa-color-border);
+}
+
+.menuButton {
+  display: none;
+  margin-inline-end: calc(-1 * var(--nixa-space-3));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--nixa-color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand svg {
+  padding: 0.1875rem;
+  color: #fff;
+  background-color: var(--nixa-brand-600);
+  border-radius: var(--nixa-radius-sm);
+}
+
+.mainLinks {
+  display: flex;
+  gap: var(--nixa-space-5);
+  font-size: var(--nixa-font-size-base);
+}
+
+.mainLinks a {
+  padding-block: var(--nixa-space-2);
+  color: var(--nixa-color-text-muted);
+  text-decoration: none;
+}
+
+.mainLinks a:hover {
+  color: var(--nixa-color-text);
+}
+
+.brand:focus-visible,
+.mainLinks a:focus-visible,
+.navLink:focus-visible,
+.search:focus-visible {
+  outline: 2px solid var(--nixa-color-ring);
+  outline-offset: 2px;
+  border-radius: var(--nixa-radius-sm);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  margin-inline-start: auto;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--nixa-space-2);
+  inline-size: 15rem;
+  block-size: 2.25rem;
+  padding-inline: var(--nixa-space-3) var(--nixa-space-2);
+  font: inherit;
+  font-size: var(--nixa-font-size-base);
+  color: var(--nixa-color-text-muted);
+  background-color: var(--nixa-color-surface);
+  border: 1px solid var(--nixa-color-border-control);
+  border-radius: var(--nixa-radius-md);
+  cursor: pointer;
+}
+
+.search:hover {
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.searchKey {
+  margin-inline-start: auto;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  max-inline-size: 90rem;
+  margin-inline: auto;
+}
+
+.sidebar {
+  position: sticky;
+  inset-block-start: var(--site-header);
+  box-sizing: border-box;
+  block-size: calc(100dvh - var(--site-header));
+  padding: var(--nixa-space-6) var(--nixa-space-4) var(--nixa-space-10) clamp(1rem, 3vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.nav {
+  display: grid;
+  gap: var(--nixa-space-6);
+}
+
+.navTitle {
+  margin: 0 0 var(--nixa-space-1);
+  padding-inline: var(--nixa-space-3);
+  font-size: var(--nixa-font-size-sm);
+  font-weight: 600;
+  color: var(--nixa-color-text);
+}
+
+.navList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: block;
+  padding: var(--nixa-space-1-5) var(--nixa-space-3);
+  font-size: var(--nixa-font-size-base);
+  line-height: 1.4;
+  color: var(--nixa-color-text-muted);
+  text-decoration: none;
+  border-radius: var(--nixa-radius-md);
+}
+
+.navLink:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.navLink[aria-current] {
+  font-weight: 500;
+  color: var(--nixa-color-primary-soft-fg);
+  background-color: var(--nixa-color-primary-soft);
+}
+
+@media (max-width: 60rem) {
+  .menuButton {
+    display: block;
+  }
+
+  .mainLinks,
+  .sidebar {
+    display: none;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .header {
+    gap: var(--nixa-space-3);
+  }
+
+  .search {
+    inline-size: auto;
+    padding-inline: var(--nixa-space-2);
+  }
+
+  /* The icon is enough here, and the button keeps its name */
+  .searchText {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .searchKey {
+    display: none;
+  }
+}

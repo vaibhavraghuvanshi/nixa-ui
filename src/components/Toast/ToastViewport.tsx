@@ -52,10 +52,15 @@ function ToastItem({ toast, duration, onDismiss, onRemove }: ToastItemProps) {
 }
 
 interface ToastViewportInternalProps extends ToastViewportProps {
+  /** Toasts to show. */
   toasts: ToastData[];
+  /** Corner or edge of the screen. */
   position?: ToastPosition;
+  /** Milliseconds before a toast closes. */
   duration?: number;
+  /** Called when a toast should start closing. */
   onDismiss: (id: string) => void;
+  /** Called once a toast has finished closing. */
   onRemove: (id: string) => void;
 }
 

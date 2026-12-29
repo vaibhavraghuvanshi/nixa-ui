@@ -26,5 +26,6 @@ export interface InfiniteScrollProps {
   endMessage?: ReactNode;
   /** Label of the fallback button. */
   loadMoreLabel?: ReactNode;
+  /** Extra classes for the outermost element. */
   className?: string;
 }

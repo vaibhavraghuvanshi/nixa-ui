@@ -5,6 +5,8 @@ const meta: Meta<typeof ThemeSwitcher> = {
   title: 'Components/Utilities/ThemeSwitcher',
   component: ThemeSwitcher,
   tags: ['autodocs'],
+  // Acts on the whole page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '9rem' } } },
 };
 
 export default meta;

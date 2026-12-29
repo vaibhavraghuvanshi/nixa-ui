@@ -10,6 +10,8 @@ const meta: Meta<typeof CommandPalette> = {
   title: 'Components/Navigation/CommandPalette',
   component: CommandPalette,
   tags: ['autodocs'],
+  // Acts on the whole page, so the docs show it in a frame
+  parameters: { docs: { story: { inline: false, height: '28rem' } } },
 };
 
 export default meta;

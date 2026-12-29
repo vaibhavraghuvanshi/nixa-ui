@@ -3,6 +3,7 @@ import { cn } from '../../utils/cn';
 import styles from './Kbd.module.css';
 
 export interface KbdProps extends HTMLAttributes<HTMLElement> {
+  /** Overall size. */
   size?: 'sm' | 'md';
 }
 

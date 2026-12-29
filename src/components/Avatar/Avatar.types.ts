@@ -6,14 +6,20 @@ export type AvatarRounded = 'full' | 'md';
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 export type AvatarProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+  /** Address of the photo. Falls back to initials when it fails to load. */
   src?: string;
+  /** Description of the photo. Defaults to `name`. */
   alt?: string;
+  /** Full name, for the initials and the accessible name. */
   name?: string;
+  /** Width and height. */
   size?: AvatarSize;
+  /** Circle or rounded square. */
   rounded?: AvatarRounded;
   className?: string;
   /** Presence dot, also read out with the name. */
   status?: AvatarStatus;
+  /** More attributes for the `<img>`, such as `loading`. */
   imgProps?: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'>;
 };
 

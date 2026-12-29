@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as library from '../index';
+import { accessibility } from './accessibility';
 import { catalog, components } from './catalog';
 
 const documented = new Set(components.flatMap(({ name, parts = [] }) => [name, ...parts]));
@@ -17,6 +18,13 @@ describe('catalog', () => {
     expect(components.flatMap(({ related = [] }) => related).filter((n) => !names.has(n))).toEqual(
       [],
     );
+  });
+
+  it('says what every component does for accessibility', () => {
+    const missing = components.filter(({ accessibility: notes }) => notes.length === 0);
+    expect(missing.map(({ name }) => name)).toEqual([]);
+    const names = new Set(components.map(({ name }) => name));
+    expect(Object.keys(accessibility).filter((name) => !names.has(name))).toEqual([]);
   });
 
   it('matches the order of the Storybook sidebar', () => {

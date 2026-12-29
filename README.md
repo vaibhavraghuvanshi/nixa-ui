@@ -107,24 +107,28 @@ Read them at [nixa-ui.vercel.app/docs](https://nixa-ui.vercel.app/docs/), or run
 
 ```bash
 npm install
-npm run storybook
+npm run site
 ```
 
-Every component has live examples, a props table and its keyboard shortcuts. There are guides for theming, forms, server rendering and Tailwind.
+Every component has live examples you can change, a props table, accessibility notes and its keyboard shortcuts. There are guides for theming, forms, server rendering and Tailwind.
 
 ## Develop
 
 You need Node 24.
 
-| Command                                | What it does                              |
-| -------------------------------------- | ----------------------------------------- |
-| `npm run storybook`                    | Runs the docs on port 6006                |
-| `npm run site`                         | Runs the landing page                     |
-| `npm run build:site`                   | Builds the website: landing page and docs |
-| `npm test`                             | Runs the tests                            |
-| `npm run typecheck` and `npm run lint` | Checks types and code style               |
-| `npm run build`                        | Builds the package and checks the result  |
-| `npm run changeset`                    | Describes a change for the changelog      |
+| Command                                | What it does                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| `npm run storybook`                    | Runs the component workshop on port 6006                                |
+| `npm run site`                         | Runs the website and docs on port 3000                                  |
+| `npm test`                             | Runs the unit tests                                                     |
+| `npm run test:storybook`               | Opens every story in Chromium, in both themes, and checks accessibility |
+| `npm run typecheck` and `npm run lint` | Checks types and code style                                             |
+| `npm run build`                        | Builds the package and checks the result                                |
+| `npm run build:site`                   | Builds the website, with Storybook at `/storybook/`                     |
+| `npm run check:site`                   | Visits every page of the built website and reports problems             |
+| `npm run changeset`                    | Describes a change for the changelog                                    |
+
+The browser checks need Chromium once: `npx playwright install chromium`. `docs/architecture.md` explains how the package, Storybook and the website fit together.
 
 ## License
 

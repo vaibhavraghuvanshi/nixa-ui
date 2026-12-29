@@ -1,7 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Code, Demo, KeyboardTable, packageName } from '../blocks';
-import { Button, Stack } from '../../index';
-import { BrandDemo } from './BrandDemo';
+import { Code, Demo } from '../blocks/shared';
+import { packageName } from '../blocks/package';
+import { BrandDemo, DarkDemo } from './BrandDemo';
 
 <Meta title="Foundations/Theming" />
 
@@ -17,10 +17,10 @@ Dark mode is on when `<html>` has `data-theme="dark"`. `ThemeProvider` manages t
   code={`
   import { useTheme } from '${packageName}';
 
-  function Logo() {
-    const { theme } = useTheme();
-    return <img src={theme === 'dark' ? '/logo-light.svg' : '/logo-dark.svg'} alt="Acme" />;
-  }`}
+function Logo() {
+const { theme } = useTheme();
+return <img src={theme === 'dark' ? '/logo-light.svg' : '/logo-dark.svg'} alt="Acme" />;
+}`}
 />
 
 ## Use your brand colour
@@ -39,13 +39,13 @@ Set the primary group after the library's stylesheet. Choose a lighter shade for
     --nixa-color-ring: #0f766e;
   }
 
-  [data-theme='dark'] {
-    --nixa-color-primary: #2dd4bf;
-    --nixa-color-primary-hover: #5eead4;
-    --nixa-color-primary-active: #99f6e4;
-    --nixa-color-primary-fg: #042f2e;
-    --nixa-color-ring: #2dd4bf;
-  }`}
+[data-theme='dark'] {
+--nixa-color-primary: #2dd4bf;
+--nixa-color-primary-hover: #5eead4;
+--nixa-color-primary-active: #99f6e4;
+--nixa-color-primary-fg: #042f2e;
+--nixa-color-ring: #2dd4bf;
+}`}
 />
 
 <Demo>
@@ -60,7 +60,7 @@ Buttons, fields, cards, alerts and toasts read their own variables first. Set th
   code={`
   import type { CSSProperties } from 'react';
 
-  const pill = { '--nixa-button-radius': '999px', '--nixa-button-height': '3rem' } as CSSProperties;
+const pill = { '--nixa-button-radius': '999px', '--nixa-button-height': '3rem' } as CSSProperties;
 
   <Button style={pill}>Get started</Button>;`}
 />
@@ -70,10 +70,5 @@ Buttons, fields, cards, alerts and toasts read their own variables first. Set th
 Put `data-theme="dark"` on any element to make that part dark.
 
 <Demo padded={false}>
-  <div data-theme="dark" style={{ padding: 24, background: 'var(--nixa-color-surface)', color: 'var(--nixa-color-text)' }}>
-    <Stack direction="row" gap={3}>
-      <Button variant="primary">Always dark</Button>
-      <Button variant="outline">Outline</Button>
-    </Stack>
-  </div>
+  <DarkDemo />
 </Demo>
