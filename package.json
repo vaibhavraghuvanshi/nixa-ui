@@ -72,6 +72,7 @@
     "site": "npm run docs:generate && next dev site",
     "build:site": "npm run docs:generate -- --check && next build site && storybook build -o site/out/storybook --disable-telemetry",
     "check:site": "node site/scripts/check.ts",
+    "check:live": "node site/scripts/smoke.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "npm run build && changeset publish",

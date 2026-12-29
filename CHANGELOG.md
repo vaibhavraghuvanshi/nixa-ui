@@ -4,7 +4,8 @@
 
 ### Patch Changes
 
-- d58108f: Every prop now has a description, so your editor explains it as you type. The components have not changed.
+- d58108f: Every prop now has a description, so your editor explains it as you type.
+- A `Table` or `KanbanBoard` that scrolls can be reached with the keyboard as soon as it appears, not a moment later.
 
 ## 0.1.1
 

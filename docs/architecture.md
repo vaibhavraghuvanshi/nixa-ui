@@ -36,6 +36,22 @@ The guides are the MDX files in `src/docs`. Storybook and the website both rende
 
 Comparing screenshots is ready but off. To turn it on, create a [Chromatic](https://www.chromatic.com) project and save its token as the `CHROMATIC_PROJECT_TOKEN` secret of the repository.
 
+## From a change to a release
+
+| When             | What runs                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| A pull request   | `ci.yml`: lint, types, tests, package build, every story in both themes, every page of the website |
+| A push to `main` | `release.yml`: the same checks first, then npm and the live website                                |
+
+Once the checks pass on `main`:
+
+- **npm:** changesets waiting in `.changeset/` go into a release pull request. Merging that one publishes the version, and the run confirms it is on npm.
+- **Website:** Vercel deploys `main` on its own. The run waits for it, then checks every live page with `npm run check:live`.
+
+Vercel does not wait for the checks unless told to. In the Vercel project, under Settings, Build and Deployment, Deployment Checks, add the GitHub check that ends in **All checks passed**.
+
+Publishing needs either npm's Trusted Publisher, set to `release.yml`, or a token in the `NPM` secret that may bypass two-factor authentication.
+
 ## Decisions
 
 - **Next.js for the docs, not Storybook.** Storybook draws its pages with JavaScript, so search engines saw an empty page. Next.js writes finished HTML.

@@ -156,7 +156,9 @@ export const ToastUndo: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Archive project' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Undo' }));
-    await expect(await screen.findByText('Project restored')).toBeVisible();
+    // It fades in, so it is on the page before it can be seen
+    const restored = await screen.findByText('Project restored');
+    await waitFor(() => expect(restored).toBeVisible());
   },
 };
 

@@ -1,12 +1,16 @@
 name: CI
 
+# Pull requests run this directly. A push to main runs it through release.yml,
+# which publishes only when everything here passes.
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
+    secrets:
+      CHROMATIC_PROJECT_TOKEN:
+        required: false
 
-# This job only reads the code
+# These jobs only read the code
 permissions:
   contents: read
 
@@ -132,3 +136,14 @@ jobs:
       - name: Compare screenshots
         if: env.CHROMATIC_PROJECT_TOKEN != ''
         run: npx --yes chromatic@19.0.3 --exit-zero-on-changes
+
+  # One name for "everything passed", so nothing has to list the jobs above
+  passed:
+    name: All checks passed
+    if: always()
+    needs: [ci, stories, website, visual]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stop if a check did not pass
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
