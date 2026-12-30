@@ -59,15 +59,16 @@
      LAYER 2 — SEMANTIC: COLOR (light theme)
      ========================================================================== */
 
-  /* Brand / primary */
+  /* Brand / primary. The shades, links and focus colours are mixed from
+     --nixa-color-primary, so an app only has to change that one. */
   --nixa-color-primary: var(--nixa-brand-600);
-  --nixa-color-primary-hover: var(--nixa-brand-700);
-  --nixa-color-primary-active: #3730a3;
+  --nixa-color-primary-hover: color-mix(in srgb, var(--nixa-color-primary) 87%, black);
+  --nixa-color-primary-active: color-mix(in srgb, var(--nixa-color-primary) 70%, black);
   --nixa-color-primary-fg: #ffffff;
-  --nixa-color-primary-soft: #eef2ff;
-  --nixa-color-primary-soft-hover: #e0e7ff;
-  --nixa-color-primary-soft-fg: var(--nixa-brand-700);
-  --nixa-color-primary-border: #c7d2fe;
+  --nixa-color-primary-soft: color-mix(in srgb, var(--nixa-color-primary) 9%, white);
+  --nixa-color-primary-soft-hover: color-mix(in srgb, var(--nixa-color-primary) 16%, white);
+  --nixa-color-primary-soft-fg: color-mix(in srgb, var(--nixa-color-primary) 86%, black);
+  --nixa-color-primary-border: color-mix(in srgb, var(--nixa-color-primary) 30%, white);
 
   /* Monochrome solid — the crisp "default" action treatment */
   --nixa-color-neutral-solid: var(--nixa-neutral-900);
@@ -127,7 +128,7 @@
   --nixa-color-text-muted: #63636c;
   --nixa-color-text-subtle: var(--nixa-neutral-500);
   --nixa-color-text-inverse: #ffffff;
-  --nixa-color-text-link: var(--nixa-brand-600);
+  --nixa-color-text-link: var(--nixa-color-primary);
 
   /* Surfaces */
   --nixa-color-surface: #ffffff;
@@ -143,12 +144,12 @@
   --nixa-color-border: var(--nixa-neutral-200);
   --nixa-color-border-subtle: var(--nixa-neutral-100);
   --nixa-color-border-strong: var(--nixa-neutral-300);
-  --nixa-color-border-focus: var(--nixa-brand-500);
+  --nixa-color-border-focus: color-mix(in srgb, var(--nixa-color-primary) 85%, white);
   /* Boundary of controls with no other affordance (checkbox, radio, switch): >= 3:1 */
   --nixa-color-border-control: #8b8b95;
 
   /* Focus ring */
-  --nixa-color-ring: rgba(79, 70, 229, 0.7);
+  --nixa-color-ring: color-mix(in srgb, var(--nixa-color-primary) 70%, transparent);
   --nixa-color-ring-danger: rgba(220, 38, 38, 0.35);
   --nixa-ring-width: 3px;
   --nixa-ring: 0 0 0 var(--nixa-ring-width) var(--nixa-color-ring);
@@ -306,13 +307,13 @@
 
   /* Brand / primary */
   --nixa-color-primary: var(--nixa-brand-550);
-  --nixa-color-primary-hover: var(--nixa-brand-600);
-  --nixa-color-primary-active: var(--nixa-brand-700);
+  --nixa-color-primary-hover: color-mix(in srgb, var(--nixa-color-primary) 87%, black);
+  --nixa-color-primary-active: color-mix(in srgb, var(--nixa-color-primary) 75%, black);
   --nixa-color-primary-fg: #ffffff;
-  --nixa-color-primary-soft: rgba(99, 102, 241, 0.16);
-  --nixa-color-primary-soft-hover: rgba(99, 102, 241, 0.24);
-  --nixa-color-primary-soft-fg: var(--nixa-brand-300);
-  --nixa-color-primary-border: rgba(129, 140, 248, 0.35);
+  --nixa-color-primary-soft: color-mix(in srgb, var(--nixa-color-primary) 16%, transparent);
+  --nixa-color-primary-soft-hover: color-mix(in srgb, var(--nixa-color-primary) 24%, transparent);
+  --nixa-color-primary-soft-fg: color-mix(in srgb, var(--nixa-color-primary) 55%, white);
+  --nixa-color-primary-border: color-mix(in srgb, var(--nixa-color-primary) 40%, transparent);
 
   /* Monochrome solid — inverts to light-on-dark */
   --nixa-color-neutral-solid: var(--nixa-neutral-50);
@@ -372,7 +373,7 @@
   --nixa-color-text-muted: var(--nixa-neutral-400);
   --nixa-color-text-subtle: #85858f;
   --nixa-color-text-inverse: var(--nixa-neutral-1000);
-  --nixa-color-text-link: var(--nixa-brand-400);
+  --nixa-color-text-link: color-mix(in srgb, var(--nixa-color-primary) 70%, white);
 
   /* Surfaces */
   --nixa-color-surface: var(--nixa-neutral-1000);
@@ -388,11 +389,11 @@
   --nixa-color-border: var(--nixa-neutral-800);
   --nixa-color-border-subtle: var(--nixa-neutral-850);
   --nixa-color-border-strong: var(--nixa-neutral-700);
-  --nixa-color-border-focus: var(--nixa-brand-400);
+  --nixa-color-border-focus: color-mix(in srgb, var(--nixa-color-primary) 70%, white);
   --nixa-color-border-control: #6b6b75;
 
   /* Focus ring */
-  --nixa-color-ring: rgba(129, 140, 248, 0.65);
+  --nixa-color-ring: color-mix(in srgb, var(--nixa-color-border-focus) 65%, transparent);
   --nixa-color-ring-danger: rgba(248, 113, 113, 0.4);
   --nixa-ring-offset-color: var(--nixa-color-surface);
 
@@ -412,6 +413,33 @@
   --nixa-shadow-xl: 0 28px 56px -12px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
   --nixa-shadow-2xl: 0 48px 96px -24px rgba(0, 0, 0, 0.8);
   --nixa-shadow-raised: var(--nixa-shadow-xs), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Browsers from before 2023 can't mix colours, so they keep the indigo shades */
+@supports not (color: color-mix(in srgb, red 50%, white)) {
+  :root,
+  [data-theme='light'] {
+    --nixa-color-primary-hover: var(--nixa-brand-700);
+    --nixa-color-primary-active: #3730a3;
+    --nixa-color-primary-soft: #eef2ff;
+    --nixa-color-primary-soft-hover: #e0e7ff;
+    --nixa-color-primary-soft-fg: var(--nixa-brand-700);
+    --nixa-color-primary-border: #c7d2fe;
+    --nixa-color-border-focus: var(--nixa-brand-500);
+    --nixa-color-ring: rgba(79, 70, 229, 0.7);
+  }
+
+  [data-theme='dark'] {
+    --nixa-color-primary-hover: var(--nixa-brand-600);
+    --nixa-color-primary-active: var(--nixa-brand-700);
+    --nixa-color-primary-soft: rgba(99, 102, 241, 0.16);
+    --nixa-color-primary-soft-hover: rgba(99, 102, 241, 0.24);
+    --nixa-color-primary-soft-fg: var(--nixa-brand-300);
+    --nixa-color-primary-border: rgba(129, 140, 248, 0.35);
+    --nixa-color-text-link: var(--nixa-brand-400);
+    --nixa-color-border-focus: var(--nixa-brand-400);
+    --nixa-color-ring: rgba(129, 140, 248, 0.65);
+  }
 }
 
 /* Touch devices get larger targets without every consumer opting in */

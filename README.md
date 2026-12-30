@@ -78,19 +78,15 @@ Add `suppressHydrationWarning` to your `<html>` element, because the script sets
 
 ## Make it yours
 
-Every colour, radius and shadow is a CSS variable.
+Every colour, radius and shadow is a CSS variable. Set the primary colour, and its hover shades, soft fills, links and focus ring follow.
 
 ```css
 :root {
   --nixa-color-primary: #0f766e;
-  --nixa-color-primary-hover: #115e59;
-  --nixa-color-primary-active: #134e4a;
 }
 
 [data-theme='dark'] {
   --nixa-color-primary: #2dd4bf;
-  --nixa-color-primary-hover: #5eead4;
-  --nixa-color-primary-active: #99f6e4;
   --nixa-color-primary-fg: #042f2e;
 }
 ```

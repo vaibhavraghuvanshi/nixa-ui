@@ -1,42 +1,68 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Button, Checkbox, ProgressBar, SegmentedControl, Stack, Switch } from '../../index';
+import { Button, Checkbox, Link, ProgressBar, SegmentedControl, Stack, Switch } from '../../index';
 
-const brands: Record<string, CSSProperties> = {
-  Indigo: {},
-  Teal: {
-    '--nixa-color-primary': '#0f766e',
-    '--nixa-color-primary-hover': '#115e59',
-    '--nixa-color-primary-active': '#134e4a',
-    '--nixa-color-primary-fg': '#ffffff',
-  } as CSSProperties,
-  Rose: {
-    '--nixa-color-primary': '#be123c',
-    '--nixa-color-primary-hover': '#9f1239',
-    '--nixa-color-primary-active': '#881337',
-    '--nixa-color-primary-fg': '#ffffff',
-  } as CSSProperties,
+/** The primary colour in light, then in dark. */
+const brands: Record<string, [string, string] | undefined> = {
+  Indigo: undefined,
+  Teal: ['#0f766e', '#2dd4bf'],
+  Rose: ['#be123c', '#fda4af'],
 };
 
-/** Changes four variables on a wrapper and nothing else. */
+/** Changes the primary colour, plus the text on it in dark, and nothing else. */
 export function BrandDemo() {
-  const [brand, setBrand] = useState('Teal');
+  const [name, setName] = useState('Teal');
+  const brand = brands[name];
   return (
-    <Stack gap={5} style={brands[brand]}>
+    <Stack gap={5}>
       <SegmentedControl
         aria-label="Brand colour"
         options={Object.keys(brands).map((value) => ({ value, label: value }))}
-        value={brand}
-        onChange={setBrand}
+        value={name}
+        onChange={setName}
       />
-      <Stack direction="row" gap={4} align="center" wrap>
-        <Button variant="primary">Save changes</Button>
-        <Switch label="Notifications" defaultChecked />
-        <Checkbox label="Remember me" defaultChecked />
-      </Stack>
-      <ProgressBar value={60} aria-label="Storage used" />
+      <BrandPanel
+        theme="light"
+        style={brand && ({ '--nixa-color-primary': brand[0] } as CSSProperties)}
+      />
+      <BrandPanel
+        theme="dark"
+        style={
+          brand &&
+          ({
+            '--nixa-color-primary': brand[1],
+            '--nixa-color-primary-fg': '#09090b',
+          } as CSSProperties)
+        }
+      />
     </Stack>
+  );
+}
+
+function BrandPanel({ theme, style }: { theme: 'light' | 'dark'; style?: CSSProperties }) {
+  return (
+    <div
+      data-theme={theme}
+      style={{
+        ...style,
+        padding: 24,
+        borderRadius: 'var(--nixa-radius-lg)',
+        background: 'var(--nixa-color-surface)',
+        color: 'var(--nixa-color-text)',
+      }}
+    >
+      <Stack gap={5}>
+        <Stack direction="row" gap={4} align="center" wrap>
+          <Button variant="primary">Save changes</Button>
+          <Button variant="soft">Preview</Button>
+          <Link href="#use-your-brand-colour">Read the guide</Link>
+          <Switch label="Notifications" defaultChecked />
+          <Checkbox label="Remember me" defaultChecked />
+        </Stack>
+        <ProgressBar value={60} aria-label={`Storage used, ${theme}`} />
+      </Stack>
+    </div>
   );
 }
 
