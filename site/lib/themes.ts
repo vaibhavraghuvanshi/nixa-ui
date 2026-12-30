@@ -49,31 +49,21 @@ const radiusNames = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'];
 
 /** The CSS on show in the page, which is also the CSS that styles the page. */
 export function themeCss(brand: Brand, corners: Corners): string {
-  const block = ([base, hover, active, text]: Brand['light'], mode: 'light' | 'dark') => {
-    const surface = mode === 'light' ? 'white' : 'black';
-    const ink = mode === 'light' ? 'black' : 'white';
-    const mix = (amount: number, other: string) =>
-      `color-mix(in srgb, ${base} ${amount}%, ${other})`;
-    return [
-      `  --nixa-color-primary: ${base};`,
-      `  --nixa-color-primary-hover: ${hover};`,
-      `  --nixa-color-primary-active: ${active};`,
-      `  --nixa-color-primary-fg: ${text};`,
-      `  --nixa-color-primary-soft: ${mix(mode === 'light' ? 10 : 24, surface)};`,
-      `  --nixa-color-primary-soft-fg: ${mix(mode === 'light' ? 85 : 60, ink)};`,
-      `  --nixa-color-text-link: ${mode === 'light' ? base : mix(70, ink)};`,
-      `  --nixa-color-ring: ${mix(70, 'transparent')};`,
-    ];
-  };
+  const block = ([base, hover, active, text]: Brand['light']) => [
+    `  --nixa-color-primary: ${base};`,
+    `  --nixa-color-primary-hover: ${hover};`,
+    `  --nixa-color-primary-active: ${active};`,
+    `  --nixa-color-primary-fg: ${text};`,
+  ];
   const radius = radii[corners].map((value, i) => `  --nixa-radius-${radiusNames[i]}: ${value};`);
   return [
     ':root {',
-    ...block(brand.light, 'light'),
+    ...block(brand.light),
     ...radius,
     '}',
     '',
     "[data-theme='dark'] {",
-    ...block(brand.dark, 'dark'),
+    ...block(brand.dark),
     '}',
   ].join('\n');
 }

@@ -25,7 +25,7 @@ return <img src={theme === 'dark' ? '/logo-light.svg' : '/logo-dark.svg'} alt="A
 
 ## Use your brand colour
 
-Set the primary group after the library's stylesheet. Choose a lighter shade for dark mode.
+Set `--nixa-color-primary` after the library's stylesheet. Hover shades, soft fills, links and the focus ring are mixed from it. Choose a lighter shade for dark mode, with dark text on it.
 
 <Code
   language="css"
@@ -33,24 +33,28 @@ Set the primary group after the library's stylesheet. Choose a lighter shade for
   code={`
   :root {
     --nixa-color-primary: #0f766e;
-    --nixa-color-primary-hover: #115e59;
-    --nixa-color-primary-active: #134e4a;
-    --nixa-color-primary-fg: #ffffff;
-    --nixa-color-ring: #0f766e;
   }
 
 [data-theme='dark'] {
 --nixa-color-primary: #2dd4bf;
---nixa-color-primary-hover: #5eead4;
---nixa-color-primary-active: #99f6e4;
 --nixa-color-primary-fg: #042f2e;
---nixa-color-ring: #2dd4bf;
 }`}
 />
 
 <Demo>
   <BrandDemo />
 </Demo>
+
+Links use the primary colour as text, so pick one that reads on a white page: 4.5:1 contrast or more. To choose a shade yourself, set it after the primary, for example `--nixa-color-primary-soft` or `--nixa-color-text-link`.
+
+To brand one part of a page, put `data-theme` on the same element as the colour. The shades are mixed where `data-theme` is set, so without it they keep the page's colour.
+
+<Code
+  code={`
+  <section data-theme="light" className="partner">
+    <Button variant="soft">Book a visit</Button>
+  </section>`}
+/>
 
 ## Change one component
 
