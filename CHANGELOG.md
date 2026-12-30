@@ -1,5 +1,11 @@
 # nixa-ui
 
+## 0.1.3
+
+### Patch Changes
+
+- d7a5e43: Set `--nixa-color-primary` and everything else in your brand colour follows: hover shades, soft buttons, badges, links, borders and the focus ring. Before, those stayed indigo. Shades you set yourself still win. The default indigo shades move by a few RGB steps.
+
 ## 0.1.2
 
 ### Patch Changes
