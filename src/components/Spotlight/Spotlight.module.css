@@ -1,0 +1,58 @@
+.root {
+  --nixa-spotlight-color: color-mix(in srgb, var(--nixa-color-primary) 22%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beam,
+.light {
+  position: absolute;
+  inset: 0;
+  transition: opacity 500ms var(--nixa-ease-out);
+}
+
+.beam {
+  background-image: radial-gradient(
+    ellipse 60% 90% at 50% 0%,
+    var(--nixa-spotlight-color),
+    transparent 70%
+  );
+}
+
+.light {
+  background-image: radial-gradient(
+    circle calc(var(--nixa-spotlight-size) / 2) at calc(var(--nixa-pointer-x, 0.5) * 100%)
+      calc(var(--nixa-pointer-y, 0) * 100%),
+    var(--nixa-spotlight-color),
+    transparent
+  );
+  opacity: 0;
+}
+
+.root[data-pointer] .light {
+  opacity: 1;
+}
+
+.root[data-pointer] .beam {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    display: none;
+  }
+
+  .root[data-pointer] .beam {
+    opacity: 1;
+  }
+}

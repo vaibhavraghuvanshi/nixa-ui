@@ -6,6 +6,10 @@ import { packageName } from '../blocks/package';
 
 # Helpers
 
+A server component can't call functions from the main entry. Import them from `server` there.
+
+<Code code={`import { cn, getThemeScript, spaceVar, tokens } from '${packageName}/server';`} />
+
 ## cn
 
 Joins class names and skips anything falsy.
@@ -14,7 +18,7 @@ Joins class names and skips anything falsy.
 
 ## tokens
 
-Typed references to the CSS variables, for inline styles and CSS-in-JS. They follow the theme. Import from the `tokens` path in server components.
+Typed references to the CSS variables, for inline styles and CSS-in-JS. They follow the theme. Import from the `tokens` or `server` path in server components.
 
 <Code
   code={`import { tokens } from '${packageName}/tokens';\n\n<div style={{ color: tokens.color.textMuted }} />;`}

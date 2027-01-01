@@ -1,0 +1,35 @@
+.root {
+  --nixa-beams-color: var(--nixa-color-primary);
+  --nixa-beams-line-color: var(--nixa-color-border);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+}
+
+.line {
+  stroke: var(--nixa-beams-line-color);
+  stroke-width: 1;
+}
+
+.beam {
+  stroke: var(--nixa-beams-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 1.2;
+  stroke-dashoffset: -0.4;
+  animation: run 8s linear infinite;
+}
+
+@keyframes run {
+  from {
+    stroke-dashoffset: 0.13;
+  }
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}

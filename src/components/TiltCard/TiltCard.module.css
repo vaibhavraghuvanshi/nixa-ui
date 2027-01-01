@@ -1,0 +1,60 @@
+.root {
+  --nixa-tilt-padding: var(--nixa-space-5);
+  --nixa-tilt-radius: var(--nixa-radius-2xl);
+
+  perspective: 60rem;
+  font-family: var(--nixa-font-family);
+}
+
+.card {
+  box-sizing: border-box;
+  position: relative;
+  block-size: 100%;
+  padding: var(--nixa-tilt-padding);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-tilt-radius);
+  box-shadow: var(--nixa-shadow-sm);
+  transform-style: preserve-3d;
+  transition:
+    transform 400ms var(--nixa-ease-out),
+    box-shadow var(--nixa-transition-slow);
+}
+
+.layer {
+  transition: transform 400ms var(--nixa-ease-out);
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at calc(var(--nixa-pointer-x, 0.5) * 100%) calc(var(--nixa-pointer-y, 0.5) * 100%),
+    color-mix(in srgb, var(--nixa-color-primary) 18%, transparent),
+    transparent 55%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--nixa-transition-slow);
+}
+
+.root[data-pointer] .glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-pointer] .card {
+    box-shadow: var(--nixa-shadow-xl);
+    transform: rotateX(calc((0.5 - var(--nixa-pointer-y, 0.5)) * 2 * var(--nixa-tilt-max)))
+      rotateY(calc((var(--nixa-pointer-x, 0.5) - 0.5) * 2 * var(--nixa-tilt-max)));
+    /* Short while it follows, long when it settles back */
+    transition-duration: 120ms, var(--nixa-duration-slow);
+  }
+
+  .root[data-pointer] .layer {
+    transform: translateZ(var(--nixa-tilt-depth));
+  }
+}

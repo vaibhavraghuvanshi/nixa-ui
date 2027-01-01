@@ -41,6 +41,16 @@
         "default": "./dist/tokens.cjs"
       }
     },
+    "./server": {
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
+    },
     "./styles.css": "./dist/styles.css",
     "./styles.layer.css": "./dist/styles.layer.css",
     "./legacy.css": "./dist/legacy.css",
@@ -59,7 +69,7 @@
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsup",
     "postbuild": "node scripts/check-package.mjs",
     "dev": "tsup --watch",
-    "lint": "eslint src site .storybook scripts",
+    "lint": "eslint src site .storybook scripts next-app",
     "lint:fix": "eslint src site .storybook scripts --fix",
     "format": "prettier --write \"{src,site}/**/*.{ts,tsx,css,json,md}\"",
     "format:check": "prettier --check \"{src,site}/**/*.{ts,tsx,css,json,md}\"",
@@ -71,6 +81,7 @@
     "docs:generate": "node site/scripts/generate.ts",
     "site": "npm run docs:generate && next dev site",
     "build:site": "npm run docs:generate -- --check && next build site && storybook build -o site/out/storybook --disable-telemetry",
+    "check:next": "node scripts/check-next.mjs",
     "check:site": "node site/scripts/check.ts",
     "check:live": "node site/scripts/smoke.ts",
     "changeset": "changeset",

@@ -187,3 +187,10 @@
 .tokenToolbar {
   margin: var(--nixa-space-6) 0 var(--nixa-space-4);
 }
+
+/* ── Page title, with a badge when new ─────────────────────────────────── */
+.title {
+  display: flex;
+  gap: var(--nixa-space-3);
+  align-items: center;
+}

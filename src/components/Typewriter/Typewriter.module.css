@@ -1,0 +1,56 @@
+.root {
+  position: relative;
+}
+
+.rest {
+  visibility: hidden;
+}
+
+.caret {
+  display: inline-block;
+  inline-size: 0.08em;
+  min-inline-size: 2px;
+  block-size: 1em;
+  /* Takes no room, so the text doesn't shift around it */
+  margin-inline: 0.04em calc(-0.04em - max(0.08em, 2px));
+  vertical-align: -0.12em;
+  background-color: var(--nixa-color-primary);
+  border-radius: 1px;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Typing is over, so blink a little longer and go */
+.caret[data-still] {
+  animation: blink 1s steps(1) 3 forwards;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rest {
+    visibility: visible;
+  }
+
+  .caret {
+    display: none;
+  }
+}
+
+/* Without JavaScript nothing would ever be typed */
+@media (scripting: none) {
+  .rest {
+    visibility: visible;
+  }
+
+  .caret {
+    display: none;
+  }
+}

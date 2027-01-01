@@ -6,7 +6,10 @@ export { useDisclosure } from './useDisclosure';
 export type { UseDisclosureReturn } from './useDisclosure';
 export { useHotkey } from './useHotkey';
 export type { UseHotkeyOptions } from './useHotkey';
+export { useInView } from './useInView';
+export type { UseInViewOptions } from './useInView';
 export { useMediaQuery } from './useMediaQuery';
+export { useReducedMotion } from './useReducedMotion';
 export {
   useTheme,
   applyTheme,

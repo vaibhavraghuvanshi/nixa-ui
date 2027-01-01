@@ -1,0 +1,87 @@
+.root {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--nixa-highlight-color), var(--nixa-highlight-color));
+  background-repeat: no-repeat;
+  background-size: 0% var(--nixa-highlight-size);
+  /* Each line of a wrapped highlight is drawn as its own shape */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 700ms var(--nixa-ease-out);
+}
+
+.root[data-shown] {
+  background-size: 100% var(--nixa-highlight-size);
+}
+
+.root:dir(rtl) {
+  background-position-x: 100%;
+}
+
+.marker {
+  --nixa-highlight-size: 100%;
+
+  padding: 0.05em 0.2em;
+  margin-inline: -0.05em;
+  border-radius: 0.2em;
+}
+
+.underline {
+  --nixa-highlight-size: 0.1em;
+
+  padding-block-end: 0.08em;
+  background-position-y: 100%;
+}
+
+.primary {
+  --nixa-highlight-color: var(--nixa-color-primary-border);
+}
+
+.success {
+  --nixa-highlight-color: var(--nixa-color-success-border);
+}
+
+.warning {
+  --nixa-highlight-color: var(--nixa-color-warning-border);
+}
+
+.danger {
+  --nixa-highlight-color: var(--nixa-color-danger-border);
+}
+
+.info {
+  --nixa-highlight-color: var(--nixa-color-info-border);
+}
+
+.underline.primary {
+  --nixa-highlight-color: var(--nixa-color-primary);
+}
+
+.underline.success {
+  --nixa-highlight-color: var(--nixa-color-success);
+}
+
+.underline.warning {
+  --nixa-highlight-color: var(--nixa-color-warning);
+}
+
+.underline.danger {
+  --nixa-highlight-color: var(--nixa-color-danger);
+}
+
+.underline.info {
+  --nixa-highlight-color: var(--nixa-color-info);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}
+
+/* Without JavaScript nothing would ever draw it */
+@media (scripting: none) {
+  .root {
+    background-size: 100% var(--nixa-highlight-size);
+  }
+}

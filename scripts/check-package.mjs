@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 
@@ -12,6 +13,9 @@ const require = createRequire(import.meta.url);
 const dist = new URL('../dist/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, dist), 'utf8');
 const problems = [];
+/** The files a built file imports, one level deep. */
+const chunksOf = (code) =>
+  [...code.matchAll(/["']\.\/(chunk-[\w-]+\.c?js)["']/g)].map(([, file]) => read(file)).join('');
 
 const esm = await import(new URL('index.js', dist));
 const cjs = require(fileURLToPath(new URL('cjs/index.cjs', dist)));
@@ -44,10 +48,26 @@ for (const lib of [esm, cjs]) {
   if (!/class="[^"]+"/.test(html)) problems.push(`Button has no classes: ${html}`);
 }
 if (!read('index.js').startsWith('"use client"')) problems.push('index.js lost "use client"');
-if (read('tokens.js').includes('use client')) problems.push('tokens.js must work on the server');
+for (const file of ['tokens.js', 'server.js', 'tokens.cjs', 'server.cjs']) {
+  const code = read(file) + chunksOf(read(file));
+  if (/use client|from ?["']react|require\(["']react/.test(code)) {
+    problems.push(`${file} must work in a server component`);
+  }
+}
+const serverOnly = await import(new URL('server.js', dist));
+if (!serverOnly.getThemeScript().includes('data-theme')) problems.push('getThemeScript is broken');
+
+// What every visitor downloads. Raise it on purpose, not by accident.
+const cssLimit = 28;
+const cssSize = gzipSync(css).length / 1024;
+if (cssSize > cssLimit) {
+  problems.push(`styles.css is ${cssSize.toFixed(1)} KB compressed, over the ${cssLimit} KB limit`);
+}
 
 if (problems.length) {
   console.error(`Package check failed\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Package check passed: ${Object.keys(esm).length} exports, all classes styled`);
+console.log(
+  `Package check passed: ${Object.keys(esm).length} exports, all classes styled, ${cssSize.toFixed(1)} KB of CSS`,
+);

@@ -68,9 +68,9 @@ export default defineConfig([
     dts: { only: true, compilerOptions },
   },
   {
-    // Plain values, so server components can read them
+    // No React and no "use client", so server components can run them
     ...shared,
-    entry: { tokens: 'src/tokens/index.ts' },
+    entry: { tokens: 'src/tokens/index.ts', server: 'src/server.ts' },
     format: ['esm', 'cjs'],
     dts: { compilerOptions },
   },

@@ -9,6 +9,7 @@ import {
 import { useContext, type ComponentProps, type MouseEvent } from 'react';
 import { Badge, CodeBlock } from '../../index';
 import { componentPath, findComponent } from '../catalog';
+import { NewBadge } from './NewBadge';
 import { packageName, packageVersion } from './package';
 import { AccessibilityNotes, KeyboardTable } from './shared';
 import styles from './blocks.module.css';
@@ -60,7 +61,10 @@ export function ComponentPage() {
 
   return (
     <>
-      <Title />
+      <div className={styles.title}>
+        <Title />
+        {entry?.isNew && <NewBadge />}
+      </div>
       <ComponentHeader name={name} />
       <Primary />
       <Controls />

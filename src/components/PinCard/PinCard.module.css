@@ -1,0 +1,124 @@
+.root {
+  position: relative;
+  /* Room for the pin, so it never covers what is above the card */
+  padding-block-start: var(--nixa-space-10);
+  font-family: var(--nixa-font-family);
+  perspective: 60rem;
+}
+
+.card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-2);
+  block-size: 100%;
+  padding: var(--nixa-space-5);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+  box-shadow: var(--nixa-shadow-sm);
+  transform-origin: 50% 100%;
+  transition:
+    transform 500ms var(--nixa-ease-out),
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-slow);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+}
+
+.media {
+  flex: 1 1 auto;
+  margin-block-start: var(--nixa-space-2);
+  overflow: hidden;
+  border-radius: var(--nixa-radius-md);
+}
+
+.media > :is(img, picture, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.pin {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.label {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--nixa-space-1) var(--nixa-space-3);
+  overflow: hidden;
+  font-size: var(--nixa-font-size-xs);
+  font-weight: var(--nixa-font-weight-medium);
+  line-height: var(--nixa-line-height);
+  color: var(--nixa-color-neutral-solid-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: var(--nixa-color-neutral-solid);
+  border-radius: var(--nixa-radius-full);
+}
+
+.line {
+  inline-size: 1px;
+  block-size: 3rem;
+  background-image: linear-gradient(var(--nixa-color-primary), transparent);
+}
+
+.dot {
+  position: absolute;
+  inset-block-start: calc(100% - 0.25rem);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background-color: var(--nixa-color-primary);
+  border-radius: var(--nixa-radius-full);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--nixa-color-primary) 25%, transparent);
+}
+
+/* Where nothing can hover, or nothing should move, the label is simply there */
+.line,
+.dot {
+  display: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .line,
+  .dot {
+    display: block;
+  }
+
+  .pin {
+    /* Where the top edge of the leaning card ends up, whatever its height */
+    inset-block: auto calc((100% - var(--nixa-space-10)) * 0.84);
+    opacity: 0;
+    transform: translateY(2.5rem) scaleY(0.4);
+    transform-origin: 50% 100%;
+    transition:
+      opacity var(--nixa-transition-normal),
+      transform 500ms var(--nixa-ease-out);
+  }
+
+  .root:is(:hover, :focus-within) .pin {
+    opacity: 1;
+    transform: none;
+  }
+
+  .root:is(:hover, :focus-within) .card {
+    border-color: var(--nixa-color-border-strong);
+    box-shadow: var(--nixa-shadow-xl);
+    transform: rotateX(24deg) scale(0.96);
+  }
+}

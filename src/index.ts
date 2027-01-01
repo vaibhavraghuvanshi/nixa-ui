@@ -279,7 +279,9 @@ export {
   useControllableState,
   useDisclosure,
   useHotkey,
+  useInView,
   useMediaQuery,
+  useReducedMotion,
   useTheme,
   applyTheme,
   readStoredTheme,
@@ -292,6 +294,7 @@ export type {
   UseControllableStateOptions,
   UseDisclosureReturn,
   UseHotkeyOptions,
+  UseInViewOptions,
   Theme,
   ThemePreference,
   UseThemeOptions,
@@ -378,3 +381,54 @@ export type { ThemeProviderProps } from './components/ThemeProvider';
 
 export { VisuallyHidden } from './components/VisuallyHidden';
 export type { VisuallyHiddenProps } from './components/VisuallyHidden';
+
+export { TextReveal } from './components/TextReveal';
+export type { TextRevealProps } from './components/TextReveal';
+
+export { Typewriter } from './components/Typewriter';
+export type { TypewriterProps } from './components/Typewriter';
+
+export { FlipWords } from './components/FlipWords';
+export type { FlipWordsProps } from './components/FlipWords';
+
+export { TextHighlight } from './components/TextHighlight';
+export type { TextHighlightProps } from './components/TextHighlight';
+
+export { BentoGrid, BentoItem } from './components/BentoGrid';
+export type { BentoGridProps, BentoItemProps } from './components/BentoGrid';
+
+export { TiltCard, TiltCardLayer } from './components/TiltCard';
+export type { TiltCardProps, TiltCardLayerProps } from './components/TiltCard';
+
+export { PinCard } from './components/PinCard';
+export type { PinCardProps } from './components/PinCard';
+
+export { HoverCardGrid, HoverCardItem } from './components/HoverCardGrid';
+export type { HoverCardGridProps, HoverCardItemProps } from './components/HoverCardGrid';
+
+export { Spotlight } from './components/Spotlight';
+export type { SpotlightProps } from './components/Spotlight';
+
+export { Sparkles } from './components/Sparkles';
+export type { SparklesProps } from './components/Sparkles';
+
+export { LampBackground } from './components/LampBackground';
+export type { LampBackgroundProps } from './components/LampBackground';
+
+export { BeamsBackground } from './components/BeamsBackground';
+export type { BeamsBackgroundProps } from './components/BeamsBackground';
+
+export { AuroraBackground } from './components/AuroraBackground';
+export type { AuroraBackgroundProps } from './components/AuroraBackground';
+
+export { Meteors } from './components/Meteors';
+export type { MeteorsProps } from './components/Meteors';
+
+export { WavesBackground } from './components/WavesBackground';
+export type { WavesBackgroundProps } from './components/WavesBackground';
+
+export { PatternBackground } from './components/PatternBackground';
+export type { PatternBackgroundProps } from './components/PatternBackground';
+
+export { GradientBorder } from './components/GradientBorder';
+export type { GradientBorderProps } from './components/GradientBorder';

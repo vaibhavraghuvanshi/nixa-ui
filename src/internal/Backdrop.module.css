@@ -1,0 +1,39 @@
+/* The layer goes behind the children without wrapping them, so flex or grid
+   set on the root still lays them out */
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.root:not([data-running]) .layer * {
+  animation-play-state: paused !important;
+}
+
+.control {
+  position: absolute;
+  inset-block-end: var(--nixa-space-2);
+  inset-inline-end: var(--nixa-space-2);
+  z-index: 1;
+  display: flex;
+  background-color: var(--nixa-color-surface-glass);
+  border-radius: var(--nixa-radius-full);
+}
+
+.control > button {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer * {
+    animation: none !important;
+  }
+}

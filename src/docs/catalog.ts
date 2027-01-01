@@ -8,6 +8,8 @@ export interface CatalogEntry {
   name: string;
   /** What it is and when to reach for it. */
   description: string;
+  /** Shows a badge beside the name. Take it off in the release after its first. */
+  isNew?: boolean;
   related?: string[];
   /** Keys beyond Tab and Enter: [keys, what they do]. */
   keyboard?: Array<[string, string]>;
@@ -15,8 +17,19 @@ export interface CatalogEntry {
   parts?: string[];
 }
 
+export type CategoryName =
+  | 'Foundation'
+  | 'Buttons'
+  | 'Forms'
+  | 'Navigation'
+  | 'Display'
+  | 'Feedback'
+  | 'Data'
+  | 'Marketing'
+  | 'Utilities';
+
 export interface CatalogCategory {
-  name: string;
+  name: CategoryName;
   description: string;
   components: CatalogEntry[];
 }
@@ -532,6 +545,117 @@ export const catalog: CatalogCategory[] = [
     ],
   },
   {
+    name: 'Marketing',
+    description: 'Text, cards and backgrounds that move, for landing pages.',
+    components: [
+      {
+        name: 'TextReveal',
+        isNew: true,
+        description: 'A headline that fades in word by word.',
+        related: ['Typewriter', 'TextHighlight'],
+      },
+      {
+        name: 'Typewriter',
+        isNew: true,
+        description: 'Text that appears as if someone is typing it.',
+        related: ['FlipWords', 'TextReveal'],
+      },
+      {
+        name: 'FlipWords',
+        isNew: true,
+        description: 'One place in a sentence that goes through several words.',
+        related: ['Typewriter', 'TextHighlight'],
+      },
+      {
+        name: 'TextHighlight',
+        isNew: true,
+        description: 'Draws a marker or a line under the words that matter.',
+        related: ['TextReveal'],
+      },
+      {
+        name: 'BentoGrid',
+        isNew: true,
+        description: 'Boxes of different sizes that show what a product does.',
+        related: ['HoverCardGrid', 'Grid'],
+        parts: ['BentoItem'],
+      },
+      {
+        name: 'TiltCard',
+        isNew: true,
+        description: 'A card that leans towards the pointer.',
+        related: ['PinCard', 'Card'],
+        parts: ['TiltCardLayer'],
+      },
+      {
+        name: 'PinCard',
+        isNew: true,
+        description: 'A card that leans back and raises a label on a pin.',
+        related: ['TiltCard', 'Card'],
+      },
+      {
+        name: 'HoverCardGrid',
+        isNew: true,
+        description: 'Cards with one highlight that slides between them.',
+        related: ['BentoGrid', 'Card'],
+        parts: ['HoverCardItem'],
+      },
+      {
+        name: 'Spotlight',
+        isNew: true,
+        description: 'Light from above that follows the mouse.',
+        related: ['LampBackground', 'AuroraBackground'],
+      },
+      {
+        name: 'Sparkles',
+        isNew: true,
+        description: 'Small lights that twinkle behind content.',
+        related: ['Meteors'],
+      },
+      {
+        name: 'LampBackground',
+        isNew: true,
+        description: 'A lamp above a headline that opens once.',
+        related: ['Spotlight'],
+      },
+      {
+        name: 'BeamsBackground',
+        isNew: true,
+        description: 'Thin curves with light running along them.',
+        related: ['Meteors', 'PatternBackground'],
+      },
+      {
+        name: 'AuroraBackground',
+        isNew: true,
+        description: 'Soft bands of colour that drift behind content.',
+        related: ['WavesBackground', 'Spotlight'],
+      },
+      {
+        name: 'Meteors',
+        isNew: true,
+        description: 'Streaks of light that fall behind content.',
+        related: ['Sparkles', 'BeamsBackground'],
+      },
+      {
+        name: 'WavesBackground',
+        isNew: true,
+        description: 'Waves that roll along the bottom of a section.',
+        related: ['AuroraBackground'],
+      },
+      {
+        name: 'PatternBackground',
+        isNew: true,
+        description: 'Dots, a grid or slanted lines behind content.',
+        related: ['BeamsBackground'],
+      },
+      {
+        name: 'GradientBorder',
+        isNew: true,
+        description: 'A border with light going round it.',
+        related: ['Card', 'Button'],
+      },
+    ],
+  },
+  {
     name: 'Utilities',
     description: 'Theming, loading, errors and other plumbing.',
     components: [
@@ -591,11 +715,17 @@ export const components = catalog.flatMap((category) =>
 export const findComponent = (name: string) => components.find((entry) => entry.name === name);
 
 /** Storybook address of a page, from its sidebar title. */
-export const docsPath = (title: string) =>
-  `?path=/docs/${title
+export const docsPath = (title: string) => `?path=/docs/${idOf(title)}--docs`;
+
+const idOf = (title: string) =>
+  title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')}--docs`;
+    .replace(/^-|-$/g, '');
 
-export const componentPath = (name: string) =>
-  docsPath(`Components/${findComponent(name)?.category}/${name}`);
+const titleOf = (name: string) => `Components/${findComponent(name)?.category}/${name}`;
+
+/** What Storybook calls it in its sidebar. */
+export const componentId = (name: string) => idOf(titleOf(name));
+
+export const componentPath = (name: string) => docsPath(titleOf(name));

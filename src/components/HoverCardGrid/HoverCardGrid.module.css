@@ -1,0 +1,72 @@
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nixa-hover-grid-min)), 1fr));
+  /* Half of the gap is padding around each card, which the highlight fills */
+  margin: calc(var(--nixa-hover-grid-gap) / -2);
+  font-family: var(--nixa-font-family);
+}
+
+.item {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: calc(var(--nixa-hover-grid-gap) / 2);
+}
+
+.highlight {
+  position: absolute;
+  inset-block-start: 0;
+  /* Measured from the left, also in right-to-left pages */
+  left: 0;
+  background-color: var(--nixa-color-primary-soft-hover);
+  border-radius: calc(var(--nixa-radius-xl) + var(--nixa-hover-grid-gap) / 2);
+  opacity: 0;
+  transition:
+    transform 350ms var(--nixa-ease-out),
+    width 350ms var(--nixa-ease-out),
+    height 350ms var(--nixa-ease-out),
+    opacity var(--nixa-transition-normal);
+}
+
+.highlight[data-active] {
+  opacity: 1;
+}
+
+.card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-2);
+  block-size: 100%;
+  padding: var(--nixa-space-5);
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+  transition: border-color var(--nixa-transition-fast);
+}
+
+.item:is(:hover, :focus-within) .card {
+  border-color: var(--nixa-color-primary-border);
+}
+
+.icon {
+  display: inline-flex;
+  font-size: 1.25rem;
+  color: var(--nixa-color-text-link);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight,
+  .card {
+    transition: none;
+  }
+}

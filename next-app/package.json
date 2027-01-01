@@ -1,0 +1,5 @@
+{
+  "name": "nixa-ui-next-app",
+  "private": true,
+  "description": "Uses the built package the way a Next.js app does. Run it with `npm run check:next`."
+}

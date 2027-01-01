@@ -1,0 +1,63 @@
+.root {
+  --nixa-flip-color: var(--nixa-color-text-link);
+
+  position: relative;
+}
+
+.words {
+  display: inline-grid;
+  justify-items: start;
+  color: var(--nixa-flip-color);
+}
+
+.word {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.word[data-state='first'],
+.word[data-state='in'] {
+  visibility: visible;
+}
+
+.piece {
+  display: inline-block;
+  white-space: pre;
+}
+
+.word[data-state='in'] .piece {
+  animation: flip-in 450ms var(--nixa-ease-out) both;
+  animation-delay: calc(var(--i) * 60ms + 120ms);
+}
+
+.word[data-state='out'] .piece {
+  visibility: visible;
+  animation: flip-out 220ms ease-in both;
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes flip-out {
+  to {
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-0.5em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word[data-state] .piece {
+    animation: none;
+  }
+
+  .word[data-state='out'] .piece {
+    visibility: hidden;
+  }
+}

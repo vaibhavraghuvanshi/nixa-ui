@@ -32,6 +32,7 @@ The guides are the MDX files in `src/docs`. Storybook and the website both rende
 | `npm test`               | Logic and markup, in jsdom                                                                                                |
 | `npm run test:storybook` | Every story in Chromium in both themes with axe, plus keyboard, focus and small-screen tests from `src/__tests__/stories` |
 | `npm run build`          | The package as an app would install it                                                                                    |
+| `npm run check:next`     | The built package in a real Next.js app: both routers, both themes, hydration                                             |
 | `npm run check:site`     | Every built page: script errors, links, metadata, accessibility, sideways scrolling                                       |
 
 Comparing screenshots is ready but off. To turn it on, create a [Chromatic](https://www.chromatic.com) project and save its token as the `CHROMATIC_PROJECT_TOKEN` secret of the repository.

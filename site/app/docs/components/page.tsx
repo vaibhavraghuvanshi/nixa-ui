@@ -24,9 +24,10 @@ export default function ComponentsPage() {
           <SectionHeading id={category.name.toLowerCase()}>{category.name}</SectionHeading>
           <p>{category.description}</p>
           <LinkCards
-            items={category.components.map(({ name, description }) => ({
+            items={category.components.map(({ name, description, isNew }) => ({
               title: name,
               description,
+              isNew,
               href: componentHref(name),
             }))}
           />

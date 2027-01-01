@@ -1,0 +1,36 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  margin-inline-start: var(--nixa-space-2);
+  padding: 0;
+  vertical-align: middle;
+  color: var(--nixa-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--nixa-radius-full);
+  cursor: pointer;
+  transition:
+    color var(--nixa-transition-fast),
+    background-color var(--nixa-transition-fast);
+}
+
+.button:hover {
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-hover);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--nixa-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing moves, so there is nothing to pause */
+  .button {
+    display: none;
+  }
+}

@@ -1,11 +1,30 @@
-import { addons } from 'storybook/manager-api';
+import { createElement, Fragment } from 'react';
+import { addons, type API_HashEntry } from 'storybook/manager-api';
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
+import { componentId, components } from '../src/docs/catalog';
 import { darkTheme, lightTheme } from './theme';
 import { resolveInitialTheme, themeFromGlobals, type NixaTheme } from './themeSync';
 
 const ADDON_ID = 'nixa-ui/theme-sync';
 
+const newIds = new Set(
+  components.filter(({ isNew }) => isNew).map(({ name }) => componentId(name)),
+);
+
+/** The same badge as on the component's page. */
+const renderLabel = ({ type, id, name }: API_HashEntry) =>
+  type === 'component' && newIds.has(id)
+    ? createElement(
+        Fragment,
+        null,
+        name,
+        ' ',
+        createElement('span', { className: 'new-label' }, 'New'),
+      )
+    : name;
+
 const sidebar = {
+  renderLabel,
   showRoots: true,
   collapsedRoots: ['hooks', 'helpers'],
 };

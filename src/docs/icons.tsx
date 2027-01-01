@@ -52,6 +52,10 @@ export const BellIcon = icon(
   'M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0',
 );
 export const TableIcon = icon('TableIcon', 'M4 4h16v16H4zM4 10h16M10 4v16');
+export const SparkleIcon = icon(
+  'SparkleIcon',
+  'M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM19 16v5M16.5 18.5h5',
+);
 export const ToolIcon = icon(
   'ToolIcon',
   'M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z',
