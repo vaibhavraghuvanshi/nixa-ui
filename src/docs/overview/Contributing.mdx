@@ -27,7 +27,7 @@ The story tests need Chromium. Install it once with `npx playwright install chro
 2. Export it from `src/index.ts`.
 3. Give every prop a `/** description */`. The properties table is made from them.
 4. Write a story for each state that matters. Each one becomes a live example with its code, and an accessibility test.
-5. Add the component to `src/docs/catalog.ts` with a one-line description, and its notes to `src/docs/accessibility.ts`.
+5. Add the component to `src/docs/catalog.ts` with a one-line description, and its notes to `src/docs/accessibility.ts`. `isNew: true` gives it a badge; take it off in the release after its first.
 6. Add its name to the sidebar order in `.storybook/main.ts`.
 
 Its page on the website needs nothing else. The tests and `npm run typecheck` fail if a step is missing.

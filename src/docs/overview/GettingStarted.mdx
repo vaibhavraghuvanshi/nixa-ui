@@ -53,6 +53,7 @@ Wrap the app in `ThemeProvider` to follow the operating system and remember what
   import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
+
 <ThemeProvider>
 <App />
 </ThemeProvider>,
@@ -66,34 +67,34 @@ Components are marked `"use client"`, so you can use them from server components
 <Code
   title="app/layout.tsx"
   code={`
-  import { ThemeProvider } from '${packageName}';
-  import '${packageName}/styles.css';
-  import { ThemeScript } from './ThemeScript';
+import { ThemeProvider } from '${packageName}';
+import { getThemeScript } from '${packageName}/server';
+import '${packageName}/styles.css';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-return (
-<html lang="en" suppressHydrationWarning>
-<head>
-<ThemeScript />
-</head>
-<body>
-<ThemeProvider>{children}</ThemeProvider>
-</body>
-</html>
-);
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />
+      </head>
+      <body>
+        <ThemeProvider persist defaultTheme="system">{children}</ThemeProvider>
+      </body>
+    </html>
+  );
 }`}
 />
 
+A server component can render what the main import has, but not call its functions. Import helpers such as `getThemeScript`, `cn` and `spaceVar` from `server`.
+
+For client-side navigation, give components the link from your router:
+
 <Code
-  title="app/ThemeScript.tsx"
   code={`
-  'use client';
+import NextLink from 'next/link';
 
-import { getThemeScript } from '${packageName}';
-
-export function ThemeScript() {
-return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
-}`}
+<Link asChild><NextLink href="/orders">Orders</NextLink></Link>
+<BentoItem title={<NextLink href="/orders">Orders</NextLink>} />`}
 />
 
 ## Security
@@ -110,4 +111,5 @@ return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
 | `styles.css`       | Tokens and component styles                                              |
 | `styles.layer.css` | The same styles inside `@layer nixa`, so any unlayered CSS of yours wins |
 | `tokens`           | Token references for CSS-in-JS, safe in server components                |
+| `server`           | Helpers that server components can call, such as `getThemeScript`        |
 | `legacy.css`       | The old `--mcl-*` token names, for apps that still use them              |

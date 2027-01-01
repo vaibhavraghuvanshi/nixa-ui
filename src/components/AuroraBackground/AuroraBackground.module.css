@@ -1,0 +1,57 @@
+.root {
+  --nixa-aurora-first: var(--nixa-color-primary);
+  --nixa-aurora-second: var(--nixa-sky-500);
+  --nixa-aurora-third: var(--nixa-green-500);
+  /* Low enough for body text to stay readable on top */
+  --nixa-aurora-strength: 26%;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#000 35%, transparent 95%);
+  mask-image: linear-gradient(#000 35%, transparent 95%);
+}
+
+.band {
+  --tint: color-mix(in srgb, var(--color) var(--nixa-aurora-strength), transparent);
+
+  position: absolute;
+  inline-size: 90%;
+  block-size: 120%;
+  background-image: radial-gradient(ellipse closest-side, var(--tint), transparent);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.first {
+  --color: var(--nixa-aurora-first);
+
+  inset: -50% auto auto -15%;
+  rotate: -12deg;
+}
+
+.second {
+  --color: var(--nixa-aurora-second);
+
+  inset: -60% auto auto 30%;
+  rotate: 10deg;
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+.third {
+  --color: var(--nixa-aurora-third);
+
+  inset: -30% auto auto 45%;
+  rotate: -18deg;
+  animation-duration: 29s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-12%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(16%, 10%, 0) scale(1.25, 0.9);
+  }
+}

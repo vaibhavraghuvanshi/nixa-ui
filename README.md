@@ -4,7 +4,7 @@ Accessible React components in TypeScript. Theme them with CSS variables and shi
 
 **[Try it live](https://www.nixa-ui.com)** or **[read the docs](https://www.nixa-ui.com/docs/)**.
 
-- **87 components**, from buttons and fields to data tables, date pickers and a command palette
+- **104 components**, from buttons and fields to data tables, date pickers and animated landing page sections
 - **Light and dark themes**, following the operating system or the person's choice
 - **Keyboard and screen reader support** built to WCAG 2.1 AA
 - **Small**: a lone `Button` is about 1.3 KB of JavaScript, gzipped. The stylesheet is about 22 KB for everything
@@ -43,16 +43,14 @@ It works the same in plain JavaScript.
 The components are already marked as client components, so you can render them from a server component. To avoid a flash of the wrong theme, add `getThemeScript()` to the page's `<head>`:
 
 ```tsx
-'use client';
+import { getThemeScript } from 'nixa-ui/server';
 
-import { getThemeScript } from 'nixa-ui';
-
-export function ThemeScript() {
-  return <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
-}
+<script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />;
 ```
 
 Add `suppressHydrationWarning` to your `<html>` element, because the script sets the theme before React loads.
+
+A server component can render components but not call functions from `nixa-ui`. Import helpers such as `getThemeScript` and `cn` from `nixa-ui/server` there.
 
 ### What you can import
 
@@ -62,6 +60,7 @@ Add `suppressHydrationWarning` to your `<html>` element, because the script sets
 | `nixa-ui/styles.css`       | Tokens and component styles                                              |
 | `nixa-ui/styles.layer.css` | The same styles inside `@layer nixa`, so any unlayered CSS of yours wins |
 | `nixa-ui/tokens`           | Token references for CSS-in-JS, safe in server components                |
+| `nixa-ui/server`           | Helpers that server components can call, such as `getThemeScript`        |
 
 ## Components
 

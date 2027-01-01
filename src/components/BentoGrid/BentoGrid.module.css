@@ -1,0 +1,100 @@
+/* Sized by its own width, not the window's, so it also fits beside a sidebar */
+.container {
+  container-type: inline-size;
+  inline-size: 100%;
+  font-family: var(--nixa-font-family);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(var(--nixa-bento-row), auto);
+  gap: var(--nixa-bento-gap);
+}
+
+.item {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--nixa-color-text);
+  background-color: var(--nixa-color-surface-elevated);
+  border: 1px solid var(--nixa-color-border);
+  border-radius: var(--nixa-radius-xl);
+  transition:
+    border-color var(--nixa-transition-fast),
+    box-shadow var(--nixa-transition-normal);
+}
+
+.item:hover {
+  border-color: var(--nixa-color-border-strong);
+  box-shadow: var(--nixa-shadow-md);
+}
+
+.media {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.media > :is(img, picture, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nixa-space-1);
+  margin-block-start: auto;
+  padding: var(--nixa-space-5);
+}
+
+.icon {
+  display: inline-flex;
+  margin-block-end: var(--nixa-space-1);
+  font-size: 1.25rem;
+  color: var(--nixa-color-text-link);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--nixa-font-size-base);
+  line-height: var(--nixa-line-height-relaxed);
+  color: var(--nixa-color-text-secondary);
+}
+
+.extra {
+  margin-block-start: var(--nixa-space-2);
+}
+
+@container (min-width: 34rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item {
+    grid-column: span min(var(--nixa-bento-col), 2);
+    grid-row: span var(--nixa-bento-rows);
+  }
+}
+
+@container (min-width: 52rem) {
+  .grid {
+    grid-template-columns: repeat(var(--nixa-bento-columns), minmax(0, 1fr));
+  }
+
+  .item {
+    grid-column: span min(var(--nixa-bento-col), var(--nixa-bento-columns));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

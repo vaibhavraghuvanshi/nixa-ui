@@ -1,0 +1,90 @@
+/* Registered, because browsers can only animate an angle they know is one.
+   Where that is missing the gradient is there but stays still. */
+@property --nixa-gradient-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.root {
+  --nixa-gradient-border-color: var(--nixa-color-primary);
+  --nixa-gradient-border-accent: var(--nixa-sky-400);
+  --nixa-gradient-border-rest: var(--nixa-color-border);
+
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  padding: var(--nixa-gradient-border-width);
+  border-radius: calc(var(--nixa-gradient-border-radius) + var(--nixa-gradient-border-width));
+}
+
+.inline {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.border,
+.glow {
+  --nixa-gradient-border-angle: 0deg;
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: conic-gradient(
+    from var(--nixa-gradient-border-angle),
+    var(--nixa-gradient-border-rest) 10%,
+    var(--nixa-gradient-border-color) 35%,
+    var(--nixa-gradient-border-accent) 45%,
+    var(--nixa-gradient-border-rest) 60%
+  );
+  border-radius: inherit;
+  animation: turn var(--nixa-gradient-border-duration) linear infinite paused;
+}
+
+/* Only the edge is painted, so see-through content stays see-through */
+.border {
+  padding: var(--nixa-gradient-border-width);
+  /* For Safari before 15.4, which has its own word for it */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.glow {
+  --nixa-gradient-border-rest: transparent;
+
+  z-index: -2;
+  filter: blur(0.875rem);
+  opacity: 0.55;
+}
+
+.root[data-running] > :is(.border, .glow),
+.root[data-animate='hover']:is(:hover, :focus-within) > :is(.border, .glow) {
+  animation-play-state: running;
+}
+
+.control {
+  position: absolute;
+  inset-block-end: var(--nixa-space-2);
+  inset-inline-end: var(--nixa-space-2);
+  z-index: 1;
+  display: flex;
+}
+
+@keyframes turn {
+  to {
+    --nixa-gradient-border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border,
+  .glow {
+    animation: none;
+  }
+}

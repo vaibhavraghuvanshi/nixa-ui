@@ -1,0 +1,46 @@
+.root {
+  position: relative;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.part {
+  display: inline-block;
+  opacity: 0;
+}
+
+.root[data-shown] .part {
+  animation: reveal 600ms var(--nixa-ease-out) both;
+  animation-delay: calc(var(--i) * var(--nixa-reveal-stagger) + var(--nixa-reveal-delay));
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part,
+  .root[data-shown] .part {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* Without JavaScript nothing would ever start it */
+@media (scripting: none) {
+  .part {
+    opacity: 1;
+  }
+}

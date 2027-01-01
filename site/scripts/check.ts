@@ -92,8 +92,8 @@ for (const url of urls) {
   }
 
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
-  // Examples bring headings of their own, and links that go nowhere on purpose
-  const chrome = html.replace(/<div role="tabpanel"[\s\S]*?(?=<h[23][\s>]|<\/article>)/g, '');
+  // Examples bring headings of their own, without an id, and links that go nowhere on purpose
+  const chrome = html.replace(/<div role="tabpanel"[\s\S]*?(?=<h[23] id=|<\/article>)/g, '');
   if ((chrome.match(/<h1[\s>]/g) ?? []).length !== 1) report('needs exactly one h1');
   for (const [, href] of chrome.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
     if (href.startsWith('#') && !ids.has(href.slice(1))) report(`no heading for ${href}`);

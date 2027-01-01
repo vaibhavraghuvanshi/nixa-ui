@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Drawer, IconButton, ThemeSwitcher } from '../../src';
+import { NewBadge } from '../../src/docs/blocks/NewBadge';
 import type { NavSection } from '../lib/navigation';
 import { npmUrl, storybookHref } from '../lib/site';
 import { Logo, MenuIcon } from './icons';
@@ -18,7 +19,7 @@ function Navigation({ sections, onNavigate }: { sections: NavSection[]; onNaviga
         <div key={section.title}>
           <h2 className={styles.navTitle}>{section.title}</h2>
           <ul className={styles.navList}>
-            {section.items.map(({ title, href }) => (
+            {section.items.map(({ title, href, isNew }) => (
               <li key={href}>
                 {/* Over a hundred links: fetching ahead for all of them would cost more than it saves */}
                 <Link
@@ -28,7 +29,7 @@ function Navigation({ sections, onNavigate }: { sections: NavSection[]; onNaviga
                   aria-current={pathname === href ? 'page' : undefined}
                   onClick={onNavigate}
                 >
-                  {title}
+                  {title} {isNew && <NewBadge />}
                 </Link>
               </li>
             ))}

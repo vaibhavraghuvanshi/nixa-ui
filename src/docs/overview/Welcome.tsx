@@ -21,7 +21,8 @@ import {
 } from '../../index';
 import { SearchIcon } from '../../internal/icons';
 import { DocLink, packageName, useDocsNavigate, VersionBadge } from '../blocks';
-import { catalog, componentPath, components, docsPath } from '../catalog';
+import { NewBadge } from '../blocks/NewBadge';
+import { catalog, componentPath, components, docsPath, type CategoryName } from '../catalog';
 import {
   BellIcon,
   CardIcon,
@@ -29,12 +30,13 @@ import {
   CursorIcon,
   FormIcon,
   LayersIcon,
+  SparkleIcon,
   TableIcon,
   ToolIcon,
 } from '../icons';
 import styles from './Welcome.module.css';
 
-const categoryIcons: Record<string, typeof CardIcon> = {
+const categoryIcons: Record<CategoryName, typeof CardIcon> = {
   Foundation: LayersIcon,
   Buttons: CursorIcon,
   Forms: FormIcon,
@@ -42,6 +44,7 @@ const categoryIcons: Record<string, typeof CardIcon> = {
   Display: CardIcon,
   Feedback: BellIcon,
   Data: TableIcon,
+  Marketing: SparkleIcon,
   Utilities: ToolIcon,
 };
 
@@ -228,11 +231,17 @@ export function Welcome() {
                 </div>
                 <p className={styles.categoryText}>{category.description}</p>
                 <ul className={styles.links}>
-                  {category.components.map(({ name }) => (
+                  {category.components.map(({ name, isNew }) => (
                     <li key={name}>
                       <DocLink className={styles.link} to={componentPath(name)}>
                         {name}
                       </DocLink>
+                      {isNew && (
+                        <>
+                          {' '}
+                          <NewBadge />
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>

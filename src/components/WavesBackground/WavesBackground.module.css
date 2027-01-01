@@ -1,0 +1,39 @@
+.root {
+  --nixa-waves-color: var(--nixa-color-primary);
+  --nixa-waves-height: 45%;
+}
+
+.water {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: var(--nixa-waves-height);
+  color: var(--nixa-waves-color);
+}
+
+.wave {
+  position: absolute;
+  inset-block-end: 0;
+  left: 0;
+  inline-size: 200%;
+  min-inline-size: 80rem;
+  block-size: 100%;
+  opacity: 0.1;
+  animation: roll 24s linear infinite;
+}
+
+.wave2 {
+  block-size: 80%;
+  animation-duration: 17s;
+  animation-direction: reverse;
+}
+
+.wave3 {
+  block-size: 60%;
+  animation-duration: 12s;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}

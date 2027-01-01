@@ -47,6 +47,20 @@ Whether a media query matches. It is `false` on the server, so write the query f
 
 <Code code={`const isWide = useMediaQuery('(min-width: 1024px)');`} />
 
+## useReducedMotion
+
+Whether the system asks for less motion. CSS can check `prefers-reduced-motion` itself, so use this for motion driven by JavaScript.
+
+<Code code={`const reducedMotion = useReducedMotion();`} />
+
+## useInView
+
+Whether an element is on screen. It returns a ref and the answer, which is `false` on the server.
+
+<Code
+  code={`const [ref, inView] = useInView({ once: true });\n\n<section ref={ref}>{inView && <Chart />}</section>`}
+/>
+
 ## useControllableState
 
 Lets your own component work both controlled and uncontrolled, like the ones here.

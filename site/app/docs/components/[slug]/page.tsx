@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { NewBadge } from '../../../../../src/docs/blocks/NewBadge';
 import { packageName } from '../../../../../src/docs/blocks/package';
 import { AccessibilityNotes, Code, KeyboardTable } from '../../../../../src/docs/blocks/shared';
 import { components, findComponent } from '../../../../../src/docs/catalog';
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ComponentPage({ params }: Props) {
   const entry = find((await params).slug);
-  const { name, description, parts = [], related = [], accessibility, keyboard } = entry;
+  const { name, description, isNew, parts = [], related = [], accessibility, keyboard } = entry;
   const doc = readDoc(name);
   const [first, ...examples] = doc.examples;
   const names = [name, ...parts];
@@ -55,7 +56,10 @@ export default async function ComponentPage({ params }: Props) {
 
   return (
     <DocPage title={name} href={componentHref(name)} headings={headings}>
-      <h1>{name}</h1>
+      <div className="title">
+        <h1>{name}</h1>
+        {isNew && <NewBadge />}
+      </div>
       <p className="lead">{description}</p>
       {doc.playground ? (
         <PlaygroundView component={name} example={first} playground={doc.playground} />
@@ -133,6 +137,7 @@ export default async function ComponentPage({ params }: Props) {
         items={related.map((title) => ({
           title,
           description: findComponent(title)?.description,
+          isNew: findComponent(title)?.isNew,
           href: componentHref(title),
         }))}
       />

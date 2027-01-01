@@ -1,0 +1,77 @@
+.root {
+  --nixa-lamp-color: var(--nixa-color-primary);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cone,
+.bar {
+  position: absolute;
+  inset-block-start: 0;
+  left: 50%;
+  translate: -50%;
+  transform: scaleX(0.45);
+  transition:
+    transform 900ms var(--nixa-ease-out),
+    opacity 900ms var(--nixa-ease-out);
+}
+
+.cone {
+  inline-size: min(44rem, 120%);
+  block-size: min(22rem, 90%);
+  filter: blur(1.5rem);
+  opacity: 0.4;
+}
+
+/* The shape is cut inside, so the blur softens its edges too */
+.cone::before {
+  content: '';
+  position: absolute;
+  inset: -2rem 0 0;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--nixa-lamp-color) 38%, transparent),
+    transparent
+  );
+  clip-path: polygon(30% 0, 70% 0, 92% 100%, 8% 100%);
+}
+
+.bar {
+  inline-size: min(19rem, 52%);
+  block-size: 3px;
+  background-color: var(--nixa-lamp-color);
+  border-radius: 0 0 var(--nixa-radius-full) var(--nixa-radius-full);
+  box-shadow: 0 0 1.5rem 0.25rem color-mix(in srgb, var(--nixa-lamp-color) 60%, transparent);
+}
+
+.root[data-shown] :is(.cone, .bar) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cone,
+  .bar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Without JavaScript nothing would ever open it */
+@media (scripting: none) {
+  .cone,
+  .bar {
+    opacity: 1;
+    transform: none;
+  }
+}

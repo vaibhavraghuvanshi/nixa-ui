@@ -42,4 +42,14 @@ export default tseslint.config(
     },
   },
   { files: ['**/*.mjs'], languageOptions: { globals: globals.node } },
+  {
+    // Runs code inside the browser it opens
+    files: ['scripts/check-next.mjs'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    // The theme script is the package's own text
+    files: ['next-app/**/*.tsx'],
+    rules: { '@eslint-react/dom-no-dangerously-set-innerhtml': 'off' },
+  },
 );

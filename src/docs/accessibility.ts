@@ -294,6 +294,85 @@ export const accessibility: Record<string, string[]> = {
     'With buttons, each one carries its own `lang`, so its name is pronounced correctly.',
     'Write each language in that language: “Deutsch”, not “German”. Set `lang` on `<html>` when it changes.',
   ],
+  TextReveal: [
+    'Renders a `<span>`, so put it inside a `Heading` or `Text` to give it meaning.',
+    'Screen readers get the whole text at once, also with `by="character"`.',
+    'With reduced motion the text is simply there.',
+  ],
+  Typewriter: [
+    'Screen readers get every text at once and never hear single letters.',
+    'Typing that goes on for more than about five seconds comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion the first text is shown in full, so don’t rely on the later ones.',
+  ],
+  FlipWords: [
+    'Screen readers get all the words as one list, and changes are not announced.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion only the first word is shown, so the sentence has to work with it.',
+  ],
+  TextHighlight: [
+    'Renders a `<mark>`. Most screen readers don’t announce it, so don’t let the highlight be the only thing that carries meaning.',
+  ],
+  BentoGrid: [
+    'Focus and screen readers follow the order in the code, so put the most important box first.',
+    'A link in the title covers the box, but screen readers still hear one link with a short name.',
+    'Set `headingLevel` so the titles fit the outline of the page.',
+  ],
+  TiltCard: [
+    'The movement is only decoration. With touch or reduced motion the card stays flat.',
+    'Has no role of its own, and nothing happens on click. Put a button or a link inside.',
+  ],
+  PinCard: [
+    'The label is always there for screen readers. Where nothing can hover, or with reduced motion, it is always visible too.',
+    'A link in the title covers the card. The pin also rises when that link has focus.',
+  ],
+  HoverCardGrid: [
+    'The highlight follows keyboard focus as well as the pointer.',
+    'A link in the title covers the card, but screen readers still hear one link with a short name.',
+  ],
+  Spotlight: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'With touch or reduced motion the light stays at the top.',
+  ],
+  Sparkles: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion it stays still.',
+  ],
+  LampBackground: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Opens once and then rests, so it needs no pause button. With reduced motion it is simply open.',
+  ],
+  BeamsBackground: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion it stays still.',
+  ],
+  AuroraBackground: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion it stays still.',
+    'Keep text at body size or larger and check its contrast if you change the colours.',
+  ],
+  Meteors: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion there are no meteors, so don’t rely on them for the design.',
+  ],
+  WavesBackground: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Comes with a pause button. With `pauseButton={false}`, offer your own through `paused`.',
+    'With reduced motion it stays still.',
+    'Keep text at body size or larger and check its contrast if you change the colours.',
+  ],
+  PatternBackground: [
+    'The decoration is hidden from screen readers and lets clicks through.',
+    'Nothing moves. Put small text on a plain surface, because lines behind it make it harder to read.',
+  ],
+  GradientBorder: [
+    'The border is decoration. What is inside keeps its own role and focus ring.',
+    'Turns on hover and while something inside has focus. With `animate="always"` it comes with a pause button.',
+    'With reduced motion it stays still.',
+  ],
   ScrollToTop: [
     'Leaves the tab order while it is hidden.',
     'Jumps instead of scrolling when someone prefers reduced motion.',

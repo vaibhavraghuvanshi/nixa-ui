@@ -1,0 +1,25 @@
+.root {
+  --nixa-sparkles-color: var(--nixa-color-primary);
+}
+
+.sparkle {
+  position: absolute;
+  inline-size: var(--size);
+  block-size: var(--size);
+  background-color: var(--nixa-sparkles-color);
+  border-radius: var(--nixa-radius-full);
+  opacity: 0.5;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}

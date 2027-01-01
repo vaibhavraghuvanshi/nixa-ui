@@ -150,3 +150,5 @@ export const MoreIcon = icon(
   'MoreIcon',
   <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={2.5} />,
 );
+export const PauseIcon = icon('PauseIcon', <path d="M9 5v14M15 5v14" />);
+export const PlayIcon = icon('PlayIcon', <path d="M8 5.5v13l10-6.5z" />);

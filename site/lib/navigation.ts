@@ -4,7 +4,7 @@ import { componentHref, guideHref, patternHref } from './site';
 
 export interface NavSection {
   title: string;
-  items: Array<{ title: string; href: string }>;
+  items: Array<{ title: string; href: string; isNew?: boolean }>;
 }
 
 const guideSection = (title: string): NavSection => ({
@@ -25,6 +25,10 @@ export const navigation: NavSection[] = [
   },
   ...catalog.map(({ name, components }) => ({
     title: name,
-    items: components.map((entry) => ({ title: entry.name, href: componentHref(entry.name) })),
+    items: components.map(({ name: title, isNew }) => ({
+      title,
+      href: componentHref(title),
+      isNew,
+    })),
   })),
 ];

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { NewBadge } from '../../src/docs/blocks/NewBadge';
 import type { Heading } from '../lib/docs';
 import { breadcrumbs } from '../lib/metadata';
 import { navigation } from '../lib/navigation';
@@ -79,14 +80,16 @@ export function SectionHeading({ id, children }: { id: string; children: string 
 export function LinkCards({
   items,
 }: {
-  items: Array<{ title: string; description?: string; href: string }>;
+  items: Array<{ title: string; description?: string; href: string; isNew?: boolean }>;
 }) {
   return (
     <ul className="cards">
-      {items.map(({ title, description, href }) => (
+      {items.map(({ title, description, href, isNew }) => (
         <li key={href}>
           <Link href={href} prefetch={false}>
-            <strong>{title}</strong>
+            <strong>
+              {title} {isNew && <NewBadge />}
+            </strong>
             {description && <span>{description}</span>}
           </Link>
         </li>

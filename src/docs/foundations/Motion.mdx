@@ -7,10 +7,12 @@ import { MotionTable } from '../blocks/tokens';
 
 Motion shows where something came from or that something changed. Things leave faster than they arrive, and nothing loops except loading indicators.
 
+The Marketing components are the exception, because catching the eye is their job. They rest while off screen, and anything that goes on for long has a pause button.
+
 ## Durations
 
 <MotionTable />
 
 ## Reduced motion
 
-When someone asks their system for less motion, components appear and disappear without moving. You don't need to do anything.
+When someone asks their system for less motion, components appear and disappear without moving. You don't need to do anything. For motion of your own, use the `useReducedMotion` hook.

@@ -20,6 +20,7 @@ import {
   type KanbanColumn,
 } from '../../src';
 import { MoonIcon, SearchIcon, SunIcon } from '../../src/internal/icons';
+import { NewBadge } from '../../src/docs/blocks/NewBadge';
 import { catalog, components } from '../../src/docs/catalog';
 import { brands, themeCss, type Corners } from '../lib/themes';
 import { componentHref, guideHref, npmUrl, storybookHref } from '../lib/site';
@@ -34,10 +35,11 @@ const gettingStarted = guideHref('getting-started');
 /** Gzipped sizes from the built package, in KB. */
 const sizes = [
   { name: 'Button', size: 1.3 },
-  { name: 'Select', size: 2.5 },
+  { name: 'Select', size: 2.6 },
   { name: 'DataTable', size: 4.8 },
-  { name: 'All 87 components', size: 45 },
+  { name: 'All 104 components', size: 51 },
 ];
+const largest = Math.max(...sizes.map(({ size }) => size));
 
 const usage = `import { Button, Input, Stack, ThemeProvider } from 'nixa-ui';
 import 'nixa-ui/styles.css';
@@ -150,7 +152,7 @@ function ComponentIndex() {
         <div key={category.name} className={styles.group}>
           <h3 className={styles.groupName}>{category.name}</h3>
           <ul className={styles.names}>
-            {category.components.map(({ name, description }) => (
+            {category.components.map(({ name, description, isNew }) => (
               <li key={name}>
                 <Link
                   className={styles.name}
@@ -159,7 +161,8 @@ function ComponentIndex() {
                   prefetch={false}
                 >
                   {name}
-                </Link>
+                </Link>{' '}
+                {isNew && <NewBadge />}
               </li>
             ))}
           </ul>
@@ -353,7 +356,7 @@ export function Landing({ version }: { version: string }) {
                   <dd>{size} KB</dd>
                   <span
                     className={styles.bar}
-                    style={{ inlineSize: `${(size / 45) * 100}%` }}
+                    style={{ inlineSize: `${(size / largest) * 100}%` }}
                     aria-hidden="true"
                   />
                 </div>
