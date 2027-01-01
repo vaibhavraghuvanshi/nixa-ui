@@ -7,6 +7,12 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "nixa-ui\\.vercel\\.app" }],
+      "destination": "https://www.nixa-ui.com/$1",
+      "permanent": true
+    },
+    {
       "source": "/docs/",
       "has": [{ "type": "query", "key": "path" }],
       "destination": "/storybook/",

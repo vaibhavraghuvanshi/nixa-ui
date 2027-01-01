@@ -5,7 +5,8 @@
  *   npm run check:live
  *   npm run check:live -- https://some-preview.vercel.app
  */
-const origin = (process.argv[2] ?? 'https://nixa-ui.vercel.app').replace(/\/$/, '');
+const live = 'https://www.nixa-ui.com';
+const origin = (process.argv[2] ?? live).replace(/\/$/, '');
 const problems: string[] = [];
 
 async function get(address: string): Promise<Response> {
@@ -59,6 +60,20 @@ for (const address of ['/storybook/', '/preview/']) {
 const old = await expectStatus('/docs/?path=/docs/components-buttons-button--docs', 308);
 if (!old.headers.get('location')?.startsWith('/storybook/?path=')) {
   problems.push(`old docs links lead to ${old.headers.get('location')}`);
+}
+
+// Our other addresses lead to the same page on the main one
+if (origin === live) {
+  for (const other of ['https://nixa-ui.com', 'https://nixa-ui.vercel.app']) {
+    const response = await fetch(`${other}/docs/theming/?from=old`, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(20_000),
+    });
+    const location = response.headers.get('location');
+    if (response.status !== 308 || location !== `${live}/docs/theming/?from=old`) {
+      problems.push(`${other}: ${response.status} to ${location}, not the same page on ${live}`);
+    }
+  }
 }
 
 if (problems.length) {

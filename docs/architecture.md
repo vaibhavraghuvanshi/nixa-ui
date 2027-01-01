@@ -2,11 +2,11 @@
 
 One repository, one published package, three things built from the same source.
 
-| Part               | Lives in                                       | Built with                        | Ends up at                                       |
-| ------------------ | ---------------------------------------------- | --------------------------------- | ------------------------------------------------ |
-| Package            | `src/components`, `src/hooks`, `src/tokens`    | tsup                              | npm, as `nixa-ui`                                |
-| Workshop and tests | `.storybook`, `*.stories.tsx`, `src/__tests__` | Storybook, Vitest                 | `/storybook/`, not indexed                       |
-| Website and docs   | `site`, `src/docs`                             | Next.js, exported as static files | [nixa-ui.vercel.app](https://nixa-ui.vercel.app) |
+| Part               | Lives in                                       | Built with                        | Ends up at                             |
+| ------------------ | ---------------------------------------------- | --------------------------------- | -------------------------------------- |
+| Package            | `src/components`, `src/hooks`, `src/tokens`    | tsup                              | npm, as `nixa-ui`                      |
+| Workshop and tests | `.storybook`, `*.stories.tsx`, `src/__tests__` | Storybook, Vitest                 | `/storybook/`, not indexed             |
+| Website and docs   | `site`, `src/docs`                             | Next.js, exported as static files | [nixa-ui.com](https://www.nixa-ui.com) |
 
 ## Where a component page comes from
 

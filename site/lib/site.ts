@@ -1,6 +1,6 @@
 import { slugOf } from './slug';
 
-export const siteUrl = 'https://nixa-ui.vercel.app';
+export const siteUrl = 'https://www.nixa-ui.com';
 export const siteName = 'Nixa UI';
 export const npmUrl = 'https://www.npmjs.com/package/nixa-ui';
 /** Shared with Storybook, so a theme chosen in one place holds in the other. */
