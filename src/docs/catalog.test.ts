@@ -27,6 +27,20 @@ describe('catalog', () => {
     expect(Object.keys(accessibility).filter((name) => !names.has(name))).toEqual([]);
   });
 
+  it('matches the component table in the README', () => {
+    const readme = readFileSync('README.md', 'utf8');
+    const table = [...readme.matchAll(/^\| (\w+) +\| (`.+`) +\|$/gm)].map(([, category, names]) => [
+      category,
+      names.replace(/`/g, '').split(', '),
+    ]);
+    const expected = catalog.map((category) => [
+      category.name,
+      category.components.map(({ name }) => name),
+    ]);
+    expect(table).toEqual(expected);
+    expect(readme).toContain(`**${components.length} components**`);
+  });
+
   it('matches the order of the Storybook sidebar', () => {
     const config = readFileSync('.storybook/main.ts', 'utf8');
     const order = [...config.slice(config.indexOf("'Components',")).matchAll(/'(\w+)'/g)]

@@ -73,6 +73,7 @@ A server component can render components but not call functions from `nixa-ui`. 
 | Display    | `Card`, `StatCard`, `Avatar`, `Badge`, `Chip`, `Tag`, `Tooltip`, `Popover`, `Accordion`, `Collapse`, `ProgressBar`, `CircularProgress`, `Skeleton`, `EmptyState`, `Timeline`, `Kbd`, `CodeBlock`                                                                                                                |
 | Feedback   | `Alert`, `Toast`, `Snackbar`, `Modal`, `Dialog`, `Spinner`                                                                                                                                                                                                                                                      |
 | Data       | `Table`, `List`, `TreeView`, `Calendar`, `KanbanBoard`                                                                                                                                                                                                                                                          |
+| Marketing  | `TextReveal`, `Typewriter`, `FlipWords`, `TextHighlight`, `BentoGrid`, `TiltCard`, `PinCard`, `HoverCardGrid`, `Spotlight`, `Sparkles`, `LampBackground`, `BeamsBackground`, `AuroraBackground`, `Meteors`, `WavesBackground`, `PatternBackground`, `GradientBorder`                                            |
 | Utilities  | `ThemeProvider`, `ThemeSwitcher`, `LanguageSwitcher`, `ScrollToTop`, `InfiniteScroll`, `ErrorBoundary`, `SuspenseWrapper`, `Portal`, `VisuallyHidden`                                                                                                                                                           |
 
 ## Make it yours
@@ -88,6 +89,8 @@ Every colour, radius and shadow is a CSS variable. Set the primary colour, and i
   --nixa-color-primary: #2dd4bf;
 }
 ```
+
+Pale colours work too: links and soft buttons use a darker shade where yours would be hard to read. Browsers from before mid-2024 can't do that, so if you support them and your colour is light, set `--nixa-color-primary-fg`, `--nixa-color-primary-soft-fg` and `--nixa-color-text-link` yourself.
 
 ## Security
 
