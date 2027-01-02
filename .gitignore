@@ -16,3 +16,4 @@ site/.next
 site/out
 site/.generated
 site/next-env.d.ts
+product-promo/
