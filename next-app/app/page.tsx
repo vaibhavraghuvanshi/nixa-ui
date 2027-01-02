@@ -14,6 +14,8 @@ import {
   Card,
   CardBody,
   CardHeader,
+  DatePicker,
+  DateRangePicker,
   FlipWords,
   GradientBorder,
   Heading,
@@ -51,6 +53,11 @@ export default function Page() {
         <TextReveal by="character" text="Letter by letter" />{' '}
         <TextHighlight>highlighted</TextHighlight>
       </Text>
+      <DatePicker label="Due" defaultValue={new Date(2026, 6, 15)} />
+      <DateRangePicker
+        label="Stay"
+        defaultValue={{ start: new Date(2026, 6, 15), end: new Date(2026, 6, 18) }}
+      />
       <BentoGrid>
         <BentoItem
           colSpan={2}

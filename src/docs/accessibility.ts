@@ -116,6 +116,11 @@ export const accessibility: Record<string, string[]> = {
     'The calendar opens in a labelled dialog and focus returns to the field when it closes.',
     'Days are read out in full, in the language set by `locale`.',
   ],
+  DateRangePicker: [
+    'The first and last day are named as such, and a message says which one to choose next.',
+    'Days you can’t pick stay reachable with the arrow keys, so nobody skips over them unannounced.',
+    'Focus returns to the field when the calendar closes.',
+  ],
   Slider: [
     'A native range input, so arrow keys, Page Up, Page Down, Home and End work.',
     'Pass `formatValue` to have “$1,200” read out instead of “1200”.',

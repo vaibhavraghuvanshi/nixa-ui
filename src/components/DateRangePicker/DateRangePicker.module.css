@@ -1,0 +1,23 @@
+.status {
+  margin: 0 0 var(--nixa-space-2);
+  font-family: var(--nixa-font-family);
+  font-size: var(--nixa-font-size-sm);
+  color: var(--nixa-color-text-muted);
+  text-align: center;
+}
+
+/* Square and a little wider than the day, so the days join into one band */
+.between,
+.between:hover:not([aria-disabled]) {
+  isolation: isolate;
+  background-color: transparent;
+}
+
+.between::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -0.0625rem;
+  z-index: -1;
+  content: '';
+  background-color: var(--nixa-color-primary-soft-hover);
+}

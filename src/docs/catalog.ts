@@ -228,11 +228,23 @@ export const catalog: CatalogCategory[] = [
       {
         name: 'DatePicker',
         description: 'A date field that opens a calendar.',
-        related: ['Calendar'],
+        related: ['DateRangePicker', 'Calendar'],
         keyboard: [
           ['Arrow keys', 'Move by day or week'],
           ['Page Up, Page Down', 'Previous or next month'],
           ['Escape', 'Close the calendar'],
+        ],
+      },
+      {
+        name: 'DateRangePicker',
+        description: 'A first and last day in one field, for stays and reports.',
+        isNew: true,
+        related: ['DatePicker', 'Calendar'],
+        keyboard: [
+          ['Arrow keys', 'Move by day or week'],
+          ['Enter', 'Choose the first day, then the last'],
+          ['Page Up, Page Down', 'Previous or next month'],
+          ['Escape', 'Close without changing the dates'],
         ],
       },
       {
@@ -524,7 +536,7 @@ export const catalog: CatalogCategory[] = [
       {
         name: 'Calendar',
         description: 'A month to pick a day from, always visible.',
-        related: ['DatePicker'],
+        related: ['DatePicker', 'DateRangePicker'],
         keyboard: [
           ['Arrow keys', 'Move by day or week'],
           ['Home, End', 'Start or end of the week'],

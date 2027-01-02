@@ -78,6 +78,7 @@ const config: StorybookConfig = {
             'Autocomplete',
             'SegmentedControl',
             'DatePicker',
+            'DateRangePicker',
             'Slider',
             'Rating',
             'OTPInput',

@@ -10,6 +10,7 @@ import {
   CommandPalette,
   DataTable,
   DatePicker,
+  DateRangePicker,
   ErrorBoundary,
   FileUpload,
   InfiniteScroll,
@@ -46,6 +47,10 @@ describe('bad data does not crash the app', () => {
     ['invalid Calendar date', () => <Calendar value={new Date('nope')} />],
     ['string Calendar date', () => <Calendar value={'2026-01-02' as never} />],
     ['invalid DatePicker date', () => <DatePicker label="x" value={new Date('nope')} />],
+    [
+      'half a date range',
+      () => <DateRangePicker label="x" value={{ start: new Date() } as never} />,
+    ],
     ['underscore locale', () => <DatePicker label="x" locale="en_US" value={new Date()} />],
     ['nonsense locale', () => <Calendar locale="not a locale" />],
   ])('%s', (_, ui) => {
