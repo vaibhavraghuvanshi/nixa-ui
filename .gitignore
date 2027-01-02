@@ -16,3 +16,6 @@ site/.next
 site/out
 site/.generated
 site/next-env.d.ts
+
+# Promo video and its source files
+product-promo/
