@@ -1,5 +1,11 @@
 # nixa-ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 523d2e8: The README lists the landing page components and explains what happens with a pale brand colour. The components have not changed.
+
 ## 0.3.0
 
 ### Minor Changes
