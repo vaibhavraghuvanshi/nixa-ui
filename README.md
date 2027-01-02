@@ -4,7 +4,7 @@ Accessible React components in TypeScript. Theme them with CSS variables and shi
 
 **[Try it live](https://www.nixa-ui.com)** or **[read the docs](https://www.nixa-ui.com/docs/)**.
 
-- **104 components**, from buttons and fields to data tables, date pickers and animated landing page sections
+- **105 components**, from buttons and fields to data tables, date pickers and animated landing page sections
 - **Light and dark themes**, following the operating system or the person's choice
 - **Keyboard and screen reader support** built to WCAG 2.1 AA
 - **Small**: a lone `Button` is about 1.3 KB of JavaScript, gzipped. The stylesheet is about 22 KB for everything
@@ -64,20 +64,20 @@ A server component can render components but not call functions from `nixa-ui`. 
 
 ## Components
 
-| Category   | Components                                                                                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundation | `Box`, `Flex`, `Grid`, `Stack`, `Spacer`, `Divider`, `Container`, `Text`, `Heading`, `Link`, `Icon`                                                                                                                                                                                          |
-| Buttons    | `Button`, `IconButton`, `ToggleButton`, `LoadingButton`, `LinkButton`, `ButtonGroup`, `CopyButton`                                                                                                                                                                                           |
-| Forms      | `Input`, `PasswordInput`, `EmailInput`, `NumberInput`, `SearchInput`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select`, `MultiSelect`, `Autocomplete`, `SegmentedControl`, `DatePicker`, `Slider`, `Rating`, `OTPInput`, `FileUpload`, `FormField`, `Label`, `HelperText`, `ErrorMessage` |
-| Navigation | `Navbar`, `Sidebar`, `Breadcrumb`, `Tabs`, `Pagination`, `Menu`, `Dropdown`, `Drawer`, `Stepper`, `CommandPalette`                                                                                                                                                                           |
-| Display    | `Card`, `StatCard`, `Avatar`, `Badge`, `Chip`, `Tag`, `Tooltip`, `Popover`, `Accordion`, `Collapse`, `ProgressBar`, `CircularProgress`, `Skeleton`, `EmptyState`, `Timeline`, `Kbd`, `CodeBlock`                                                                                             |
-| Feedback   | `Alert`, `Toast`, `Snackbar`, `Modal`, `Dialog`, `Spinner`                                                                                                                                                                                                                                   |
-| Data       | `Table`, `List`, `TreeView`, `Calendar`, `KanbanBoard`                                                                                                                                                                                                                                       |
-| Utilities  | `ThemeProvider`, `ThemeSwitcher`, `LanguageSwitcher`, `ScrollToTop`, `InfiniteScroll`, `ErrorBoundary`, `SuspenseWrapper`, `Portal`, `VisuallyHidden`                                                                                                                                        |
+| Category   | Components                                                                                                                                                                                                                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundation | `Box`, `Flex`, `Grid`, `Stack`, `Spacer`, `Divider`, `Container`, `Text`, `Heading`, `Link`, `Icon`                                                                                                                                                                                                             |
+| Buttons    | `Button`, `IconButton`, `ToggleButton`, `LoadingButton`, `LinkButton`, `ButtonGroup`, `CopyButton`                                                                                                                                                                                                              |
+| Forms      | `Input`, `PasswordInput`, `EmailInput`, `NumberInput`, `SearchInput`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select`, `MultiSelect`, `Autocomplete`, `SegmentedControl`, `DatePicker`, `DateRangePicker`, `Slider`, `Rating`, `OTPInput`, `FileUpload`, `FormField`, `Label`, `HelperText`, `ErrorMessage` |
+| Navigation | `Navbar`, `Sidebar`, `Breadcrumb`, `Tabs`, `Pagination`, `Menu`, `Dropdown`, `Drawer`, `Stepper`, `CommandPalette`                                                                                                                                                                                              |
+| Display    | `Card`, `StatCard`, `Avatar`, `Badge`, `Chip`, `Tag`, `Tooltip`, `Popover`, `Accordion`, `Collapse`, `ProgressBar`, `CircularProgress`, `Skeleton`, `EmptyState`, `Timeline`, `Kbd`, `CodeBlock`                                                                                                                |
+| Feedback   | `Alert`, `Toast`, `Snackbar`, `Modal`, `Dialog`, `Spinner`                                                                                                                                                                                                                                                      |
+| Data       | `Table`, `List`, `TreeView`, `Calendar`, `KanbanBoard`                                                                                                                                                                                                                                                          |
+| Utilities  | `ThemeProvider`, `ThemeSwitcher`, `LanguageSwitcher`, `ScrollToTop`, `InfiniteScroll`, `ErrorBoundary`, `SuspenseWrapper`, `Portal`, `VisuallyHidden`                                                                                                                                                           |
 
 ## Make it yours
 
-Every colour, radius and shadow is a CSS variable. Set the primary colour, and its hover shades, soft fills, links and focus ring follow.
+Every colour, radius and shadow is a CSS variable. Set the primary colour, and its hover shades, soft fills, links and focus ring follow. Text on it turns black or white, whichever is easier to read.
 
 ```css
 :root {
@@ -86,7 +86,6 @@ Every colour, radius and shadow is a CSS variable. Set the primary colour, and i
 
 [data-theme='dark'] {
   --nixa-color-primary: #2dd4bf;
-  --nixa-color-primary-fg: #042f2e;
 }
 ```
 

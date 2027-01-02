@@ -10,7 +10,7 @@ const brands: Record<string, [string, string] | undefined> = {
   Rose: ['#be123c', '#fda4af'],
 };
 
-/** Changes the primary colour, plus the text on it in dark, and nothing else. */
+/** Changes the primary colour and nothing else. */
 export function BrandDemo() {
   const [name, setName] = useState('Teal');
   const brand = brands[name];
@@ -28,13 +28,7 @@ export function BrandDemo() {
       />
       <BrandPanel
         theme="dark"
-        style={
-          brand &&
-          ({
-            '--nixa-color-primary': brand[1],
-            '--nixa-color-primary-fg': '#09090b',
-          } as CSSProperties)
-        }
+        style={brand && ({ '--nixa-color-primary': brand[1] } as CSSProperties)}
       />
     </Stack>
   );

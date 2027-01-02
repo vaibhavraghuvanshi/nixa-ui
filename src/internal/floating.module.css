@@ -101,7 +101,7 @@
 
 .optionCheck {
   flex-shrink: 0;
-  color: var(--nixa-color-primary);
+  color: var(--nixa-color-primary-strong);
   visibility: hidden;
 }
 

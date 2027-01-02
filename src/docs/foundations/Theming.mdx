@@ -25,7 +25,7 @@ return <img src={theme === 'dark' ? '/logo-light.svg' : '/logo-dark.svg'} alt="A
 
 ## Use your brand colour
 
-Set `--nixa-color-primary` after the library's stylesheet. Hover shades, soft fills, links and the focus ring are mixed from it. Choose a lighter shade for dark mode, with dark text on it.
+Set `--nixa-color-primary` after the library's stylesheet. Hover shades, soft fills, links and the focus ring are mixed from it, and text on it turns black or white, whichever is easier to read. Choose a lighter shade for dark mode.
 
 <Code
   language="css"
@@ -37,7 +37,6 @@ Set `--nixa-color-primary` after the library's stylesheet. Hover shades, soft fi
 
 [data-theme='dark'] {
 --nixa-color-primary: #2dd4bf;
---nixa-color-primary-fg: #042f2e;
 }`}
 />
 
@@ -45,7 +44,11 @@ Set `--nixa-color-primary` after the library's stylesheet. Hover shades, soft fi
   <BrandDemo />
 </Demo>
 
-Links use the primary colour as text, so pick one that reads on a white page: 4.5:1 contrast or more. To choose a shade yourself, set it after the primary, for example `--nixa-color-primary-soft` or `--nixa-color-text-link`.
+Any colour works. Where a pale or very deep one would be hard to read on the page, links, soft buttons and the focus ring use a darker or lighter shade of it. To use your own text colour on buttons, set `--nixa-color-primary-fg`.
+
+Browsers from before mid-2024 can't do this. They use white text on the primary colour and the colour itself for links, so if you support them, pick one with 4.5:1 contrast on white.
+
+To choose another shade yourself, set it after the primary, for example `--nixa-color-primary-soft` or `--nixa-color-text-link`.
 
 To brand one part of a page, put `data-theme` on the same element as the colour. The shades are mixed where `data-theme` is set, so without it they keep the page's colour.
 

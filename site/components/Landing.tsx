@@ -37,7 +37,7 @@ const sizes = [
   { name: 'Button', size: 1.3 },
   { name: 'Select', size: 2.6 },
   { name: 'DataTable', size: 4.8 },
-  { name: 'All 104 components', size: 51 },
+  { name: `All ${components.length} components`, size: 51 },
 ];
 const largest = Math.max(...sizes.map(({ size }) => size));
 

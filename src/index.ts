@@ -352,6 +352,9 @@ export type { CopyButtonProps } from './components/CopyButton';
 export { DatePicker } from './components/DatePicker';
 export type { DatePickerProps } from './components/DatePicker';
 
+export { DateRangePicker } from './components/DateRangePicker';
+export type { DateRange, DateRangePickerProps } from './components/DateRangePicker';
+
 export { FormField } from './components/FormField';
 export type { FormFieldProps, FormFieldControlProps } from './components/FormField';
 
